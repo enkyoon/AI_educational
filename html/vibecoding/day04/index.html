@@ -98,7 +98,7 @@
   <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
     <div class="doc-sidebar__head">
       <span>학습 목차</span>
-      <span>19개 세션</span>
+      <span>20개 세션</span>
     </div>
     <nav class="toc">
       <p class="toc-group">PART A · 서버 기본 개념</p>
@@ -109,21 +109,22 @@
       <a href="#sec-storage" class="toc-link">5. 데이터베이스 · 스토리지 · 메모리</a>
       <a href="#sec-traffic" class="toc-link">6. 트래픽 · 동시접속</a>
       <a href="#sec-api" class="toc-link">7. API · API 키</a>
+      <a href="#sec-hosting" class="toc-link">8. 무료 호스팅의 한계와 다음 단계</a>
       <p class="toc-group">PART B · Database와 권한</p>
-      <a href="#sec-database" class="toc-link">8. Database 기본 개념 · Supabase 만들기</a>
-      <a href="#sec-sql-intro" class="toc-link">9. SQL이란? · AI에게 요청하는 방법</a>
-      <a href="#sec-step-01-02" class="toc-link">10. STEP 01~02. Table 생성 · 실행</a>
-      <a href="#sec-step-03-04" class="toc-link">11. STEP 03~04. 메뉴 저장 · SELECT 확인</a>
-      <a href="#sec-step-05" class="toc-link">12. STEP 05. 읽기 권한 설정하기(RLS)</a>
+      <a href="#sec-database" class="toc-link">9. Database 기본 개념 · Supabase 만들기</a>
+      <a href="#sec-sql-intro" class="toc-link">10. SQL이란? · AI에게 요청하는 방법</a>
+      <a href="#sec-step-01-02" class="toc-link">11. STEP 01~02. Table 생성 · 실행</a>
+      <a href="#sec-step-03-04" class="toc-link">12. STEP 03~04. 메뉴 저장 · SELECT 확인</a>
+      <a href="#sec-step-05" class="toc-link">13. STEP 05. 읽기 권한 설정하기(RLS)</a>
       <p class="toc-group">PART C · 웹사이트와 연결</p>
-      <a href="#sec-step-06-07" class="toc-link">13. STEP 06~07. 웹사이트-Supabase 연결</a>
-      <a href="#sec-step-08-09" class="toc-link">14. STEP 08~09. 메뉴 불러오기 · 자동 생성</a>
-      <a href="#sec-step-10-11" class="toc-link">15. STEP 10~11. 새 메뉴 추가하기</a>
-      <a href="#sec-troubleshoot" class="toc-link">16. SQL 주의사항 & 문제 해결하기</a>
+      <a href="#sec-step-06-07" class="toc-link">14. STEP 06~07. 웹사이트-Supabase 연결</a>
+      <a href="#sec-step-08-09" class="toc-link">15. STEP 08~09. 메뉴 불러오기 · 자동 생성</a>
+      <a href="#sec-step-10-11" class="toc-link">16. STEP 10~11. 새 메뉴 추가하기</a>
+      <a href="#sec-troubleshoot" class="toc-link">17. SQL 주의사항 & 문제 해결하기</a>
       <p class="toc-group">PART D · 시간이 되면 · 정리</p>
-      <a href="#sec-step-12-13" class="toc-link">17. STEP 12~13. 가격 수정하기</a>
-      <a href="#sec-step-14" class="toc-link">18. STEP 14. 나만의 메뉴 추가하기</a>
-      <a href="#sec-summary" class="toc-link">19. DAY 04 정리 & 다음 수업</a>
+      <a href="#sec-step-12-13" class="toc-link">18. STEP 12~13. 가격 수정하기</a>
+      <a href="#sec-step-14" class="toc-link">19. STEP 14. 나만의 메뉴 추가하기</a>
+      <a href="#sec-summary" class="toc-link">20. DAY 04 정리 & 다음 수업</a>
     </nav>
   </aside>
   <div id="tocBackdrop" class="toc-backdrop"></div>
@@ -239,7 +240,7 @@
         <section id="sec-server">
           <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>서버 · 호스팅 · 배포 — 웹사이트는 어디에 있을까?</span></h2>
 
-          <p class="text-sm text-slate-600 mb-6">오늘부터 Supabase라는 "서버"를 사용합니다. 서버를 다루기 시작하면 서버, 트래픽, 스토리지 같은 단어가 계속 나옵니다. 코드를 몰라도 되지만, <strong>이 단어들의 뜻은 알아야</strong> AI에게 정확히 요청하고 요금표나 오류 메시지를 읽을 수 있습니다. 4~7번에서 하나씩 정리합니다.</p>
+          <p class="text-sm text-slate-600 mb-6">오늘부터 Supabase라는 "서버"를 사용합니다. 내가 만든 사이트를 인터넷에 공개(배포)하려면 서버가 무엇이고, 그 안에 무엇을 어디에 두며, 손님이 몰리면 어떻게 되는지 알아야 합니다. 코드를 몰라도 되지만, <strong>이 개념들은 알아야</strong> AI에게 정확히 요청하고 문제가 생겼을 때 원인을 짐작할 수 있습니다. 4~7번에서 하나씩 정리합니다.</p>
 
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl mb-6">
             <h3 class="text-sm font-bold text-indigo-900 mb-1">서버 (Server)</h3>
@@ -296,9 +297,46 @@
               </thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Supabase</td><td class="p-3 border border-slate-200">데이터(메뉴, 회원 정보)를 보관하고 꺼내 주는 서버</td><td class="p-3 border border-slate-200">DAY 04 · 05 · 최종 프로젝트</td></tr>
-                                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">GitHub Pages</td><td class="p-3 border border-slate-200">GitHub에 저장한 웹사이트를 무료로 공개해 주는 호스팅</td><td class="p-3 border border-slate-200">DAY 08 최종 제출</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">GitHub Pages</td><td class="p-3 border border-slate-200">GitHub에 저장한 웹사이트를 무료로 공개해 주는 호스팅</td><td class="p-3 border border-slate-200">DAY 08 최종 제출</td></tr>
               </tbody>
             </table>
+          </div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">왜 서버가 두 개나 필요할까?</h3>
+          <p class="text-sm text-slate-600 mb-6">GitHub Pages 하나로 사이트를 공개할 수 있는데, 왜 Supabase를 또 쓸까요? 두 서버는 하는 일이 다릅니다.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                <span class="font-bold text-slate-900">GitHub Pages — 올린 파일을 그대로 보여 주는 곳</span>
+              </div>
+              <p class="text-slate-700 mb-2">올려 둔 HTML · CSS · JavaScript · 사진을 손님에게 <strong>받은 그대로 보내 주기만</strong> 합니다. 손님이 남긴 주문이나 새로 가입한 회원을 기억하지 못합니다.</p>
+              <p class="text-xs text-slate-500">비유 — 가게 앞에 걸어 둔 메뉴판 · 안내판</p>
+            </div>
+            <div class="p-5 bg-indigo-50/40 border border-indigo-200 rounded-xl text-sm">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-white border border-indigo-200 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                <span class="font-bold text-indigo-900">Supabase — 데이터를 저장하고 꺼내 주는 곳</span>
+              </div>
+              <p class="text-slate-700 mb-2">메뉴 · 회원 · 주문을 <strong>저장해 두고</strong>, 요청이 오면 꺼내 줍니다. 새로 들어온 데이터도 기억합니다.</p>
+              <p class="text-xs text-slate-500">비유 — 가게 장부 (5번에서 자세히)</p>
+            </div>
+          </div>
+
+          <div class="max-w-xl mx-auto mb-6 text-sm">
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-2">
+              <span class="p-3 bg-white border border-slate-200 rounded-xl text-center font-semibold text-slate-800">GitHub Pages</span>
+              <span class="text-xs text-slate-500 text-center">화면 파일 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              <span class="row-span-2 self-stretch p-3 bg-indigo-600 text-white rounded-xl font-semibold flex items-center justify-center text-center">손님 브라우저<br>(둘을 합쳐서 보여 줌)</span>
+              <span class="p-3 bg-white border border-indigo-200 rounded-xl text-center font-semibold text-indigo-900">Supabase</span>
+              <span class="text-xs text-slate-500 text-center">메뉴 데이터 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </div>
+
+          <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed">
+            <p class="mb-2">로그인 · 주문 저장처럼 <strong>무언가를 기억해야 하는 기능</strong>은 GitHub Pages만으로는 만들 수 없습니다. 그래서 오늘부터 Supabase를 함께 씁니다.</p>
+            <p>바꾸는 곳에 따라 반영되는 방법도 다릅니다. Supabase에 있는 메뉴 가격은 고치고 새로고침만 하면 바로 바뀌고, 화면 파일(HTML · CSS)을 고치면 다시 올려야(배포) 바뀝니다.</p>
           </div>
         </section>
 
@@ -306,46 +344,116 @@
         <section id="sec-storage">
           <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>데이터베이스 · 스토리지 · 메모리 — 무엇을 어디에 둘까?</span></h2>
 
-          <p class="text-sm text-slate-600 mb-6">서버 요금표를 보면 "Database 500MB", "Storage 1GB", "메모리 256MB"처럼 저장 공간이 여러 종류로 나뉘어 있습니다. 모두 "저장"과 관련 있지만 하는 일이 다릅니다.</p>
+          <p class="text-sm text-slate-600 mb-6">사이트를 배포하면 서버 안에는 여러 가지가 놓입니다. 메뉴 이름 · 가격 같은 글자와 숫자, 메뉴 사진 같은 파일, 그리고 지금 들어온 손님의 요청입니다. 이 셋은 서로 다른 자리에 둡니다. 모두 "저장"과 관련 있고 크기도 똑같이 GB · MB로 말하지만, 하는 일이 다릅니다.</p>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">먼저 내 휴대폰으로 생각해 보기</h3>
+          <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl mb-4">
+            <p class="text-center text-sm text-slate-600 mb-3">휴대폰을 살 때 보는 사양</p>
+            <p class="text-center text-3xl font-extrabold text-slate-900 tracking-tight mb-5"><span class="text-indigo-600">8GB</span> <span class="text-slate-400 font-normal">/</span> <span class="text-slate-700">256GB</span></p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 bg-white border border-indigo-200 rounded-xl">
+                <span class="font-bold text-indigo-700 block mb-1">앞의 8GB — 메모리</span>
+                <p class="text-slate-700">앱을 <strong>지금 켜 두는</strong> 자리입니다. 클수록 앱을 여러 개 켜도 덜 버벅입니다. 전원을 끄면 비워집니다.</p>
+              </div>
+              <div class="p-4 bg-white border border-slate-200 rounded-xl">
+                <span class="font-bold text-slate-800 block mb-1">뒤의 256GB — 저장공간 (스토리지)</span>
+                <p class="text-slate-700">사진 · 영상 · 앱을 <strong>보관하는</strong> 자리입니다. 전원을 꺼도 남아 있고, 가득 차면 새 사진을 찍을 수 없습니다.</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 mb-10">서버도 24시간 켜져 있는 컴퓨터라서 똑같이 메모리와 저장공간이 있습니다. 여기에 글자 · 숫자를 <strong>표로 정리해 두는 저장공간</strong>인 데이터베이스가 하나 더 붙습니다.</p>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">이번에는 카페로 생각해 보기</h3>
+          <figure class="mb-8">
+            <svg viewBox="0 44 760 246" class="w-full h-auto" role="img" aria-labelledby="storageCafeTitle">
+              <title id="storageCafeTitle">비유 그림: 카운터의 장부는 데이터베이스, 주방 작업대는 메모리, 뒤쪽 창고는 스토리지</title>
+              <g font-family="Pretendard, sans-serif" text-anchor="middle">
+                <line x1="20" y1="210" x2="740" y2="210" stroke="#cbd5e1" stroke-width="2"/>
+                <line x1="262" y1="52" x2="262" y2="275" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 6"/>
+                <line x1="498" y1="52" x2="498" y2="275" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 6"/>
+
+                <!-- 카운터 · 장부 -->
+                <rect x="40" y="150" width="190" height="60" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+                <rect x="88" y="110" width="94" height="40" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                <line x1="135" y1="112" x2="135" y2="148" stroke="#a5b4fc" stroke-width="1.5"/>
+                <line x1="96" y1="121" x2="128" y2="121" stroke="#94a3b8" stroke-width="2"/><line x1="96" y1="130" x2="128" y2="130" stroke="#94a3b8" stroke-width="2"/><line x1="96" y1="139" x2="122" y2="139" stroke="#94a3b8" stroke-width="2"/>
+                <line x1="142" y1="121" x2="174" y2="121" stroke="#94a3b8" stroke-width="2"/><line x1="142" y1="130" x2="174" y2="130" stroke="#94a3b8" stroke-width="2"/><line x1="142" y1="139" x2="166" y2="139" stroke="#94a3b8" stroke-width="2"/>
+                <text x="135" y="186" font-size="13" font-weight="700" fill="#4338ca">카운터</text>
+                <text x="135" y="238" font-size="16" font-weight="800" fill="#312e81">장부 = 데이터베이스</text>
+                <text x="135" y="260" font-size="12.5" fill="#64748b">메뉴 이름 · 가격 · 주문 기록</text>
+
+                <!-- 주방 작업대 -->
+                <rect x="300" y="150" width="160" height="14" rx="3" fill="#4f46e5"/>
+                <rect x="312" y="164" width="10" height="46" fill="#6366f1"/><rect x="438" y="164" width="10" height="46" fill="#6366f1"/>
+                <rect x="318" y="112" width="34" height="38" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="324" y1="122" x2="346" y2="122" stroke="#94a3b8" stroke-width="2"/><line x1="324" y1="131" x2="342" y2="131" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="360" y="118" width="34" height="32" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="366" y1="127" x2="388" y2="127" stroke="#94a3b8" stroke-width="2"/><line x1="366" y1="136" x2="384" y2="136" stroke="#94a3b8" stroke-width="2"/>
+                <path d="M408 120 L444 120 L440 150 L412 150 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                <text x="380" y="100" font-size="12" fill="#64748b">지금 들어온 주문</text>
+                <text x="380" y="238" font-size="16" font-weight="800" fill="#312e81">작업대 = 메모리</text>
+                <text x="380" y="260" font-size="12.5" fill="#64748b">처리 중인 일만 · 끝나면 치움</text>
+
+                <!-- 창고 -->
+                <rect x="540" y="58" width="170" height="152" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+                <line x1="540" y1="108" x2="710" y2="108" stroke="#64748b" stroke-width="2"/>
+                <line x1="540" y1="158" x2="710" y2="158" stroke="#64748b" stroke-width="2"/>
+                <g fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5">
+                  <rect x="556" y="70" width="40" height="34" rx="3"/><rect x="606" y="70" width="40" height="34" rx="3"/>
+                  <rect x="556" y="120" width="40" height="34" rx="3"/><rect x="606" y="120" width="40" height="34" rx="3"/><rect x="656" y="120" width="40" height="34" rx="3"/>
+                  <rect x="556" y="170" width="40" height="34" rx="3"/>
+                </g>
+                <g fill="#818cf8">
+                  <path d="M562 100 L572 86 L580 96 L585 90 L592 100 Z"/><path d="M612 100 L622 86 L630 96 L635 90 L642 100 Z"/>
+                  <path d="M562 150 L572 136 L580 146 L585 140 L592 150 Z"/><path d="M612 150 L622 136 L630 146 L635 140 L642 150 Z"/><path d="M662 150 L672 136 L680 146 L685 140 L692 150 Z"/>
+                  <path d="M562 200 L572 186 L580 196 L585 190 L592 200 Z"/>
+                </g>
+                <text x="625" y="238" font-size="16" font-weight="800" fill="#312e81">창고 = 스토리지</text>
+                <text x="625" y="260" font-size="12.5" fill="#64748b">사진 · 파일을 통째로 보관</text>
+              </g>
+            </svg>
+          </figure>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             <div class="p-5 bg-white border border-slate-200 rounded-xl text-sm">
               <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm mb-2.5"><i class="fa-solid fa-table"></i></div>
               <h4 class="font-bold text-slate-900 mb-1">데이터베이스 (Database)</h4>
               <p class="text-slate-700 mb-2">글자와 숫자를 <strong>표 형태로 정리</strong>해 두는 곳. 찾기·고치기·정렬하기가 빠릅니다.</p>
-              <p class="text-xs text-slate-500">비유 — 가게의 장부<br>예 — 메뉴 이름, 가격, 회원 이메일, 문의 내용</p>
-            </div>
-            <div class="p-5 bg-white border border-slate-200 rounded-xl text-sm">
-              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm mb-2.5"><i class="fa-solid fa-box-archive"></i></div>
-              <h4 class="font-bold text-slate-900 mb-1">스토리지 (Storage)</h4>
-              <p class="text-slate-700 mb-2">사진·영상·PDF 같은 <strong>파일 자체</strong>를 보관하는 곳. "저장공간"이라고도 씁니다.</p>
-              <p class="text-xs text-slate-500">비유 — 가게의 창고<br>예 — 메뉴 사진 파일, 프로필 사진, 첨부 파일</p>
+              <p class="text-xs text-slate-500">비유 — 카페의 장부<br>예 — 메뉴 이름, 가격, 회원 이메일, 문의 내용</p>
             </div>
             <div class="p-5 bg-white border border-slate-200 rounded-xl text-sm">
               <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm mb-2.5"><i class="fa-solid fa-memory"></i></div>
               <h4 class="font-bold text-slate-900 mb-1">메모리 (Memory)</h4>
               <p class="text-slate-700 mb-2">서버가 <strong>지금 처리 중인 일</strong>을 잠깐 올려 두는 곳. 서버가 꺼지면 내용이 사라집니다.</p>
-              <p class="text-xs text-slate-500">비유 — 주방의 작업대<br>클수록 동시에 많은 요청을 처리할 수 있음</p>
+              <p class="text-xs text-slate-500">비유 — 카페 주방의 작업대<br>클수록 동시에 많은 요청을 처리할 수 있음</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl text-sm">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm mb-2.5"><i class="fa-solid fa-box-archive"></i></div>
+              <h4 class="font-bold text-slate-900 mb-1">스토리지 (Storage)</h4>
+              <p class="text-slate-700 mb-2">사진·영상·PDF 같은 <strong>파일 자체</strong>를 보관하는 곳. "저장공간"이라고도 씁니다.</p>
+              <p class="text-xs text-slate-500">비유 — 카페의 창고<br>예 — 메뉴 사진 파일, 프로필 사진, 첨부 파일</p>
             </div>
           </div>
 
-          <h3 class="text-base font-bold text-slate-900 mb-4">메뉴 하나는 어디에 저장될까?</h3>
+          <h3 class="text-base font-bold text-slate-900 mb-4">우리 사이트의 메뉴 하나는 어디에 저장될까?</h3>
           <div class="overflow-x-auto mb-6">
-            <table class="w-full text-sm border-collapse min-w-[480px]">
+            <table class="w-full text-sm border-collapse min-w-[640px]">
               <thead>
                 <tr class="bg-slate-100 text-left">
-                  <th class="p-3 border border-slate-200 font-bold text-slate-700">정보</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700 w-[30%]">정보</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700 w-[14%]">카페로 치면</th>
                   <th class="p-3 border border-slate-200 font-bold text-slate-700">저장 위치</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200">
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Cream Latte, 6500, 설명 글</td><td class="p-3 border border-slate-200">데이터베이스 (오늘 만들 menus 표)</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">cream-latte.jpg 사진 파일</td><td class="p-3 border border-slate-200">스토리지 (오늘은 간단하게 프로젝트의 images 폴더 사용)</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">그 사진이 있는 위치(주소)</td><td class="p-3 border border-slate-200">데이터베이스의 image_url 칸</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Cream Latte · 6500 · 설명 글</td><td class="p-3 border border-slate-200">장부</td><td class="p-3 border border-slate-200">데이터베이스 (오늘 만들 menus 표)</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">그 사진이 있는 위치(주소)</td><td class="p-3 border border-slate-200">장부</td><td class="p-3 border border-slate-200">데이터베이스의 image_url 칸</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">손님이 메뉴 페이지를 여는 순간</td><td class="p-3 border border-slate-200">작업대</td><td class="p-3 border border-slate-200">메모리 — 서버가 요청을 처리하는 동안만 잠깐 쓰고 비웁니다. 손님이 한꺼번에 몰릴수록 메모리가 많이 필요합니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Cream Latte 사진 파일</td><td class="p-3 border border-slate-200">창고</td><td class="p-3 border border-slate-200">스토리지 — 오늘은 프로젝트의 images 폴더에 둡니다. 사이트를 공개하면 이 폴더도 함께 호스팅에 올라가 서버의 저장공간에 들어갑니다. <span class="text-slate-500">(Supabase에도 사진을 따로 보관하는 Storage 메뉴가 있지만 오늘은 쓰지 않습니다.)</span></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="text-sm text-slate-600 mb-8">장부(데이터베이스)에는 사진을 붙이지 않고 "창고 몇 번 선반에 있음"처럼 <strong>위치만 적습니다.</strong> 그래서 사진은 스토리지에, 사진 주소는 데이터베이스에 따로 저장됩니다.</p>
+          <p class="text-sm text-slate-600 mb-8">장부(데이터베이스)에는 사진을 붙이지 않고 "창고 몇 번 선반에 있음"처럼 <strong>위치만 적습니다.</strong> 사진처럼 큰 파일을 장부에 붙이면 장부가 무거워져서 찾기가 느려지기 때문입니다. 그래서 사진은 스토리지에, 사진 주소는 데이터베이스에 따로 저장됩니다.</p>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6">
             <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> 용량 단위 감 잡기</h3>
@@ -364,7 +472,7 @@
 
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl mb-6">
             <h3 class="text-sm font-bold text-indigo-900 mb-1">트래픽 (Traffic · 데이터 전송량)</h3>
-            <p class="text-slate-800 text-sm leading-relaxed font-medium">서버와 방문자 사이에 <strong>오고 간 데이터의 양</strong>입니다. 누군가 내 사이트를 열 때마다 서버는 HTML·이미지 파일을 보내 주고, 그만큼 트래픽이 쌓입니다. 원래 뜻이 "도로 위 교통량"이듯, 서버로 드나드는 데이터의 통행량이라고 생각하면 됩니다. 요금표에서는 "전송량"이라고도 씁니다.</p>
+            <p class="text-slate-800 text-sm leading-relaxed font-medium">서버와 방문자 사이에 <strong>오고 간 데이터의 양</strong>입니다. 누군가 내 사이트를 열 때마다 서버는 HTML·이미지 파일을 보내 주고, 그만큼 트래픽이 쌓입니다. 원래 뜻이 "도로 위 교통량"이듯, 서버로 드나드는 데이터의 통행량이라고 생각하면 됩니다. "전송량"이라고도 부릅니다.</p>
           </div>
 
           <h3 class="text-base font-bold text-slate-900 mb-4">계산해 보기 — 하루 트래픽은 얼마나 될까?</h3>
@@ -392,7 +500,7 @@
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">대기열</strong><span class="text-slate-600">손님이 순서를 기다림</span></div>
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">일시 정지</strong><span class="text-slate-600">사이트가 잠시 멈춤</span></div>
           </div>
-          <p class="text-sm text-slate-600">예를 들어 어떤 호스팅의 무료 체험은 동시접속 25명까지이고, 넘으면 대기열로 안내합니다. 수업에서 만드는 사이트는 한도에 걸릴 일이 거의 없지만, 서비스를 고를 때 <strong>"트래픽 · 동시접속 한도와 넘었을 때 어떻게 되는지"</strong>를 꼭 확인하세요.</p>
+          <p class="text-sm text-slate-600">어떤 서비스는 트래픽을 따로 세지 않는 대신 동시접속 수를 정해 두기도 합니다. 수업에서 만드는 사이트는 한도에 걸릴 일이 거의 없지만, 사이트를 공개할 곳을 고를 때는 <strong>"트래픽 · 동시접속 한도와 넘었을 때 어떻게 되는지"</strong>를 꼭 확인하세요.</p>
         </section>
 
         <!-- SECTION 7: API · API 키 -->
@@ -435,9 +543,250 @@
           </div>
         </section>
 
-        <!-- SECTION 8: Database 기본 개념 · Supabase 만들기 -->
+        <!-- SECTION 8: 무료 호스팅의 한계와 다음 단계 -->
+        <section id="sec-hosting">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>무료 호스팅의 한계와 다음 단계 — 카페24 AI SPACE</span></h2>
+
+          <p class="text-sm text-slate-600 mb-8">4번에서 본 GitHub Pages는 무료이면서 쓸 만한 호스팅입니다. 다만 사이트에 기능이 늘어나면 무료 호스팅만으로는 어려운 일이 생깁니다. 어떤 한계가 있는지 먼저 보고, 다음 단계로 쓸 수 있는 호스팅인 카페24 AI SPACE를 둘러봅니다.</p>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">사이트가 자라는 세 단계</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 md:items-end gap-3 mb-3 text-sm">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl md:min-h-[150px] flex flex-col justify-end">
+              <span class="text-xs font-bold text-slate-500 mb-1">1단계 · DAY 01~03</span>
+              <strong class="text-slate-900 text-base mb-1">GitHub Pages</strong>
+              <span class="text-slate-600">소개 · 포트폴리오처럼 화면만 있는 사이트</span>
+            </div>
+            <div class="p-5 bg-indigo-50/60 border-2 border-indigo-400 rounded-xl md:min-h-[210px] flex flex-col justify-end">
+              <span class="text-xs font-bold text-indigo-600 mb-1">2단계 · 지금 우리 (DAY 04~06)</span>
+              <strong class="text-indigo-950 text-base mb-1">GitHub Pages + Supabase</strong>
+              <span class="text-slate-700">메뉴 데이터 · 로그인 · 주문 저장까지</span>
+            </div>
+            <div class="p-5 bg-indigo-600 text-white rounded-xl md:min-h-[270px] flex flex-col justify-end">
+              <span class="text-xs font-bold text-indigo-200 mb-1">3단계 · 다음 단계</span>
+              <strong class="text-base mb-1">AI SPACE 같은 서버 호스팅</strong>
+              <span class="text-indigo-100">화면 · 서버 프로그램 · 데이터베이스를 한 곳에. AI를 넣은 서비스, 장사하는 사이트까지</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-10">계단을 하나 오를 때마다 만들 수 있는 기능이 늘어납니다. 무료와 유료의 차이는 방문자 수보다 <strong>만들 수 있는 기능</strong>에서 크게 납니다.</p>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">단계별로 만들 수 있는 것</h3>
+          <div class="overflow-x-auto mb-3">
+            <table class="w-full text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-100 text-left">
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700 w-[28%]">만들고 싶은 것</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">GitHub Pages만</th>
+                  <th class="p-3 border border-slate-200 font-bold text-indigo-800 bg-indigo-50">+ Supabase (지금 우리)</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">AI SPACE</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">소개 · 포트폴리오</td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-emerald-600">○</b></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">메뉴처럼 바뀌는 데이터</td>
+                  <td class="p-3 border border-slate-200"><b class="text-rose-600">✕</b> <span class="text-slate-600">HTML을 직접 고쳐야 함</span></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-emerald-600">○</b> <span class="text-slate-600">오늘 실습</span></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b> <span class="text-slate-600">MySQL · PostgreSQL</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">회원가입 · 로그인</td>
+                  <td class="p-3 border border-slate-200"><b class="text-rose-600">✕</b></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-emerald-600">○</b> <span class="text-slate-600">Supabase가 기본 제공 (DAY 05)</span></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b> <span class="text-slate-600">직접 만들거나 Supabase와 함께</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">주문 · 게시판처럼 여러 사람이 남기는 데이터</td>
+                  <td class="p-3 border border-slate-200"><b class="text-rose-600">✕</b></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-emerald-600">○</b> <span class="text-slate-600">DAY 06</span></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">ChatGPT 같은 AI를 넣은 기능</td>
+                  <td class="p-3 border border-slate-200"><b class="text-rose-600">✕</b> <span class="text-slate-600">비밀용 키가 그대로 보임</span></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-amber-600">△</b> <span class="text-slate-600">추가 설정 필요 (수업에서는 다루지 않음)</span></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b> <span class="text-slate-600">서버에 키를 숨겨 둠</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">PHP · Python 같은 서버 프로그램</td>
+                  <td class="p-3 border border-slate-200"><b class="text-rose-600">✕</b></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-rose-600">✕</b></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">쇼핑몰 · 유료 서비스처럼 장사하는 사이트</td>
+                  <td class="p-3 border border-slate-200"><b class="text-rose-600">✕</b> <span class="text-slate-600">이용 정책상 제한</span></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><b class="text-rose-600">✕</b> <span class="text-slate-600">화면은 여전히 GitHub Pages</span></td>
+                  <td class="p-3 border border-slate-200"><b class="text-emerald-600">○</b> <span class="text-slate-600">상품 약관 범위 안에서</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 text-sm">
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 leading-relaxed">
+              <strong class="text-slate-900 block mb-1">AI 기능은 왜 서버가 필요할까?</strong>
+              ChatGPT 같은 AI를 부르려면 <a href="#sec-api" class="text-indigo-600 hover:underline">7번</a>의 비밀용 키가 필요합니다. 화면(JavaScript)에 넣은 키는 누구나 볼 수 있으므로, 키는 서버에 숨겨 두고 서버를 거쳐서 불러야 합니다.
+            </div>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 leading-relaxed">
+              <strong class="text-slate-900 block mb-1">장사하는 사이트는 왜 안 될까?</strong>
+              GitHub Pages 이용 정책은 쇼핑몰 · 유료 서비스처럼 사업을 위한 사이트를 무료로 돌리는 것을 허용하지 않습니다. 수업 결과물이나 포트폴리오는 괜찮습니다.
+            </div>
+          </div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">카페24 AI SPACE 둘러보기</h3>
+          <p class="text-sm text-slate-600 mb-6">3단계 호스팅의 한 예로 카페24의 AI SPACE를 살펴봅니다. AI로 만든 웹사이트 · 웹앱을 서버 설정 없이 올릴 수 있게 만든 호스팅입니다. AI 기능이 들어 있는 것은 아니고, 만드는 일은 Claude · ChatGPT가 하고 올려 두는 자리를 AI SPACE가 빌려줍니다(<a href="#sec-server" class="text-indigo-600 hover:underline">4번</a> 호스팅 = 상가 임대).</p>
+          <!-- 캡처 04-05 AI SPACE 상품 페이지 첫 화면 → 이 자리 -->
+
+          <h4 class="font-bold text-slate-900 mb-3">① 올리는 방법은 세 가지입니다</h4>
+          <!-- 캡처 04-06 배포 방법 3가지 → 이 자리 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-sm">
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
+              <h5 class="font-bold text-slate-900 mb-1">AI에게 "배포해줘"</h5>
+              <p class="text-slate-700">Claude Code에 플러그인을, ChatGPT에 앱을 연결해 두면 말로 올리고 "상태 보여줘", "백업해줘"처럼 관리합니다. 연결 방식(MCP)은 DAY 08에서 알아봅니다.</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5"><i class="fa-brands fa-github" aria-hidden="true"></i></div>
+              <h5 class="font-bold text-slate-900 mb-1">GitHub에 Push</h5>
+              <p class="text-slate-700">GitHub 저장소를 연결해 두면 지금처럼 커밋 · 푸시만 해도 자동으로 올라갑니다. 이전 버전으로 되돌릴 수도 있습니다.</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5"><i class="fa-solid fa-file-zipper" aria-hidden="true"></i></div>
+              <h5 class="font-bold text-slate-900 mb-1">ZIP 파일 올리기</h5>
+              <p class="text-slate-700">웹 화면(웹 콘솔)에 압축 파일을 끌어다 놓으면 올라갑니다. 터미널이나 Git을 몰라도 됩니다.</p>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed mb-10">
+            <strong class="text-slate-900">"커밋 푸시해줘"와 "배포해줘"는 뭐가 다를까?</strong> 말로 시키는 것은 같습니다. 커밋 · 푸시는 GitHub라는 보관함에 넣는 일이고, GitHub Pages가 그 보관함을 보고 사이트를 공개해 줍니다. "배포해줘"는 서버에 바로 올려 공개하는 일이고, 서버 · 주소 준비까지 함께 맡깁니다.
+          </div>
+
+          <h4 class="font-bold text-slate-900 mb-3">② 이런 것을 만들어 올릴 수 있습니다</h4>
+          <!-- 캡처 04-07 템플릿 목록 → 이 자리 -->
+          <p class="text-sm text-slate-600 mb-3">AI SPACE가 준비해 둔 예시 앱(템플릿)입니다. 2단계에서 어렵던 일들이 많이 보입니다.</p>
+          <div class="flex flex-wrap gap-1.5 mb-10">
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">신청 · 문의 접수 폼 (데이터 저장 + 알림)</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">업무 관리 프로그램 (로그인 · 여러 사용자)</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">AI 상담 챗봇</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">블로그 (예약 발행)</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">포트폴리오 (문의 폼)</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">WordPress</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">그누보드 커뮤니티</span>
+          </div>
+
+          <h4 class="font-bold text-slate-900 mb-3">③ 요금표 — 앞에서 배운 단어가 그대로 나옵니다</h4>
+          <div class="overflow-x-auto mb-2">
+            <table class="w-full text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-100 text-left">
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700 w-[30%]">요금표 항목 · 배운 곳</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">1단계</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">2단계</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">3단계</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">4단계</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 bg-slate-50/50"><strong class="block text-slate-900">메모리 (RAM)</strong><a href="#sec-storage" class="text-xs text-indigo-600 hover:underline">5번 · 주방의 작업대</a></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">256MB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:12.5%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">512MB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:25%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">1GB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:50%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">2GB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:100%"></span></span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 bg-slate-50/50"><strong class="block text-slate-900">스토리지</strong><a href="#sec-storage" class="text-xs text-indigo-600 hover:underline">5번 · 가게의 창고 (데이터베이스 용량 포함)</a></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">1GB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:10%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">2GB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:20%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">5GB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:50%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">10GB</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:100%"></span></span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 bg-slate-50/50"><strong class="block text-slate-900">동시접속</strong><a href="#sec-traffic" class="text-xs text-indigo-600 hover:underline">6번 · 식당의 좌석 수</a></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">50명</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:10%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">100명</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:20%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">200명</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:40%"></span></span></td>
+                  <td class="p-3 border border-slate-200"><span class="font-semibold">500명</span><span class="block mt-1.5 h-1.5 bg-slate-100 rounded-full"><span class="block h-full bg-indigo-400 rounded-full" style="width:100%"></span></span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 bg-slate-50/50"><strong class="block text-slate-900">트래픽</strong><a href="#sec-traffic" class="text-xs text-indigo-600 hover:underline">6번 · 데이터의 통행량</a></td>
+                  <td class="p-3 border border-slate-200 font-semibold" colspan="4">네 단계 모두 무제한 (대신 동시접속 수를 넘으면 대기 화면)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 bg-slate-50/50"><strong class="block text-slate-900">월 요금</strong></td>
+                  <td class="p-3 border border-slate-200 font-bold text-indigo-700">4,900원</td>
+                  <td class="p-3 border border-slate-200 font-bold text-indigo-700">8,900원</td>
+                  <td class="p-3 border border-slate-200 font-bold text-indigo-700">14,900원</td>
+                  <td class="p-3 border border-slate-200 font-bold text-indigo-700">29,900원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 mb-10">2026년 11월 기준이며 요금 · 사양은 바뀔 수 있습니다. 결제 전에 공식 안내를 확인하세요. 14일 무료 체험도 있지만, 주소를 받아 사이트를 올려 보는 정도라 GitHub Pages와 크게 다르지 않습니다.</p>
+          <!-- 캡처 04-08 웹 콘솔 · 배포된 앱 (있으면) → 이 자리 -->
+
+          <h3 class="text-lg mt-16 pt-12 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">우리 수업 방식과 비교해 보기</h3>
+          <div class="overflow-x-auto mb-3">
+            <table class="w-full text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-100 text-left">
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700 w-[22%]">하는 일</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">우리 수업 (GitHub Pages + Supabase, 무료)</th>
+                  <th class="p-3 border border-slate-200 font-bold text-indigo-800 bg-indigo-50">AI SPACE (유료)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">화면 · 데이터 두는 곳</td>
+                  <td class="p-3 border border-slate-200">화면은 GitHub Pages, 데이터는 Supabase에 따로</td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30">한 공간에 함께</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">올리는 방법</td>
+                  <td class="p-3 border border-slate-200">커밋 · 푸시 → GitHub Pages가 공개</td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30">"배포해줘" · 푸시 · ZIP 중에서 골라서</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">사이트 주소</td>
+                  <td class="p-3 border border-slate-200"><code class="text-xs font-mono">아이디.github.io/저장소이름</code></td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30"><code class="text-xs font-mono">○○.mycafe24.ai</code> 바로 발급, 내 도메인을 연결하면 SSL 자동</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">트래픽 · 동시접속</td>
+                  <td class="p-3 border border-slate-200">트래픽 한 달 약 100GB · 동시접속은 정해진 숫자 없음</td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30">트래픽 무제한 · 동시접속 50~500명 (단계별)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3 border border-slate-200 font-bold bg-slate-50/50">비용</td>
+                  <td class="p-3 border border-slate-200">무료</td>
+                  <td class="p-3 border border-slate-200 bg-indigo-50/30">월 4,900원부터</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-slate-600 mb-8">둘을 섞어 쓸 수도 있습니다. 사이트는 AI SPACE에 올리고 데이터 · 로그인은 Supabase를 그대로 쓰는 방식입니다. 이때는 DAY 08에서 github.io 주소를 등록하듯, 새 주소를 Supabase와 Google 로그인 설정에 등록합니다.</p>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-8">
+            <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i> 유료 호스팅을 고르기 전에 확인할 것</h3>
+            <ul class="text-sm text-amber-950 leading-relaxed space-y-1">
+              <li>• 매달 요금이 나갑니다. 단계를 올리면 요금도 올라갑니다.</li>
+              <li>• 동시접속 한도를 넘으면 손님이 대기 화면을 봅니다.</li>
+              <li>• 해지하면 정해진 기간이 지난 뒤 사이트와 데이터가 지워집니다. 중요한 데이터는 따로 백업해 두세요.</li>
+              <li>• 호스팅은 올릴 자리만 빌려줍니다. 올린 코드와 내용이 맞는지, 안전한지는 내가 확인해야 합니다.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 bg-slate-900 text-white rounded-xl text-center text-sm leading-relaxed">
+            수업에서는 무료 조합으로 원리를 하나씩 직접 해 봅니다. <strong>원리를 알고 나면 어떤 호스팅을 고르든 요금표와 설정 화면을 읽을 수 있습니다.</strong>
+          </div>
+        </section>
+
+        <!-- SECTION 9: Database 기본 개념 · Supabase 만들기 -->
         <section id="sec-database" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>Database 기본 개념 · Supabase 프로젝트 만들기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>Database 기본 개념 · Supabase 프로젝트 만들기</span></h2>
 
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-6 rounded-r-xl mb-8">
             <h3 class="text-sm font-bold text-indigo-900 mb-2">Database란?</h3>
@@ -538,9 +887,9 @@
           <p class="text-sm text-indigo-700 font-semibold text-center">오늘은 Supabase의 모든 기능이 아니라 <strong>SQL Editor + Table Editor + 연결정보</strong> 중심으로 사용합니다.</p>
         </section>
 
-        <!-- SECTION 9: SQL이란? · AI에게 요청하는 방법 -->
+        <!-- SECTION 10: SQL이란? · AI에게 요청하는 방법 -->
         <section id="sec-sql-intro" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>SQL이란? · AI에게 SQL 요청하는 방법</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>SQL이란? · AI에게 SQL 요청하는 방법</span></h2>
 
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-6 rounded-r-xl mb-8">
             <h3 class="text-sm font-bold text-indigo-900 mb-2">SQL (Structured Query Language, 구조화 질의 언어)</h3>
@@ -619,9 +968,9 @@ VALUES ('Strawberry Latte', 7000);</pre>
           </div>
         </section>
 
-        <!-- SECTION 10: STEP 01~02 -->
+        <!-- SECTION 11: STEP 01~02 -->
         <section id="sec-step-01-02" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>STEP 01~02. Table 생성 SQL 요청 & 실행하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>STEP 01~02. Table 생성 SQL 요청 & 실행하기</span></h2>
 
           <!-- STEP 01 -->
           <div class="mb-10 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
@@ -684,9 +1033,9 @@ name, description, price, image_url은 반드시 값이 있도록 설정해줘.
           </div>
         </section>
 
-        <!-- SECTION 11: STEP 03~04 -->
+        <!-- SECTION 12: STEP 03~04 -->
         <section id="sec-step-03-04" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>STEP 03~04. 기존 메뉴 저장 & SELECT로 확인하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>STEP 03~04. 기존 메뉴 저장 & SELECT로 확인하기</span></h2>
 
           <!-- STEP 03 -->
           <div class="mb-10 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
@@ -734,9 +1083,9 @@ SQL을 실행하기 전에 어떤 작업인지 한 줄로 설명해줘.</textare
           </div>
         </section>
 
-        <!-- SECTION 12: STEP 05 -->
+        <!-- SECTION 13: STEP 05 -->
         <section id="sec-step-05" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>STEP 05. 웹사이트에서 메뉴를 읽을 수 있도록 권한 설정하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>STEP 05. 웹사이트에서 메뉴를 읽을 수 있도록 권한 설정하기</span></h2>
 
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-6 rounded-r-xl mb-8">
             <h3 class="text-sm font-bold text-indigo-900 mb-2">RLS (Row Level Security · 접근 규칙)</h3>
@@ -759,9 +1108,9 @@ Supabase SQL Editor에서 사용할 SQL을 작성해줘.
           <p class="text-sm text-indigo-700 font-semibold text-center">메뉴 관리(추가·수정)는 방문자가 아니라 Supabase Dashboard SQL Editor에서 관리자가 직접 진행합니다.</p>
         </section>
 
-        <!-- SECTION 13: STEP 06~07 -->
+        <!-- SECTION 14: STEP 06~07 -->
         <section id="sec-step-06-07" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>STEP 06~07. 웹사이트와 Supabase 연결하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>STEP 06~07. 웹사이트와 Supabase 연결하기</span></h2>
 
           <!-- STEP 06 -->
           <div class="mb-10 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
@@ -804,9 +1153,9 @@ mellow-bean<br>
           </div>
         </section>
 
-        <!-- SECTION 14: STEP 08~09 -->
+        <!-- SECTION 15: STEP 08~09 -->
         <section id="sec-step-08-09" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>STEP 08~09. 메뉴 불러오기 & 메뉴 줄 자동 생성으로 전환하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">15.</span><span>STEP 08~09. 메뉴 불러오기 & 메뉴 줄 자동 생성으로 전환하기</span></h2>
 
           <!-- STEP 08 -->
           <div class="mb-10 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
@@ -845,9 +1194,9 @@ Menu Section 이외의 다른 Section은 수정하지 마.</textarea></div>
           </div>
         </section>
 
-        <!-- SECTION 15: STEP 10~11 -->
+        <!-- SECTION 16: STEP 10~11 -->
         <section id="sec-step-10-11" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">15.</span><span>STEP 10~11. 새로운 메뉴 추가하기 — 오늘의 핵심 실습</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">16.</span><span>STEP 10~11. 새로운 메뉴 추가하기 — 오늘의 핵심 실습</span></h2>
 
           <div class="mb-8 p-6 bg-indigo-50/60 border border-indigo-200 rounded-2xl">
             <p class="text-sm text-indigo-950 leading-relaxed">지금부터가 오늘 가장 중요한 실습입니다. 새로운 메뉴 <strong>Strawberry Latte</strong>를 추가하되, <code class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-xs font-mono">index.html</code>, <code class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-xs font-mono">script.js</code>, <code class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-xs font-mono">style.css</code>는 전혀 수정하지 않습니다. 수정할 곳은 오직 <strong>Database</strong>입니다. (딸기 음료 사진은 DAY 03 STEP 01에서 이미 images 폴더에 넣어 두었습니다)</p>
@@ -896,9 +1245,9 @@ SQL을 실행하기 전에 어떤 작업을 하는 코드인지 먼저 설명해
           </div>
         </section>
 
-        <!-- SECTION 16: SQL 주의사항 & 문제 해결하기 -->
+        <!-- SECTION 17: SQL 주의사항 & 문제 해결하기 -->
         <section id="sec-troubleshoot" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">16.</span><span>SQL 사용 시 주의할 점 & 문제 해결하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">17.</span><span>SQL 사용 시 주의할 점 & 문제 해결하기</span></h2>
 
           <div class="mb-8 p-6 bg-amber-50 border border-amber-200 rounded-2xl">
             <h3 class="text-sm font-bold text-amber-900 mb-3">AI가 만들어준 SQL = 무조건 안전한 코드 X</h3>
@@ -939,9 +1288,9 @@ Supabase의 menus Table에는 데이터가 정상적으로 들어있는데 MELLO
         </section>
 
 
-        <!-- SECTION 17: STEP 12~13 (시간이 되면) -->
+        <!-- SECTION 18: STEP 12~13 (시간이 되면) -->
         <section id="sec-step-12-13" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">17.</span><span>STEP 12~13. 메뉴 가격 수정하기 & SQL 더 정확히 요청하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">18.</span><span>STEP 12~13. 메뉴 가격 수정하기 & SQL 더 정확히 요청하기</span></h2>
           <p class="text-xs font-bold text-amber-600 mb-3"><i class="fa-solid fa-clock mr-1"></i>확장 실습 · 시간이 되면</p>
 
           <!-- STEP 12 -->
@@ -977,9 +1326,9 @@ Cream Latte Row의 price만 변경하는 SQL을 만들어줘.
           </div>
         </section>
 
-        <!-- SECTION 18: STEP 14 (시간이 되면) -->
+        <!-- SECTION 19: STEP 14 (시간이 되면) -->
         <section id="sec-step-14" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm transition-all hover:border-indigo-200">
-          <h2 class="doc-h2"><span class="doc-h2__num">18.</span><span>STEP 14. 나만의 메뉴 하나 추가하기</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">19.</span><span>STEP 14. 나만의 메뉴 하나 추가하기</span></h2>
           <p class="text-xs font-bold text-amber-600 mb-3"><i class="fa-solid fa-clock mr-1"></i>확장 실습 · 시간이 되면</p>
 
           <p class="text-sm text-slate-600 mb-5">지금까지는 모두 Strawberry Latte를 추가했습니다. 이제 각자 메뉴 하나(이름·설명·가격·이미지 파일)를 결정합니다. 단, 직접 SQL을 작성하지 않고 <strong>AI에게 SQL을 요청</strong>합니다.</p>
@@ -1003,9 +1352,9 @@ image_url: [이미지 경로]
             <div class="p-2.5 bg-indigo-600 text-white rounded-lg text-center font-bold">나만의 메뉴 줄 생성</div>
           </div>
         </section>
-        <!-- SECTION 19: DAY 04 정리 & 다음 수업 -->
+        <!-- SECTION 20: DAY 04 정리 & 다음 수업 -->
         <section id="sec-summary" class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl p-8 sm:p-12 text-white">
-          <h2 class="doc-h2"><span class="doc-h2__num">19.</span><span>DAY 04 정리 & 다음 수업</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">20.</span><span>DAY 04 정리 & 다음 수업</span></h2>
 
           <div class="mb-8">
             <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-4">DAY 03 → DAY 04 변화</h3>
