@@ -499,6 +499,55 @@ function initPromptEditors() {
   }, true);
 }
 
+// 골라서 조립하는 요청문(.prompt-builder): 버튼을 고르면 data-target 작성 틀에 요청문을 다시 씀
+//   <div class="prompt-builder" data-target="작성틀id" data-head="첫 줄" data-tail="마지막 줄">
+//     <div data-pb-group="용도" data-required data-max="1"> <button type="button" data-value="요청문에 들어갈 말" aria-pressed="true">버튼 글자</button> … </div>
+//   → "- 용도: 요청문에 들어갈 말" 한 줄씩. 고른 게 없는 묶음은 빠짐. data-max가 넘으면 가장 먼저 고른 것을 풂
+function initPromptBuilders() {
+  document.querySelectorAll('.prompt-builder').forEach(function (b) {
+    var ta = document.getElementById(b.dataset.target);
+    if (!ta) return;
+    var groups = Array.prototype.slice.call(b.querySelectorAll('[data-pb-group]'));
+    function chipsOf(g) { return Array.prototype.slice.call(g.querySelectorAll('button[data-value]')); }
+    function build() {
+      var lines = [];
+      if (b.dataset.head) lines.push(b.dataset.head);
+      groups.forEach(function (g) {
+        var vals = chipsOf(g).filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })
+          .map(function (c) { return c.dataset.value; });
+        if (vals.length) lines.push('- ' + g.dataset.pbGroup + ': ' + vals.join(', '));
+      });
+      if (b.dataset.tail) lines.push(b.dataset.tail);
+      ta.value = lines.join('\n');
+      ta.dataset.original = ta.value;
+      try { localStorage.removeItem(promptDraftKey(ta.id)); } catch (e) {}
+      fitPromptEditor(ta);
+    }
+    groups.forEach(function (g) {
+      var max = parseInt(g.dataset.max || '1', 10);
+      var required = g.hasAttribute('data-required');
+      var order = [];
+      chipsOf(g).forEach(function (c) {
+        if (c.getAttribute('aria-pressed') === 'true') order.push(c);
+        else c.setAttribute('aria-pressed', 'false');
+        c.addEventListener('click', function () {
+          if (c.getAttribute('aria-pressed') === 'true') {
+            if (required && order.length === 1) return; // 꼭 고를 묶음은 하나는 남김
+            c.setAttribute('aria-pressed', 'false');
+            order = order.filter(function (x) { return x !== c; });
+          } else {
+            if (order.length >= max) order.shift().setAttribute('aria-pressed', 'false');
+            c.setAttribute('aria-pressed', 'true');
+            order.push(c);
+          }
+          build();
+        });
+      });
+    });
+    build();
+  });
+}
+
 function resetPromptEditor(id) {
   var ta = document.getElementById(id);
   if (!ta) return;
@@ -609,6 +658,7 @@ window.addEventListener('DOMContentLoaded', function () {
   trimPromptBoxes();
   initTopics();
   initPromptEditors();
+  initPromptBuilders();
   initLightbox();
   initTabCards();
   syncSidebarState();

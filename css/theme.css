@@ -1904,3 +1904,24 @@ html.lightbox-open { overflow: hidden; }
 .tone-swatch__bar { display: flex; height: 3.25rem; border-radius: 0.5rem; overflow: hidden; margin-bottom: 0.6rem; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06); }
 .tone-swatch__bar > span { flex: 1; }
 .tone-swatch > b { display: block; text-align: center; font-size: 0.9375rem; font-weight: 700; color: #0f172a; }
+
+/* 골라서 조립하는 요청문 (theme.js initPromptBuilders) — 과목 색은 .prompt-builder의 --pb-on으로 */
+#mainContent .prompt-builder [data-value] {
+  padding: .45rem .85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .7rem;
+  background: #fff;
+  color: #334155;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+#mainContent .prompt-builder [data-value]:hover { border-color: var(--pb-on, var(--brand)); }
+#mainContent .prompt-builder [data-value][aria-pressed="true"] {
+  background: var(--pb-on, var(--brand));
+  border-color: var(--pb-on, var(--brand));
+  color: #fff;
+}
+#mainContent .prompt-builder [data-value]:focus-visible { outline: 2px solid var(--pb-on, var(--brand)); outline-offset: 2px; }

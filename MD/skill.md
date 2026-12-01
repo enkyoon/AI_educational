@@ -194,6 +194,15 @@ AI 강의사이트/
   ```
   동작은 `theme.js`의 `initTabCards`(클릭 · 좌우 화살표). 패널 안 작성 틀도 탭을 열 때 높이를 다시 맞춘다. 패널 id는 페이지 안에서 겹치지 않게.
 
+- **(S) 골라서 조립하는 요청문** (2026-12-01 사용자 요청) — 학생도 강사도 잘 모르는 분야(예: 음악)라 [ ] 칸을 직접 채우기 어려울 때 쓴다. 묶음마다 쉬운 말 버튼을 눌러 고르면 맨 아래 작성 틀에 "- 묶음: 고른 값" 줄로 요청문이 만들어진다. 버튼 글자는 쉬운 말(느림 · 보통 · 빠름 · 매우 빠름), `data-value`에는 AI에게 보낼 말을 쓴다.
+  ```html
+  <div class="prompt-builder" style="--pb-on:#db2777" data-target="작성틀id" data-head="첫 줄" data-tail="마지막 줄">
+    <div data-pb-group="빠르기" data-required data-max="1"><p>라벨</p><div><button type="button" data-value="보통 빠르기" aria-pressed="true">보통</button> …</div></div>
+    <div class="prompt-editor" data-title="완성된 요청문 — 어디에 입력"><textarea id="작성틀id" class="prompt-editor__input">기본 선택으로 만든 요청문</textarea></div>
+  </div>
+  ```
+  `data-required`는 하나는 꼭 남김, `data-max`는 고를 수 있는 개수(넘으면 먼저 고른 것을 풂), 안 고른 묶음은 요청문에서 빠진다. 동작은 `theme.js`의 `initPromptBuilders`, 버튼 모양은 theme.css(`--pb-on`에 과목 색). 예: 스마트스튜디오 DAY 05 5장 음악 요청문.
+
 **용어 정리 패턴**
 - **"개발자들은 / 무슨 뜻인가요? / 우리는 이렇게 말해요" 3칸 표** — 초보자가 몰라도 되는 전문 용어를 소개할 때. 위에 "예전 — 개발자식 요청 / 지금 — 우리말 요청" 비교 카드, 아래에 "영어 용어는 외우지 않아도 되고, AI 답에 나오면 알아보면 충분"을 붙인다. 개발자 용어 칸은 `text-slate-500`. (예: 바이브코딩 DAY 07 화면 배치, DAY 08 디자인 다듬기)
 
@@ -263,6 +272,7 @@ AI 강의사이트/
 - `initDayNav` — `day-nav-config.js`의 `window.DAY_NAV[과목명]`과 `#authGate`의 `data-subject` · `data-day`로 헤더 DAY 드롭다운과 하단 이전/다음 버튼 생성 (`href`가 없으면 "준비중")
 - `buildTocParts` — `p.toc-group`을 접고 펴는 PART 버튼으로
 - `initPromptEditors` / `resetPromptEditor` — 작성 틀의 높이 자동 조절 · 이 브라우저에 임시 저장 · 처음으로
+- `initPromptBuilders` — 골라서 조립하는 요청문(5절 (S)): 버튼을 고를 때마다 작성 틀을 다시 씀
 - `copyTextById` / `copyToClipboard` — 복사 + 토스트
 - `initLightbox` 이미지 확대 · `initTopics` 주제 카드 · `initTabCards` 탭 카드 · `fixCenteredText` 가운데 정렬 문단 보정 · 읽기 진행바 · 맨 위로 버튼 · 목차 현재 위치 강조
 - 다크 모드는 없다(2026-10 제거). 밝은 화면 하나로만 만든다.
