@@ -493,6 +493,10 @@ function initPromptEditors() {
   });
   fitPromptEditors();
   window.addEventListener('resize', fitPromptEditors);
+  // 접어 둔 <details> 안의 작성 틀은 높이가 0으로 잡히므로 펼칠 때 다시 맞춤
+  document.addEventListener('toggle', function (e) {
+    if (e.target.open) e.target.querySelectorAll('textarea.prompt-editor__input').forEach(fitPromptEditor);
+  }, true);
 }
 
 function resetPromptEditor(id) {
