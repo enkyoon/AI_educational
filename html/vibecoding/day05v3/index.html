@@ -153,7 +153,7 @@
             </div>
             <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-6">
               <span class="text-xs font-semibold text-indigo-500 block mb-2">핵심목표</span>
-              <p class="text-indigo-900 font-bold text-base leading-relaxed">내 사이트에서 이메일과 구글로 실제 가입 · 로그인 · 로그아웃이 되고, Supabase Users에서 내 계정 확인하기</p>
+              <p class="text-indigo-900 font-bold text-base leading-relaxed">내 컴퓨터와 공개 사이트(GitHub Pages) 양쪽에서 이메일과 구글로 실제 가입 · 로그인 · 로그아웃이 되고, Supabase Users에서 내 계정 확인하기</p>
             </div>
           </div>
         </section>
@@ -168,7 +168,7 @@
             <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">3</span><span>Header 로그인 상태 · 로그아웃</span></div>
             <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">4</span><span>Google Cloud에서 열쇠 만들기</span></div>
             <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">5</span><span>Supabase에 구글 연결</span></div>
-            <div class="p-3.5 bg-indigo-600 text-white rounded-xl font-bold flex items-center gap-2.5 text-sm"><span class="w-6 h-6 shrink-0 rounded-full bg-white text-indigo-600 text-xs font-bold flex items-center justify-center">6</span><span>구글로 로그인 성공 확인</span></div>
+            <div class="p-3.5 bg-indigo-600 text-white rounded-xl font-bold flex items-center gap-2.5 text-sm"><span class="w-6 h-6 shrink-0 rounded-full bg-white text-indigo-600 text-xs font-bold flex items-center justify-center">6</span><span>내 컴퓨터 · 공개 사이트에서 구글 로그인 확인</span></div>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6">
@@ -177,6 +177,7 @@
               <li>• DAY 04의 MELLOW BEAN 프로젝트(supabase-client.js가 있는 상태)가 있다면 그대로 이어서 씁니다.</li>
               <li>• 없다면 <a href="../day03v2/index.html#sec-goal" class="text-indigo-600 underline underline-offset-2">DAY 03의 완성 예시</a>를 폴더째 복사해서 시작하고, Supabase 새 프로젝트를 만든 뒤 Claude Code에 <strong>"Supabase 연결 파일 supabase-client.js를 만들어줘. Publishable Key만 써"</strong>라고 요청하세요. 로그인은 메뉴 Database 없이도 만들 수 있습니다.</li>
               <li>• 구글 계정(Gmail) — 뒤에서 Google Cloud에 로그인할 때 씁니다.</li>
+              <li>• DAY 04 마지막에 받은 내 GitHub Pages 주소 (<code>https://아이디.github.io/저장소이름/</code>) — 기억나지 않으면 GitHub 저장소 → <b>Settings</b> → <b>Pages</b> 위쪽에서 확인합니다.</li>
             </ul>
           </div>
         </section>
@@ -267,8 +268,14 @@
         <section id="sec-step-01">
           <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>STEP 01. Supabase에서 이메일 로그인 준비하기</span></h2>
 
+          <div class="flex items-start gap-3 p-4 mb-8 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬 브라우저의 Supabase 웹사이트</span>
+            <p class="text-slate-700 leading-relaxed">크롬을 열고 주소창에 <code>supabase.com</code>을 입력합니다. DAY 04에 쓴 GitHub 계정으로 로그인한 뒤, 프로젝트 목록에서 <b>DAY 04에 만든 mellow-bean 프로젝트</b>를 누릅니다. 이 탭은 오늘 수업 내내 열어 둡니다.</p></div>
+          </div>
+
           <div class="max-w-md mx-auto space-y-1 text-center text-sm font-semibold text-slate-800 mb-8">
-            <div class="p-3 bg-white rounded-xl border border-indigo-100 shadow-xs">Supabase Dashboard → 왼쪽 메뉴 <strong>Authentication</strong></div>
+            <div class="p-3 bg-white rounded-xl border border-indigo-100 shadow-xs">mellow-bean 프로젝트 화면 → 왼쪽 메뉴 <strong>Authentication</strong></div>
             <div class="flex justify-center text-indigo-500 py-0.5"><i class="fa-solid fa-arrow-down text-xs"></i></div>
             <div class="p-3 bg-white rounded-xl border border-indigo-100 shadow-xs"><strong>Sign In / Providers</strong> → <strong>Email</strong>이 켜져 있는지 확인</div>
             <div class="flex justify-center text-indigo-500 py-0.5"><i class="fa-solid fa-arrow-down text-xs"></i></div>
@@ -294,6 +301,12 @@
             <h3 class="text-base font-bold text-slate-900 mt-3 mb-1">로그인 페이지 만들기</h3>
             <p class="text-sm text-slate-600 mb-5">회원가입과 로그인을 한 페이지에서 할 수 있게 만듭니다. DAY 04에서 만든 Supabase 연결 파일(supabase-client.js)을 그대로 씁니다.</p>
 
+            <div class="flex items-start gap-3 p-4 mb-5 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+              <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+              <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code의 Claude Code 창</span>
+              <p class="text-slate-700 leading-relaxed">VS Code를 열고 <b>File</b> → <b>Open Folder</b>로 MELLOW BEAN 폴더를 엽니다. 오른쪽 위 <b>주황색 별 모양 아이콘</b>을 눌러 Claude Code 창을 열고, 아래 프롬프트를 붙여 넣습니다.</p></div>
+            </div>
+
             <div class="prompt-editor" data-title="프롬프트 01 — Claude Code에 입력하기"><textarea id="tpl01" class="prompt-editor__input">
 MELLOW BEAN 카페 사이트에 Supabase Auth로 이메일 회원가입과 로그인 기능을 만들고 싶어.
 login.html 페이지를 새로 만들어줘.
@@ -315,10 +328,15 @@ getSession / onAuthStateChange — 지금 로그인되어 있는지 확인 / 로
           <div class="p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
             <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">STEP 03</span>
             <h3 class="text-base font-bold text-slate-900 mt-3 mb-1">직접 가입하고 Supabase에서 확인하기</h3>
+            <div class="flex items-start gap-3 p-4 mt-4 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+              <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+              <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code에서 열고, 크롬에서 가입 · 확인</span>
+              <p class="text-slate-700 leading-relaxed">VS Code 왼쪽 파일 목록에서 <b>login.html</b>을 마우스 오른쪽 버튼으로 누르고 <b>Open with Live Server</b>를 누르면 크롬에 가입 화면이 열립니다. 가입한 뒤에는 크롬의 <b>Supabase 탭</b>(STEP 01에서 열어 둔 것)으로 가서 확인합니다.</p></div>
+            </div>
             <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 my-5">
-              <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">1</span><span>login.html을 브라우저로 열기</span></div>
-              <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">2</span><span>내 이메일로 회원가입</span></div>
-              <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">3</span><span>Supabase → Authentication → Users 새로고침</span></div>
+              <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">1</span><span>VS Code에서 login.html 오른쪽 클릭 → Open with Live Server</span></div>
+              <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">2</span><span>크롬에 열린 화면에서 내 이메일로 회원가입</span></div>
+              <div class="p-3.5 bg-white rounded-xl border border-indigo-100 flex items-center gap-2.5 text-sm font-semibold text-slate-800"><span class="w-6 h-6 shrink-0 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold flex items-center justify-center">3</span><span>크롬의 Supabase 탭 → Authentication → Users 새로고침</span></div>
               <div class="p-3.5 bg-indigo-600 text-white rounded-xl font-bold flex items-center gap-2.5 text-sm"><span class="w-6 h-6 shrink-0 rounded-full bg-white text-indigo-600 text-xs font-bold flex items-center justify-center">4</span><span>내 이메일이 보이면 성공</span></div>
             </div>
 
@@ -346,6 +364,12 @@ getSession / onAuthStateChange — 지금 로그인되어 있는지 확인 / 로
           <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>STEP 04. 로그인 상태 표시 · 로그아웃</span></h2>
 
           <p class="text-sm text-slate-600 mb-6">로그인했다는 것을 화면이 알아야 합니다. Header 오른쪽을 로그인 상태에 따라 다르게 보여 줍니다.</p>
+
+          <div class="flex items-start gap-3 p-4 mb-8 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code의 Claude Code 창, 확인은 크롬</span>
+            <p class="text-slate-700 leading-relaxed">프롬프트 02는 VS Code의 Claude Code 창에 넣습니다. 확인은 Live Server로 열린 크롬 탭에서 <b>index.html</b>을 새로고침해서 합니다. 저장(Commit)은 VS Code 왼쪽의 <b>Source Control</b>에서 합니다.</p></div>
+          </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
@@ -379,7 +403,7 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
 
           <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700">
             <i class="fa-solid fa-floppy-disk text-indigo-500 mt-1"></i>
-            <p><strong>세이브 포인트</strong> — 로그인이 잘 되면 지금 Commit해 두세요 (메시지 예: "회원가입·로그인 기능 추가"). <span class="text-slate-500">방법이 기억나지 않으면 <a href="../day03v2/index.html#sec-git-save" class="text-indigo-600 underline underline-offset-2">DAY 03의 Git 저장 과정</a>을 참고하세요.</span></p>
+            <p><strong>세이브 포인트</strong> — 로그인이 잘 되면 VS Code 왼쪽 <b>Source Control</b>에서 지금 Commit해 두세요 (메시지 예: "회원가입·로그인 기능 추가"). <span class="text-slate-500">방법이 기억나지 않으면 <a href="../day03v2/index.html#sec-git-save" class="text-indigo-600 underline underline-offset-2">DAY 03의 Git 저장 과정</a>을 참고하세요.</span></p>
           </div>
         </section>
 
@@ -418,12 +442,31 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
             </svg>
           </figure>
 
-          <h3 class="text-base font-bold text-slate-900 mb-4">헷갈리는 주소 두 개 — 어디에 적는지만 기억하기</h3>
+          <h3 class="text-base font-bold text-slate-900 mb-4">구글 로그인에는 왜 주소 등록이 필요할까?</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">1교시의 이메일 로그인은 내 사이트 안에서 끝나서 주소를 따로 등록하지 않았습니다. 구글 로그인은 다릅니다. 손님을 구글 로그인 창으로 <strong>잠깐 내보냈다가 다시 데려와야</strong> 합니다. 그래서 구글과 Supabase는 "어느 사이트에서 온 요청인지, 어디로 돌려보내도 되는지"를 미리 등록된 주소와 맞춰 봅니다. 등록되지 않은 주소면 로그인을 막습니다. 다른 사이트가 내 열쇠를 몰래 가져다 쓰지 못하게 하려는 것입니다.</p>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">내 사이트 주소는 두 개입니다</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-1">내 컴퓨터 주소 — 작업실</span>
+              <code class="block mb-2">http://127.0.0.1:5500</code>
+              <p class="text-slate-600">VS Code의 Live Server로 열 때 주소입니다. 고치고 바로 눌러 볼 수 있어서 수업 중 실습은 여기서 합니다. 나만 볼 수 있습니다.</p>
+            </div>
+            <div class="p-5 bg-indigo-50/40 border border-indigo-200 rounded-xl text-sm">
+              <span class="font-bold text-indigo-900 block mb-1">공개 주소 — 손님이 오는 가게</span>
+              <code class="block mb-2">https://아이디.github.io/저장소이름/</code>
+              <p class="text-slate-700">DAY 04에 GitHub Pages로 공개한 주소입니다. 다른 사람은 이 주소로 들어와 로그인합니다. 고친 내용은 Push한 뒤 1~2분 지나야 반영됩니다.</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed mb-8">구글은 <strong>등록된 주소에서 온 로그인만</strong> 받아 줍니다. 작업실 주소만 등록하면 손님이 가게에서 로그인할 수 없고, 가게 주소만 등록하면 수업 중에 고칠 때마다 Push하고 기다려야 확인할 수 있습니다. 그래서 <strong>두 주소를 모두 등록합니다.</strong> 하나를 지우면 그쪽의 구글 로그인만 막힙니다.</p>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">어느 주소를 어디에 적는지 — 다음 STEP에서 이 표를 보며 입력하기</h3>
           <div class="overflow-x-auto mb-6">
-            <table class="w-full text-sm border-collapse min-w-[560px]">
+            <table class="w-full text-sm border-collapse min-w-[600px]">
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">주소</th><th class="p-3 border border-slate-200 font-bold text-slate-700">어디에 적나</th><th class="p-3 border border-slate-200 font-bold text-slate-700">뜻</th></tr></thead>
               <tbody class="divide-y divide-slate-200">
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">내 사이트 주소<br><code class="font-normal">http://127.0.0.1:5500</code></td><td class="p-3 border border-slate-200">구글 — 승인된 JavaScript 원본<br>Supabase — URL Configuration</td><td class="p-3 border border-slate-200">로그인을 시작하고 다시 돌아올 곳</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">내 컴퓨터 주소<br><code class="font-normal">http://127.0.0.1:5500</code></td><td class="p-3 border border-slate-200">구글 — 승인된 JavaScript 원본<br>Supabase — Redirect URLs</td><td class="p-3 border border-slate-200" rowspan="2">로그인을 시작하고 다시 돌아올 곳</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 주소<br><code class="font-normal">https://아이디.github.io/저장소이름/</code></td><td class="p-3 border border-slate-200">구글 — 승인된 JavaScript 원본 (<code>https://아이디.github.io</code>까지만)<br>Supabase — Site URL · Redirect URLs</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Supabase Callback URL<br><code class="font-normal">https://프로젝트.supabase.co/auth/v1/callback</code></td><td class="p-3 border border-slate-200">구글 — 승인된 리디렉션 URI</td><td class="p-3 border border-slate-200">구글이 확인 결과를 보내는 곳</td></tr>
               </tbody>
             </table>
@@ -437,11 +480,18 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
 
           <p class="text-sm text-slate-600 mb-6">구글에 "MELLOW BEAN이 구글 로그인을 요청해도 된다"고 등록하고, 열쇠 두 개(클라이언트 ID · 클라이언트 보안 비밀)를 받습니다. <strong>결제 정보는 필요 없습니다.</strong></p>
 
+          <div class="flex items-start gap-3 p-4 mb-8 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬 브라우저의 Google Cloud 웹사이트</span>
+            <p class="text-slate-700 leading-relaxed">STEP 05는 처음부터 끝까지 구글이 운영하는 <b>Google Cloud 웹사이트</b>에서 합니다. VS Code나 Supabase가 아닙니다. 크롬에서 <b>새 탭</b>을 열고 주소창에 <code>console.cloud.google.com</code>을 입력한 뒤 내 Gmail 계정으로 로그인합니다. 중간에 한 번만 Supabase 탭에 다녀옵니다(17번).</p></div>
+          </div>
+
           <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
-            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">① 프로젝트 만들기</span>
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">① Google Cloud에서 프로젝트 만들기</span>
+            <p class="text-xs text-slate-500 mt-3">여기서 만드는 "프로젝트"는 구글에 MELLOW BEAN을 등록해 두는 칸입니다. DAY 04의 Supabase 프로젝트나 VS Code의 사이트 폴더와는 다른 것입니다.</p>
             <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5">
-              <li><code>console.cloud.google.com</code>에 들어가 내 구글 계정으로 로그인합니다. 처음이면 약관 동의와 국가 선택이 나옵니다.</li>
-              <li>화면 위쪽의 <b>프로젝트 선택</b>을 누릅니다.</li>
+              <li>크롬 새 탭에서 <code>console.cloud.google.com</code>에 들어가 내 구글 계정으로 로그인합니다. 처음이면 약관 동의와 국가 선택이 나옵니다.</li>
+              <li>Google Cloud 화면 맨 위, <b>Google Cloud 로고 옆</b>의 <b>프로젝트 선택</b>을 누릅니다.</li>
               <li><b>새 프로젝트</b>를 누릅니다.</li>
               <li>프로젝트 이름에 <code>mellow-bean-login</code>을 입력하고 <b>만들기</b>를 누릅니다. 조직을 물으면 "조직 없음"으로 둡니다.</li>
               <li>다시 <b>프로젝트 선택</b>을 눌러 방금 만든 프로젝트를 고릅니다.</li>
@@ -449,28 +499,34 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
           </div>
 
           <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
-            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">② 로그인 화면 정보 · 대상</span>
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">② Google Cloud에서 로그인 화면 정보 · 대상 정하기</span>
             <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5" start="6">
-              <li>위쪽 검색창에 <code>Google Auth Platform</code>을 입력해 들어갑니다.</li>
+              <li>Google Cloud 화면 맨 위 가운데 검색창에 <code>Google Auth Platform</code>을 입력하고, 나온 결과를 눌러 들어갑니다.</li>
               <li><b>시작하기</b>를 누릅니다.</li>
               <li>앱 이름에 <code>MELLOW BEAN</code>, 사용자 지원 이메일에 내 Gmail을 고르고 <b>다음</b>을 누릅니다.</li>
               <li>대상(Audience)에서 <b>외부</b>를 고르고 <b>다음</b>을 누릅니다.</li>
               <li>연락처 이메일에 내 Gmail을 입력하고 <b>다음</b>을 누릅니다.</li>
               <li>정책 동의에 체크하고 <b>만들기</b>를 누릅니다.</li>
-              <li>왼쪽 메뉴 <b>대상</b> → <b>테스트 사용자</b>의 <b>사용자 추가</b>를 누르고 내 Gmail을 넣어 저장합니다.</li>
+              <li>Google Auth Platform 왼쪽 메뉴 <b>대상</b> → <b>테스트 사용자</b>의 <b>사용자 추가</b>를 누르고 내 Gmail을 넣어 저장합니다.</li>
             </ol>
             <p class="text-xs text-slate-500 mt-4">지금 앱은 "테스트 중" 상태라서 <strong>테스트 사용자에 적은 계정만</strong> 구글 로그인을 할 수 있습니다. 수업용으로는 이것으로 충분합니다.</p>
           </div>
 
           <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
-            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">③ 클라이언트(열쇠) 만들기</span>
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">③ Google Cloud에서 클라이언트(열쇠) 만들기</span>
             <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5" start="13">
-              <li>왼쪽 메뉴 <b>클라이언트</b>(Clients) → <b>클라이언트 만들기</b>를 누릅니다.</li>
+              <li>Google Auth Platform 왼쪽 메뉴 <b>클라이언트</b>(Clients) → <b>클라이언트 만들기</b>를 누릅니다.</li>
               <li>애플리케이션 유형에서 <b>웹 애플리케이션</b>을 고릅니다.</li>
               <li>이름에 <code>mellow-bean-web</code>을 입력합니다.</li>
-              <li><b>승인된 JavaScript 원본</b>의 <b>URI 추가</b>를 누르고 <code>http://127.0.0.1:5500</code>을 넣습니다. 한 번 더 눌러 <code>http://localhost:5500</code>도 넣습니다.</li>
-              <li>새 탭에서 Supabase → <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Google</b>을 펼치고 <b>Callback URL</b>을 복사합니다.</li>
-              <li>구글 화면으로 돌아와 <b>승인된 리디렉션 URI</b>의 <b>URI 추가</b>를 누르고 복사한 주소를 붙여 넣습니다.</li>
+              <li><b>승인된 JavaScript 원본</b>의 <b>URI 추가</b>를 세 번 눌러 아래 세 주소를 하나씩 넣습니다.
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><code>http://127.0.0.1:5500</code> — 내 컴퓨터</li>
+                  <li><code>http://localhost:5500</code> — 내 컴퓨터 (다른 이름)</li>
+                  <li><code>https://아이디.github.io</code> — 공개 주소. <strong>저장소 이름과 끝의 <code>/</code>는 빼고</strong> 넣습니다. 이 칸은 사이트 이름까지만 받습니다.</li>
+                </ul>
+              </li>
+              <li><b>잠깐 Supabase로</b> — 크롬의 Supabase 탭(mellow-bean 프로젝트)으로 바꿔 <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Google</b>을 펼치고 <b>Callback URL</b>을 복사합니다. 아직 아무것도 켜거나 저장하지 않습니다.</li>
+              <li>크롬의 <b>Google Cloud 탭</b>으로 돌아와 <b>승인된 리디렉션 URI</b>의 <b>URI 추가</b>를 누르고 복사한 주소를 붙여 넣습니다.</li>
               <li><b>만들기</b>를 누릅니다.</li>
               <li>나타난 <b>클라이언트 ID</b>와 <b>클라이언트 보안 비밀</b>을 복사해 메모장에 잠깐 붙여 둡니다.</li>
             </ol>
@@ -487,23 +543,34 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
         <section id="sec-google-supabase">
           <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>STEP 06. Supabase에 구글 연결 · 주소 등록</span></h2>
 
+          <div class="flex items-start gap-3 p-4 mb-8 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬 브라우저의 Supabase 웹사이트</span>
+            <p class="text-slate-700 leading-relaxed">Google Cloud 탭은 닫지 말고 두고, 크롬의 <b>Supabase 탭</b>으로 바꿉니다. 탭이 없으면 새 탭에서 <code>supabase.com</code> → <b>mellow-bean 프로젝트</b>를 누릅니다. STEP 05에서 메모장에 붙여 둔 클라이언트 ID와 보안 비밀도 옆에 띄워 둡니다.</p></div>
+          </div>
+
           <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
-            <li>Supabase → <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Google</b>을 펼칩니다.</li>
+            <li>mellow-bean 프로젝트 화면 왼쪽 메뉴 <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Google</b>을 펼칩니다.</li>
             <li><b>Enable Sign in with Google</b>을 켭니다.</li>
             <li><b>Client IDs</b> 칸에 클라이언트 ID를 붙여 넣습니다.</li>
             <li><b>Client Secret</b> 칸에 클라이언트 보안 비밀을 붙여 넣습니다.</li>
             <li><b>Save</b>를 누릅니다.</li>
-            <li>왼쪽 메뉴 <b>URL Configuration</b>으로 갑니다.</li>
+            <li>같은 Authentication 화면의 왼쪽 메뉴 <b>URL Configuration</b>으로 갑니다.</li>
             <li>아래 표대로 입력하고 저장합니다.</li>
           </ol>
           <div class="overflow-x-auto mb-6">
             <table class="w-full text-sm border-collapse min-w-[520px]">
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">항목</th><th class="p-3 border border-slate-200 font-bold text-slate-700">설정</th></tr></thead>
               <tbody class="divide-y divide-slate-200">
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Site URL</td><td class="p-3 border border-slate-200"><code>http://127.0.0.1:5500</code> <span class="text-slate-500">— DAY 08에 공개 주소로 바꿉니다</span></td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Redirect URLs → Add URL</td><td class="p-3 border border-slate-200"><code>http://127.0.0.1:5500/**</code> 와 <code>http://localhost:5500/**</code></td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Site URL</td><td class="p-3 border border-slate-200"><code>https://아이디.github.io/저장소이름/</code> <span class="text-slate-500">— 공개 주소 하나만 넣습니다</span></td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Redirect URLs → Add URL</td><td class="p-3 border border-slate-200">세 번 눌러 하나씩 넣습니다.<br><code>http://127.0.0.1:5500/**</code><br><code>http://localhost:5500/**</code><br><code>https://아이디.github.io/저장소이름/**</code></td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="p-4 bg-white rounded-xl border border-slate-200 mb-6 text-sm text-slate-700 leading-relaxed">
+            <span class="text-xs font-bold text-slate-500 block mb-2">두 칸은 이렇게 다릅니다</span>
+            <p class="mb-1"><b>Redirect URLs</b> — 로그인이 끝난 뒤 돌려보내도 되는 주소 목록입니다. 두 주소 모두 여기 있어야 각자 시작한 곳으로 돌아옵니다. 끝의 <code>/**</code>는 "이 주소 아래 모든 페이지"라는 뜻입니다.</p>
+            <p><b>Site URL</b> — 목록에 없는 곳에서 로그인했을 때 대신 보내는 기본 주소입니다. 손님이 오는 공개 주소를 넣어 둡니다.</p>
           </div>
           <p class="text-xs text-slate-500">메뉴 이름과 위치는 Supabase 업데이트에 따라 조금 다를 수 있습니다.</p>
         </section>
@@ -512,25 +579,42 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
         <section id="sec-google-button">
           <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>STEP 07. [Google로 계속하기] 버튼 붙이고 확인하기</span></h2>
 
+          <div class="flex items-start gap-3 p-4 mb-8 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code에서 만들고, 크롬에서 확인</span>
+            <p class="text-slate-700 leading-relaxed">프롬프트 03은 <b>VS Code의 Claude Code 창</b>에 넣습니다. 확인하기 ①은 Live Server로 열린 <b>크롬 탭</b>에서, 확인하기 ②는 VS Code <b>Source Control</b>에서 Push한 뒤 <b>크롬 시크릿 창</b>에서 합니다. Users 확인은 크롬의 Supabase 탭에서 합니다.</p></div>
+          </div>
+
           <div class="prompt-editor" data-title="프롬프트 03 — Claude Code에 입력하기"><textarea id="d5p03" class="prompt-editor__input">
 login.html에 [Google로 계속하기] 버튼을 추가해줘.
 Supabase Auth의 signInWithOAuth로 구글 로그인을 하고, 로그인이 끝나면 index.html로 돌아오게 해줘.
-돌아오는 주소는 지금 열려 있는 사이트 주소를 기준으로 만들어줘. (Live Server와 나중에 공개할 주소에서 모두 동작하게)
+돌아오는 주소는 지금 열려 있는 사이트 주소를 기준으로 만들어줘.
+Live Server(http://127.0.0.1:5500)와 GitHub Pages(https://아이디.github.io/저장소이름/) 두 곳에서 모두 동작해야 해. GitHub Pages는 주소 뒤에 저장소 이름이 붙는 것도 고려해줘.
 Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코드에 넣지 마.
 기존 이메일 가입 · 로그인과 디자인은 그대로 둬.</textarea></div>
 
-          <h3 class="text-lg mt-16 pt-12 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">확인하기</h3>
+          <h3 class="text-lg mt-16 pt-12 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">확인하기 ① 내 컴퓨터(Live Server)에서</h3>
           <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
-            <li>Header의 <b>로그아웃</b>을 눌러 로그아웃합니다.</li>
-            <li>login.html에서 <b>Google로 계속하기</b>를 누릅니다.</li>
-            <li>테스트 사용자로 등록한 구글 계정을 고릅니다.</li>
-            <li>index.html로 돌아와 Header에 내 이름이 보이는지 확인합니다.</li>
-            <li>Supabase → <b>Authentication</b> → <b>Users</b>를 새로고침하고, 새 줄의 로그인 방법(Provider)이 <code>google</code>인지 봅니다.</li>
+            <li>Live Server로 열린 크롬 탭(주소 <code>127.0.0.1:5500</code>)에서 Header의 <b>로그아웃</b>을 눌러 로그아웃합니다.</li>
+            <li>Header의 <b>로그인</b>을 눌러 login.html로 가서 <b>Google로 계속하기</b>를 누릅니다.</li>
+            <li>구글 계정 고르는 창이 뜨면 테스트 사용자로 등록한 구글 계정을 고릅니다.</li>
+            <li>주소창이 <code>127.0.0.1:5500</code>인 index.html로 돌아오고, Header에 내 이름이 보이는지 확인합니다.</li>
+            <li>크롬의 Supabase 탭에서 <b>Authentication</b> → <b>Users</b>를 새로고침하고, 로그인 방법(Provider) 칸에 <code>google</code>이 보이는지 봅니다.</li>
           </ol>
           <div class="p-4 bg-white rounded-xl border border-slate-200 mb-8">
-            <span class="text-xs font-bold text-slate-500 block mb-2">관찰해 보기 — 정답 찾기가 아닙니다</span>
-            <p class="text-sm text-slate-700">같은 Gmail로 이메일 가입도 했다면, Users에서 한 회원으로 합쳐졌는지 따로 생겼는지 보세요. 설정에 따라 다릅니다.</p>
+            <span class="text-xs font-bold text-slate-500 block mb-2">새 줄이 안 생겼다면</span>
+            <p class="text-sm text-slate-700">1교시에 같은 Gmail로 이메일 가입을 했다면, Supabase가 같은 사람으로 보고 <strong>기존 줄에 google을 덧붙일 수 있습니다.</strong> 새 줄이 생겨도, 기존 줄에 google이 추가돼도 성공입니다.</p>
           </div>
+
+          <h3 class="text-lg mt-12 pt-10 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">확인하기 ② 공개 사이트(GitHub Pages)에서</h3>
+          <p class="text-sm text-slate-600 mb-4">손님이 실제로 들어오는 곳에서도 되는지 봅니다. 이번에는 Push까지 해야 공개 사이트에 반영됩니다.</p>
+          <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
+            <li>VS Code 왼쪽 <b>Source Control</b>에서 Stage → Commit("이메일 · 구글 로그인") → <b>Push</b>합니다.</li>
+            <li>1~2분 기다린 뒤 크롬 오른쪽 위 점 세 개 → <b>새 시크릿 창</b>을 열고, 주소창에 내 공개 주소 <code>https://아이디.github.io/저장소이름/</code>를 입력합니다. 예전 화면이 보이면 조금 더 기다렸다가 새로고침합니다.</li>
+            <li>Header의 <b>로그인</b> → 이메일로 로그인해 봅니다. 이메일 로그인은 주소 등록이 필요 없어서 바로 됩니다.</li>
+            <li>로그아웃한 뒤 <b>Google로 계속하기</b>를 누릅니다.</li>
+            <li>로그인 후 주소창이 <strong><code>github.io</code>로 돌아오는지</strong> 봅니다. <code>127.0.0.1</code>로 가면 아래 표에서 원인을 찾습니다.</li>
+          </ol>
 
           <h3 class="text-base font-bold text-slate-900 mb-4">안 될 때 — 화면에 나오는 말로 원인 찾기</h3>
           <div class="overflow-x-auto mb-6">
@@ -539,14 +623,17 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
               <tbody class="divide-y divide-slate-200">
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>redirect_uri_mismatch</code></td><td class="p-3 border border-slate-200">구글에 넣은 리디렉션 URI가 Supabase Callback URL과 한 글자라도 다름</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>403 access_denied</code> · "앱이 테스트 중"</td><td class="p-3 border border-slate-200">대상 → 테스트 사용자에 그 Gmail이 없음</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">로그인은 됐는데 엉뚱한 주소로 돌아감</td><td class="p-3 border border-slate-200">Supabase URL Configuration의 Redirect URLs에 <code>127.0.0.1:5500/**</code>가 없음</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">내 컴퓨터에서 로그인했는데 공개 사이트로 돌아감</td><td class="p-3 border border-slate-200">Redirect URLs에 <code>http://127.0.0.1:5500/**</code>가 없어서 Supabase가 기본 주소(Site URL)로 보냄</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 사이트에서 로그인했는데 <code>127.0.0.1</code>로 돌아감 · 페이지를 찾을 수 없음</td><td class="p-3 border border-slate-200">Redirect URLs에 <code>https://아이디.github.io/저장소이름/**</code>가 없음. 또는 돌아오는 주소에 저장소 이름이 빠짐 → Claude Code에게 "GitHub Pages에서 구글 로그인 후 돌아오는 주소가 틀려. 저장소 이름까지 포함하게 고쳐줘"</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 사이트에서만 <code>origin</code> · 승인되지 않음 오류</td><td class="p-3 border border-slate-200">구글 승인된 JavaScript 원본에 <code>https://아이디.github.io</code>가 없음 (저장 후 반영까지 몇 분 걸릴 수 있음)</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 사이트에 [Google로 계속하기] 버튼이 없음</td><td class="p-3 border border-slate-200">Push를 안 했거나 아직 반영 전. GitHub 저장소에서 login.html이 바뀌었는지 확인</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>Unsupported provider</code></td><td class="p-3 border border-slate-200">Supabase에서 Google을 켜고 Save를 누르지 않음</td></tr>
               </tbody>
             </table>
           </div>
           <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700">
             <i class="fa-solid fa-floppy-disk text-indigo-500 mt-1" aria-hidden="true"></i>
-            <p><strong>세이브 포인트</strong> — 구글 로그인이 되면 Commit해 두세요 (메시지 예: "구글 로그인").</p>
+            <p><strong>세이브 포인트</strong> — 확인하기 ②에서 Commit · Push를 이미 했습니다. 고친 것이 더 있으면 다시 Commit · Push하세요.</p>
           </div>
         </section>
 
@@ -556,16 +643,22 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
 
           <p class="text-sm text-slate-600 mb-6">구조는 구글과 같습니다. <strong>그 회사 개발자 사이트에 앱 등록 → 열쇠 받기 → Supabase에 넣기 → 버튼.</strong> 카카오는 Supabase가 기본으로 지원하지만, 등록 화면과 동의항목이 까다로워 수업에서는 순서만 안내합니다.</p>
 
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬의 카카오 개발자 웹사이트 → Supabase → VS Code</span>
+            <p class="text-slate-700 leading-relaxed">1~7번은 카카오가 운영하는 <b>카카오 개발자 웹사이트</b>(<code>developers.kakao.com</code>)에서, 8번은 크롬의 <b>Supabase 탭</b>에서, 9번은 <b>VS Code의 Claude Code 창</b>에서 합니다.</p></div>
+          </div>
+
           <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
-            <li><code>developers.kakao.com</code>에 카카오 계정으로 로그인합니다.</li>
+            <li>크롬 새 탭에서 <code>developers.kakao.com</code>에 들어가 카카오 계정으로 로그인합니다.</li>
             <li><b>앱</b> → <b>앱 만들기</b>로 앱을 만듭니다.</li>
             <li><b>앱 설정</b> → <b>앱</b> → <b>플랫폼 키</b>에서 <b>REST API 키</b>를 확인합니다. 이것이 Client ID입니다.</li>
             <li>같은 화면에서 <b>카카오 로그인 Client Secret</b>을 확인하고 활성화합니다.</li>
-            <li><b>카카오 로그인 Redirect URI</b>에 Supabase의 Callback URL을 넣습니다 (Supabase → Sign In / Providers → Kakao에서 복사).</li>
+            <li><b>카카오 로그인 Redirect URI</b>에 Supabase의 Callback URL을 넣습니다 (크롬의 Supabase 탭 → Authentication → Sign In / Providers → Kakao에서 복사).</li>
             <li><b>제품 설정</b> → <b>카카오 로그인</b> → <b>일반</b>에서 사용 설정을 ON으로 바꿉니다.</li>
             <li><b>동의항목</b>에서 닉네임 · 프로필 사진을 설정합니다.</li>
-            <li>Supabase → <b>Sign In / Providers</b> → <b>Kakao</b>를 켜고, REST API 키와 Client Secret을 넣고 저장합니다.</li>
-            <li>버튼 요청은 STEP 07 프롬프트에서 "구글"을 "카카오"로, provider를 <code>kakao</code>로 바꿔 씁니다.</li>
+            <li>크롬의 Supabase 탭 → <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Kakao</b>를 켜고, REST API 키와 Client Secret을 넣고 저장합니다.</li>
+            <li>VS Code의 Claude Code 창에 버튼을 요청합니다. STEP 07 프롬프트에서 "구글"을 "카카오"로, provider를 <code>kakao</code>로 바꿔 씁니다.</li>
           </ol>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6">
@@ -588,7 +681,7 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
               <p class="text-slate-700">기본 목록에 없음 → 사용자 지정 로그인으로 붙일 수 있지만, 네이버가 돌려주는 정보 모양이 표준과 달라 <strong>중간에서 바꿔 주는 서버 코드</strong>가 필요</p>
             </div>
           </div>
-          <p class="text-sm text-slate-700 mb-6">이 과정의 범위를 넘습니다. 실제 서비스에서 네이버 로그인이 꼭 필요하다면 개발자에게 맡기는 부분이라고 알아 두세요. 도전해 보고 싶다면 이렇게 물어보는 것부터 시작합니다.</p>
+          <p class="text-sm text-slate-700 mb-6">이 과정의 범위를 넘습니다. 실제 서비스에서 네이버 로그인이 꼭 필요하다면 개발자에게 맡기는 부분이라고 알아 두세요. 도전해 보고 싶다면 VS Code의 Claude Code 창에 이렇게 물어보는 것부터 시작합니다.</p>
           <div class="prompt-editor" data-title="도전해 보고 싶다면 — 먼저 묻기"><textarea id="d5p04" class="prompt-editor__input">
 Supabase에 네이버 로그인을 붙이는 방법을 단계별로 알려줘.
 내가 화면에서 직접 해야 하는 설정과, 코드가 필요한 부분을 나눠서 설명해줘.
@@ -598,6 +691,11 @@ Supabase에 네이버 로그인을 붙이는 방법을 단계별로 알려줘.
         <!-- SECTION 14 -->
         <section id="sec-mypage">
           <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>빨리 끝났다면 — 내 정보 페이지</span></h2>
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code의 Claude Code 창, 확인은 크롬 시크릿 창</span>
+            <p class="text-slate-700 leading-relaxed">작성 틀을 채워 VS Code의 Claude Code 창에 넣습니다. 확인은 Live Server로 열린 크롬 탭과 크롬 시크릿 창에서 합니다.</p></div>
+          </div>
           <div class="prompt-editor" data-title="작성 틀 ① — 로그인한 사람만 보는 페이지"><textarea id="d5t01" class="prompt-editor__input">
 로그인한 회원만 볼 수 있는 mypage.html을 만들어줘.
 보여줄 것: [예: 이메일, 가입한 날짜, 로그인 방법(email / google)]
@@ -618,7 +716,9 @@ Header에 로그인했을 때만 "내 정보" 링크를 추가해줘. 다른 Sec
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10 text-sm">
             <div class="p-4 bg-white/10 rounded-xl"><strong>login.html</strong> — 이메일 가입 · 로그인 + Google로 계속하기</div>
             <div class="p-4 bg-white/10 rounded-xl"><strong>Header</strong> — "○○ 님 · 로그아웃" / [로그인]</div>
-            <div class="p-4 bg-white/10 rounded-xl"><strong>Supabase Users</strong> — 내 계정 email · google</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>Supabase Users</strong> — 로그인 방법 email · google 확인</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>로그인 주소 등록</strong> — 내 컴퓨터 주소와 공개 주소를 구글 · Supabase에 모두 등록</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>공개 사이트</strong> — github.io 주소에서도 이메일 · 구글 로그인</div>
             <div class="p-4 bg-white/10 rounded-xl"><strong>Git</strong> — Stage → Commit("이메일 · 구글 로그인") → Push</div>
           </div>
 

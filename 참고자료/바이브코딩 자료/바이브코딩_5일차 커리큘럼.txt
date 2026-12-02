@@ -6,7 +6,7 @@
 - 수업 난이도 : DAY 04의 Supabase 연결을 경험한 초급자
 - 수업방식 : 인증 개념 → 이메일 로그인 → 구글 로그인 → 카카오 · 네이버는 혼자 해 보기 안내
 - 실습 비중 : 약 60%
-- 핵심목표 : 수업 시간 안에 내 사이트에서 이메일과 구글로 실제 가입 · 로그인 · 로그아웃이 되고, Supabase Users 표에서 내 계정을 확인하기
+- 핵심목표 : 수업 시간 안에 내 컴퓨터(Live Server)와 공개 사이트(GitHub Pages) 양쪽에서 이메일과 구글로 실제 가입 · 로그인 · 로그아웃이 되고, Supabase Users 표에서 내 계정을 확인하기
 - 웹 페이지 : html/vibecoding/day05v3/index.html (예전 day05v2 = 로그인 + 하네스 + MCP + AI SPACE 배포는 남겨 둠)
 
 ## v3에서 바꾼 것 (강사용)
@@ -16,6 +16,8 @@
 - 도메인 · DNS · SSL → DAY 08 (GitHub Pages 주소를 받은 직후)
 - MCP → DAY 08 마무리 이론 / AI SPACE 배포 실습 · 스킬 만들기 실습 → 뺌
 - 단골 메뉴(favorites) 확장 실습 → DAY 06 1교시 주문 기능이 같은 원리(회원별 데이터 · RLS)를 더 실감 나게 다룸
+- (2026-12) DAY 04 마지막에 GitHub Pages 공개를 이미 함 → 구글 로그인 주소를 "내 컴퓨터 주소 + 공개 주소" 둘 다 등록하고, 왜 둘 다인지 설명. 마지막에 Push해서 공개 사이트에서도 로그인 확인
+- (2026-12) 같은 Gmail로 이메일 가입 후 구글 로그인하면 Users에 새 줄 대신 기존 줄에 google이 붙을 수 있음 → 확인 문구를 "Provider 칸에 google이 보이면 성공"으로
 
 ## 시간 배분 (강사용)
 
@@ -29,12 +31,13 @@
 - STEP 04 Header 로그인 상태 · 로그아웃 (7분)
 10분 휴식
 2교시 (50분)
-- 소셜 로그인이란 (5분)
+- 소셜 로그인이란 · 주소 두 개를 등록하는 이유 (7분)
 - STEP 05 Google Cloud에서 로그인 열쇠 만들기 (15분)
 - STEP 06 Supabase에 구글 연결 · 주소 등록 (8분)
-- STEP 07 [Google로 계속하기] 버튼 · 확인 (10분)
-- 카카오 · 네이버 혼자 해 보기 안내 (5분)
-- 정리 · Git 저장 (2분)
+- STEP 07 [Google로 계속하기] 버튼 · 내 컴퓨터에서 확인 (8분)
+- STEP 07 Push → 공개 사이트에서 확인 (6분)
+- 카카오 · 네이버 혼자 해 보기 안내 (페이지 안내 위주, 2분)
+- 정리 (2분)
 - (빨리 끝났다면) 내 정보 페이지 (5분~)
 
 ---
@@ -43,11 +46,12 @@
 
 # 01. 오늘 할 일 · 준비물 (3분)
 
-오늘 끝나면 : 내 MELLOW BEAN에 이메일로 가입 · 로그인 / 구글 계정으로 로그인 / Header에 "○○ 님 · 로그아웃"
+오늘 끝나면 : 내 MELLOW BEAN에 이메일로 가입 · 로그인 / 구글 계정으로 로그인 / Header에 "○○ 님 · 로그아웃" / 공개 주소(github.io)에서도 로그인
 준비물 (결석 대비)
 - DAY 04 프로젝트(supabase-client.js 있는 상태)가 있으면 그대로
 - 없으면 : DAY 03 완성 예시 폴더를 받아 시작 + Supabase 새 프로젝트 → "Supabase 연결 파일 supabase-client.js를 만들어줘. Publishable Key만 써" (메뉴 Database 없이도 로그인은 만들 수 있음)
 - 구글 계정 (Gmail) — 2교시 Google Cloud에서 씀
+- DAY 04 마지막에 받은 GitHub Pages 주소 https://아이디.github.io/저장소이름/ — 모르면 GitHub 저장소 → Settings → Pages 위쪽
 
 # 02. 인증 · 권한 — 출입증과 들어갈 수 있는 방 (7분)
 
@@ -69,6 +73,7 @@ Supabase가 대신 해 주는 일 : 회원 표 관리, 암호문 저장, 출입�
 
 # 실습 STEP 01
 # Supabase에서 이메일 로그인 준비 (5분)
+어디서 : 크롬 → supabase.com → DAY 04에 만든 mellow-bean 프로젝트 → 왼쪽 Authentication (이 탭은 수업 내내 열어 둠)
 
 Authentication → Sign In / Providers → Email이 켜져 있는지 확인 → Confirm email(가입 확인 메일) 끄기 → Save → Users 메뉴 열어 두기
 강사 메모 — Supabase 기본 메일 발송은 시간당 보낼 수 있는 수가 아주 적어 반 전체가 동시에 가입하면 확인 메일이 오지 않는다. 수업에서는 반드시 끈다. 실제 운영 때는 다시 켜고 별도 메일 발송 서비스를 연결해야 한다고 한 줄 언급.
@@ -76,6 +81,7 @@ Authentication → Sign In / Providers → Email이 켜져 있는지 확인 → 
 
 # 실습 STEP 02
 # 회원가입 · 로그인 화면 만들기 (13분)
+어디서 : VS Code → File → Open Folder로 MELLOW BEAN 폴더 → 오른쪽 위 주황색 별 아이콘으로 Claude Code 창 → 프롬프트 붙여넣기
 
 ### 프롬프트 01 — Claude Code에 입력하기
 MELLOW BEAN 사이트에 Supabase Auth로 이메일 회원가입과 로그인을 만들고 싶어. login.html을 새로 만들어줘.
@@ -91,6 +97,7 @@ Supabase 연결은 기존 supabase-client.js를 쓰고, Publishable Key만 써. 
 
 # 실습 STEP 03
 # 가입 → Users에서 확인 · 일부러 틀려 보기 (8분)
+어디서 : VS Code 파일 목록에서 login.html 오른쪽 클릭 → Open with Live Server → 크롬에서 가입 / 확인은 크롬의 Supabase 탭
 
 ① login.html 열기 → 내 이메일로 가입 (실제로 안 쓰는 연습 비밀번호)
 ② Supabase → Authentication → Users → 새로고침 → 내 이메일이 보이면 성공
@@ -101,6 +108,7 @@ Supabase 연결은 기존 supabase-client.js를 쓰고, Publishable Key만 써. 
 
 # 실습 STEP 04
 # Header에 로그인 상태 · 로그아웃 (7분)
+어디서 : 프롬프트는 VS Code의 Claude Code 창 / 확인은 Live Server 크롬 탭 / Commit은 VS Code 왼쪽 Source Control
 
 ### 프롬프트 02
 index.html의 Header 오른쪽에 로그인 상태를 보여줘.
@@ -117,7 +125,7 @@ Header의 다른 메뉴와 디자인, 다른 Section은 바꾸지 마. 고치기
 
 # 2교시
 
-# 04. 소셜 로그인이란 (5분)
+# 04. 소셜 로그인이란 · 주소 두 개를 등록하는 이유 (7분)
 
 "Google로 계속하기" = 구글이 "이 사람 우리 회원 맞아요"라고 대신 확인해 주는 것
 비유 — 호텔 체크인 때 여권 대신 회사 사원증을 보여 주고, 호텔이 그 회사에 전화로 확인하는 것
@@ -125,14 +133,25 @@ Header의 다른 메뉴와 디자인, 다른 Section은 바꾸지 마. 고치기
 필요한 것 : 구글에 "내 사이트가 로그인을 요청해도 된다"고 등록 → 열쇠 두 개(Client ID · Client Secret)를 받아 Supabase에 넣기
 흐름 : [Google로 계속하기] → 구글 로그인 창 → 구글이 Supabase로 결과 전달 → Supabase가 회원 만들기 · 출입증 발급 → 내 사이트로 돌아옴
 
-헷갈리는 주소 두 개 (표로 보여 주기)
+구글 로그인에는 왜 주소 등록이 필요할까?
+- 이메일 로그인은 내 사이트 안에서 끝나서 주소 등록이 없었다
+- 구글 로그인은 손님을 구글 창으로 잠깐 내보냈다가 다시 데려와야 한다 → 구글 · Supabase가 "어느 사이트에서 왔는지, 어디로 돌려보내도 되는지"를 등록된 주소와 맞춰 본다. 등록 안 된 주소면 막는다 (다른 사이트가 내 열쇠를 몰래 쓰지 못하게)
+
+내 사이트 주소는 두 개 (DAY 04에 공개했으므로)
+- 내 컴퓨터 주소 http://127.0.0.1:5500 = 작업실. Live Server. 고치고 바로 확인. 나만 봄
+- 공개 주소 https://아이디.github.io/저장소이름/ = 손님이 오는 가게. 다른 사람은 여기서 로그인. Push 후 1~2분 뒤 반영
+- 구글은 등록된 주소에서 온 로그인만 받는다. 작업실만 등록 → 손님이 가게에서 로그인 못 함 / 가게만 등록 → 고칠 때마다 Push하고 기다려야 확인 가능 → 둘 다 등록. 하나를 지우면 그쪽 구글 로그인만 막힌다
+
+어느 주소를 어디에 적나 (표로 보여 주고, STEP 05~06에서 이 표를 보며 입력)
 | 주소 | 어디에 적나 | 뜻 |
-| 내 사이트 주소 http://127.0.0.1:5500 | 구글(승인된 JavaScript 원본) · Supabase(URL Configuration) | 로그인을 시작하고 돌아올 곳 |
+| 내 컴퓨터 주소 http://127.0.0.1:5500 | 구글(승인된 JavaScript 원본) · Supabase(Redirect URLs) | 로그인을 시작하고 돌아올 곳 |
+| 공개 주소 https://아이디.github.io/저장소이름/ | 구글(승인된 JavaScript 원본 — https://아이디.github.io까지만) · Supabase(Site URL · Redirect URLs) | 로그인을 시작하고 돌아올 곳 |
 | Supabase Callback URL https://프로젝트.supabase.co/auth/v1/callback | 구글(승인된 리디렉션 URI) | 구글이 결과를 보내는 곳 |
 Live Server 기본 주소는 http://127.0.0.1:5500. 주소창에 localhost:5500이 보이면 그것도 함께 등록.
 
 # 실습 STEP 05
 # Google Cloud에서 로그인 열쇠 만들기 (15분)
+어디서 : 크롬 새 탭 → console.cloud.google.com (구글이 운영하는 Google Cloud 웹사이트. VS Code · Supabase 아님) → 내 Gmail로 로그인. 여기서 만드는 "프로젝트"는 구글에 MELLOW BEAN을 등록하는 칸 — Supabase 프로젝트 · VS Code 폴더와 다른 것이라고 꼭 말해 주기. ⑧에서만 Supabase 탭에 잠깐 다녀옴
 
 console.cloud.google.com → 구글 계정 로그인 (처음이면 약관 동의 · 국가 선택) — 결제 정보는 필요 없음
 ① 위쪽 프로젝트 선택 → 새 프로젝트 → 이름 mellow-bean-login → 만들기 → 만든 프로젝트 선택
@@ -141,7 +160,7 @@ console.cloud.google.com → 구글 계정 로그인 (처음이면 약관 동의
 ④ 대상(Audience) : 외부 → 다음 → 연락처 이메일 = 내 Gmail → 동의 → 만들기
 ⑤ 대상 메뉴 → 테스트 사용자 → 사용자 추가 → 내 Gmail (테스트 중인 앱은 여기에 적은 계정만 로그인할 수 있음)
 ⑥ 클라이언트(Clients) → 클라이언트 만들기 → 애플리케이션 유형 "웹 애플리케이션" → 이름 mellow-bean-web
-⑦ 승인된 JavaScript 원본 : http://127.0.0.1:5500 (그리고 http://localhost:5500)
+⑦ 승인된 JavaScript 원본 : URI 추가를 세 번 → http://127.0.0.1:5500 / http://localhost:5500 / https://아이디.github.io (저장소 이름과 끝의 / 없이 — 이 칸은 사이트 이름까지만 받음)
 ⑧ 승인된 리디렉션 URI : Supabase → Authentication → Sign In / Providers → Google을 펼치면 보이는 Callback URL 복사해서 붙여넣기
 ⑨ 만들기 → 클라이언트 ID와 클라이언트 보안 비밀 복사 (메모장에 잠깐, 수업 끝나면 지우기)
 주의 — 클라이언트 보안 비밀은 비밀용 키와 같다. 코드 · GitHub · 카톡 · 캡처에 올리지 않는다. Supabase 화면에만 넣는다.
@@ -149,37 +168,50 @@ console.cloud.google.com → 구글 계정 로그인 (처음이면 약관 동의
 
 # 실습 STEP 06
 # Supabase에 구글 연결 · 주소 등록 (8분)
+어디서 : 크롬의 Supabase 탭(mellow-bean 프로젝트) → 왼쪽 Authentication. Google Cloud 탭은 닫지 않음. 메모장의 클라이언트 ID · 보안 비밀을 옆에 띄워 두기
 
 ① Authentication → Sign In / Providers → Google → Enable Sign in with Google 켜기
 ② Client IDs 칸에 클라이언트 ID, Client Secret 칸에 보안 비밀 붙여넣기 → Save
 ③ Authentication → URL Configuration
-   - Site URL : http://127.0.0.1:5500 (수업 중) — DAY 08에 GitHub Pages 주소로 바꿈
-   - Redirect URLs → Add URL : http://127.0.0.1:5500/** (그리고 http://localhost:5500/**)
+   - Site URL : https://아이디.github.io/저장소이름/ (공개 주소 하나)
+   - Redirect URLs → Add URL 세 번 : http://127.0.0.1:5500/** / http://localhost:5500/** / https://아이디.github.io/저장소이름/**
+   설명 — Redirect URLs = 로그인 뒤 돌려보내도 되는 주소 목록(두 주소 모두 있어야 각자 시작한 곳으로 돌아옴, /** = 그 아래 모든 페이지). Site URL = 목록에 없을 때 대신 보내는 기본 주소 → 손님이 오는 공개 주소
 
 # 실습 STEP 07
 # [Google로 계속하기] 버튼 붙이고 확인하기 (10분)
+어디서 : 프롬프트는 VS Code의 Claude Code 창 / 확인 ①은 Live Server 크롬 탭 / 확인 ②는 VS Code Source Control에서 Push → 크롬 시크릿 창 / Users는 크롬의 Supabase 탭
 
 ### 프롬프트 03
 login.html에 [Google로 계속하기] 버튼을 추가해줘.
 Supabase Auth의 signInWithOAuth로 구글 로그인을 하고, 로그인이 끝나면 index.html로 돌아오게 해줘.
-돌아오는 주소는 지금 열려 있는 사이트 주소를 기준으로 만들어줘. (Live Server와 나중에 공개할 주소에서 모두 동작하게)
+돌아오는 주소는 지금 열려 있는 사이트 주소를 기준으로 만들어줘.
+Live Server(http://127.0.0.1:5500)와 GitHub Pages(https://아이디.github.io/저장소이름/) 두 곳에서 모두 동작해야 해. GitHub Pages는 주소 뒤에 저장소 이름이 붙는 것도 고려해줘.
 Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코드에 넣지 마.
 기존 이메일 가입 · 로그인과 디자인은 그대로 둬.
 
-확인하기
-① 로그아웃 → login.html → [Google로 계속하기] → 구글 계정 선택 → index.html로 돌아오고 Header에 내 이름
-② Supabase → Users → 새 줄의 Provider(로그인 방법)가 google
-③ 같은 Gmail로 이메일 가입도 했다면 한 회원으로 합쳐지는지, 따로 생기는지 확인 (설정에 따라 다름 — 정답 찾기가 아니라 관찰)
+확인하기 ① 내 컴퓨터(Live Server)에서
+- 로그아웃 → login.html → [Google로 계속하기] → 구글 계정 선택 → 127.0.0.1:5500의 index.html로 돌아오고 Header에 내 이름
+- Supabase → Users → Provider(로그인 방법) 칸에 google이 보이면 성공. 같은 Gmail로 이메일 가입을 했다면 새 줄 대신 기존 줄에 google이 붙을 수 있음 — 둘 다 성공
+
+확인하기 ② 공개 사이트(GitHub Pages)에서 (6분)
+- Stage → Commit ("이메일 · 구글 로그인") → Push → 1~2분 뒤 시크릿 창으로 https://아이디.github.io/저장소이름/
+- 이메일 로그인 먼저 (주소 등록이 필요 없어 바로 됨) → 로그아웃 → [Google로 계속하기]
+- 로그인 후 주소창이 github.io로 돌아오는지 확인. 127.0.0.1로 가면 아래 표로 원인 찾기
+- 강사 멘트 : "작업실(내 컴퓨터)에서 고치고, 가게(공개 주소)에 내놓는다. 그래서 주소가 두 개 다 필요했다"
+
 안 될 때 가장 흔한 원인 (화면에 나오는 말 → 원인)
 - redirect_uri_mismatch → 구글에 적은 리디렉션 URI가 Supabase Callback URL과 한 글자라도 다름
 - 403 access_denied / 앱이 테스트 중 → 대상 → 테스트 사용자에 내 Gmail이 없음
-- 로그인은 됐는데 이상한 주소로 돌아감 → Supabase URL Configuration의 Redirect URLs에 127.0.0.1:5500/** 가 없음
+- 내 컴퓨터에서 로그인했는데 공개 사이트로 돌아감 → Redirect URLs에 http://127.0.0.1:5500/** 가 없어서 Site URL로 보냄
+- 공개 사이트에서 로그인했는데 127.0.0.1로 돌아감 · 페이지를 찾을 수 없음 → Redirect URLs에 github.io/저장소이름/** 가 없음, 또는 돌아오는 주소에 저장소 이름이 빠짐 ("GitHub Pages에서 구글 로그인 후 돌아오는 주소가 틀려. 저장소 이름까지 포함하게 고쳐줘")
+- 공개 사이트에서만 origin · 승인되지 않음 오류 → 구글 승인된 JavaScript 원본에 https://아이디.github.io 가 없음 (반영까지 몇 분)
+- 공개 사이트에 [Google로 계속하기] 버튼이 없음 → Push 안 함 또는 반영 전
 - Unsupported provider → Supabase에서 Google을 켜고 Save를 안 누름
-세이브 포인트 : Commit ("구글 로그인")
+세이브 포인트 : 확인하기 ②에서 Commit · Push 완료. 더 고쳤으면 다시 Commit · Push
 
-# 05. 카카오 · 네이버 — 혼자 해 보기 (5분 안내)
+# 05. 카카오 · 네이버 — 혼자 해 보기 (2분 안내)
 
-수업에서는 안내만 한다. 구조는 구글과 같다 : 그 회사 개발자 사이트에 앱 등록 → 열쇠 받기 → Supabase에 넣기 → 버튼
+수업에서는 안내만 한다. 순서는 웹 페이지에 있으니 말로는 구조만 짚는다. 어디서 : 카카오 개발자 웹사이트(developers.kakao.com) → 크롬의 Supabase 탭 → VS Code의 Claude Code 창 순서. 구조는 구글과 같다 : 그 회사 개발자 사이트에 앱 등록 → 열쇠 받기 → Supabase에 넣기 → 버튼
 
 카카오 (Supabase 기본 지원)
 ① developers.kakao.com → 로그인 → 앱 → 앱 만들기
@@ -200,13 +232,15 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
 # 06. 오늘의 결과물 · 정리 (2분)
 
 - login.html (이메일 가입 · 로그인 + 구글 로그인) / Header 로그인 상태 · 로그아웃
-- Supabase Users에 내 계정 2개 이상 (email · google)
+- Supabase Users에서 로그인 방법 email · google 확인
+- 로그인 주소 등록 : 내 컴퓨터 주소와 공개 주소를 구글 · Supabase에 둘 다 / 공개 사이트에서도 이메일 · 구글 로그인
 - 인증 = 누구인지 확인 / 권한 = 무엇을 할 수 있는지 (RLS)
 - 비밀번호는 암호문으로, 로그인 상태는 임시 출입증으로
 - 소셜 로그인 = 다른 회사가 대신 확인. 열쇠 중 보안 비밀은 비밀용 키처럼 다룬다
 다음 수업 — 회원만 음료를 주문하고, 내 주문만 볼 수 있게 (DAY 06)
 
 # 빨리 끝났다면 — 내 정보 페이지
+어디서 : VS Code의 Claude Code 창 / 확인은 Live Server 크롬 탭과 크롬 시크릿 창
 
 ### 작성 틀 ①
 로그인한 회원만 볼 수 있는 mypage.html을 만들어줘.

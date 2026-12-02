@@ -247,6 +247,8 @@ CLAUDE.md의 작업 규칙 맨 위에 아래 내용을 추가해줘.
         <section id="sec-pages-check">
           <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>GitHub Pages · 공개 전 안전 점검</span></h2>
 
+          <p class="text-sm text-slate-600 mb-6">DAY 04 마지막에 MELLOW BEAN을 GitHub Pages로 공개해 봤습니다. 오늘은 DAY 06에 새로 만든 <strong>최종 프로젝트 Repository</strong>를 같은 순서로 공개합니다. 저장소가 다르므로 주소도 새로 생깁니다.</p>
+
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl mb-6">
             <h3 class="text-sm font-bold text-indigo-900 mb-1">GitHub Pages</h3>
             <p class="text-slate-800 text-sm leading-relaxed font-medium">GitHub Repository에 저장한 HTML · CSS · JS를 <strong>무료로 인터넷에 공개해 주는 호스팅</strong>입니다. 자물쇠(https)도 자동으로 붙습니다. 화면 파일만 올리는 곳이지만, 데이터와 로그인은 Supabase가 맡고 있으니 우리 사이트는 그대로 동작합니다.</p>
@@ -287,13 +289,14 @@ CLAUDE.md의 작업 규칙 맨 위에 아래 내용을 추가해줘.
             <span class="px-2.5 py-1 bg-slate-100 rounded-lg">□ 내 휴대폰으로 열어 보았는가? (이제 진짜 휴대폰에서 확인 가능)</span>
           </div>
 
-          <h3 class="text-base font-bold text-slate-900 mb-4">로그인이 있는 사람 — 공개 주소를 등록해야 로그인이 됩니다</h3>
+          <h3 class="text-base font-bold text-slate-900 mb-4">로그인이 있는 사람 — DAY 05처럼 새 주소를 추가로 등록하기</h3>
+          <p class="text-sm text-slate-600 mb-4">DAY 05에서 MELLOW BEAN의 내 컴퓨터 주소와 공개 주소를 둘 다 등록했습니다. 최종 프로젝트는 저장소 이름이 달라 공개 주소가 새로 생겼으니, 그 주소를 같은 자리에 추가합니다. 내 컴퓨터 주소(<code>127.0.0.1:5500</code>)는 지우지 않고 그대로 둡니다.</p>
           <div class="overflow-x-auto mb-6">
             <table class="w-full text-sm border-collapse min-w-[560px]">
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">어디서</th><th class="p-3 border border-slate-200 font-bold text-slate-700">무엇을</th></tr></thead>
               <tbody class="divide-y divide-slate-200">
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Supabase → Authentication → URL Configuration</td><td class="p-3 border border-slate-200">Site URL을 공개 주소로 바꾸고, Redirect URLs에 <code>https://아이디.github.io/저장소이름/**</code> 추가</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Google Cloud → Google Auth Platform → 클라이언트</td><td class="p-3 border border-slate-200">내 클라이언트를 열고 승인된 JavaScript 원본에 <code>https://아이디.github.io</code> 추가 (뒤에 경로 없이) → 저장. 반영까지 몇 분 걸릴 수 있음</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Supabase → Authentication → URL Configuration</td><td class="p-3 border border-slate-200">Site URL을 새 공개 주소로 바꾸고, Redirect URLs에 <code>https://아이디.github.io/새저장소이름/**</code> 추가. 최종 프로젝트용 Supabase 프로젝트를 새로 만들었다면 DAY 05 STEP 06의 표대로 세 줄을 모두 넣습니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Google Cloud → Google Auth Platform → 클라이언트</td><td class="p-3 border border-slate-200">승인된 JavaScript 원본에 <code>https://아이디.github.io</code>가 DAY 05에 이미 들어 있다면 그대로 둡니다. 이 칸은 저장소 이름 없이 사이트 이름까지만 보기 때문입니다. 없다면 추가 → 저장. 반영까지 몇 분 걸릴 수 있음</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Google Auth Platform → 대상</td><td class="p-3 border border-slate-200">테스트 중인 앱은 테스트 사용자만 구글 로그인 가능 → 강사에게 확인받으려면 강사 Gmail을 추가하거나, 제출 글에 이메일 테스트 계정을 적기</td></tr>
               </tbody>
             </table>

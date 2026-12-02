@@ -14,6 +14,7 @@
 - AI SPACE 체험 정리 섹션 삭제 (실습을 안 했으므로) → "나만의 사이트 주소" 섹션에서 카페24 · AI SPACE를 선택지로 소개
 - GitHub Pages 공개 직후 : 파일 경로와 사이트 주소의 차이 / 도메인 · DNS · SSL (예전 DAY 05에서 옮김) / 내 도메인 연결 방법
 - 구글 로그인을 쓰는 사람 : 공개 주소를 Google Cloud와 Supabase에 추가 등록 (안 하면 공개 사이트에서 구글 로그인 실패)
+- (2026-12) GitHub Pages 첫 공개는 DAY 04 마지막(MELLOW BEAN), 공개 주소 로그인 등록은 DAY 05에서 이미 함 → 오늘은 DAY 06에 새로 만든 최종 프로젝트 저장소를 같은 순서로 "한 번 더" 공개하고, 새 주소만 추가 등록 (복습 톤으로 짧게)
 - /site-check 스킬 → 점검 프롬프트 (DAY 05 스킬 실습을 뺐으므로)
 - 맨 끝 MCP 이론 (시연 · 실습 없음)
 
@@ -105,6 +106,7 @@ DAY 03의 AI 티 점검표를 한 번 더 : 그림자 · 그라데이션 · 이�
 
 # 03. GitHub Pages · 공개 전 안전 점검 (8분)
 
+DAY 04에 MELLOW BEAN으로 해 본 공개를 최종 프로젝트 Repository로 한 번 더. 저장소가 다르므로 주소도 새로 생긴다.
 GitHub Pages : GitHub Repository의 HTML · CSS · JS를 무료로 인터넷에 공개해 주는 호스팅. 자물쇠(https) 자동.
 할 수 있는 일 : 화면 파일(정적 사이트) 공개. 데이터 · 로그인은 Supabase가 맡으므로 우리 사이트는 그대로 동작
 공개하면 사이트뿐 아니라 Repository의 모든 파일을 누구나 볼 수 있다.
@@ -125,9 +127,9 @@ Repository → Settings → Pages → Source: Deploy from a branch → Branch: m
 주소 : https://내GitHub아이디.github.io/저장소이름/
 확인 : 자물쇠 / 사진 / Supabase 불러오기 · 저장 / 내 휴대폰으로 열기 (이제 진짜 휴대폰에서 확인 가능)
 
-로그인이 있는 사람 — 공개 주소를 등록해야 공개 사이트에서 로그인이 된다
-① Supabase → Authentication → URL Configuration → Site URL을 공개 주소로, Redirect URLs에 https://아이디.github.io/저장소이름/** 추가
-② 구글 로그인을 쓴다면 : Google Cloud → Google Auth Platform → Clients → 내 클라이언트 → 승인된 JavaScript 원본에 https://아이디.github.io 추가 (경로 없이) → 저장 (반영까지 몇 분 걸릴 수 있음)
+로그인이 있는 사람 — DAY 05처럼 새 공개 주소를 추가 등록 (내 컴퓨터 주소 127.0.0.1:5500은 지우지 않고 그대로)
+① Supabase → Authentication → URL Configuration → Site URL을 새 공개 주소로, Redirect URLs에 https://아이디.github.io/새저장소이름/** 추가. 최종 프로젝트용 Supabase 프로젝트를 새로 만들었다면 DAY 05 STEP 06대로 세 줄 모두
+② 구글 로그인을 쓴다면 : 승인된 JavaScript 원본에 https://아이디.github.io 가 DAY 05에 이미 있으면 그대로 (이 칸은 저장소 이름 없이 사이트 이름까지만 봄). 없으면 추가 → 저장 (반영까지 몇 분)
 ③ 테스트 중인 구글 앱은 테스트 사용자에 등록한 계정만 로그인된다. 강사 계정으로 확인받으려면 강사 Gmail을 테스트 사용자에 추가하거나, 제출 글에 이메일 테스트 계정을 적는다
 
 # 04. 파일 경로와 사이트 주소 (4분)
