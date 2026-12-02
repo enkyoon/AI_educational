@@ -654,30 +654,119 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
         <section id="sec-kakao">
           <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>혼자 해 보기 — 카카오 로그인</span></h2>
 
-          <p class="text-sm text-slate-600 mb-6">구조는 구글과 같습니다. <strong>그 회사 개발자 사이트에 앱 등록 → 열쇠 받기 → Supabase에 넣기 → 버튼.</strong> 카카오는 Supabase가 기본으로 지원하지만, 등록 화면과 동의항목이 까다로워 수업에서는 순서만 안내합니다.</p>
+          <p class="text-sm text-slate-600 mb-6">구조는 구글과 같습니다. <strong>그 회사 개발자 사이트에 앱 등록 → 열쇠 받기 → Supabase에 넣기 → 버튼.</strong> 카카오는 Supabase가 기본으로 지원하고 무료로 해 볼 수 있습니다. 수업에서는 순서만 안내하니, 구글 로그인이 잘 되는 상태에서 집에서 차례로 따라 해 보세요. 구글 로그인은 그대로 두고 카카오를 하나 더 붙입니다.</p>
 
           <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
             <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
             <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬의 카카오 개발자 웹사이트 → Supabase → VS Code</span>
-            <p class="text-slate-700 leading-relaxed">1~7번은 카카오가 운영하는 <b>카카오 개발자 웹사이트</b>(<code>developers.kakao.com</code>)에서, 8번은 크롬의 <b>Supabase 탭</b>에서, 9번은 <b>VS Code의 Claude Code 창</b>에서 합니다.</p></div>
+            <p class="text-slate-700 leading-relaxed">①~③은 카카오가 운영하는 <b>카카오 개발자 웹사이트</b>(<code>developers.kakao.com</code>)에서, ④는 크롬의 <b>Supabase 탭</b>(mellow-bean 프로젝트)에서, ⑤~⑥은 <b>VS Code의 Claude Code 창</b>과 크롬에서 합니다. ②에서 Supabase 탭에 한 번 다녀옵니다.</p></div>
           </div>
 
-          <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
-            <li>크롬 새 탭에서 <code>developers.kakao.com</code>에 들어가 카카오 계정으로 로그인합니다.</li>
-            <li><b>앱</b> → <b>앱 만들기</b>로 앱을 만듭니다.</li>
-            <li><b>앱 설정</b> → <b>앱</b> → <b>플랫폼 키</b>에서 <b>REST API 키</b>를 확인합니다. 이것이 Client ID입니다.</li>
-            <li>같은 화면에서 <b>카카오 로그인 Client Secret</b>을 확인하고 활성화합니다.</li>
-            <li><b>카카오 로그인 Redirect URI</b>에 Supabase의 Callback URL을 넣습니다 (크롬의 Supabase 탭 → Authentication → Sign In / Providers → Kakao에서 복사).</li>
-            <li><b>제품 설정</b> → <b>카카오 로그인</b> → <b>일반</b>에서 사용 설정을 ON으로 바꿉니다.</li>
-            <li><b>동의항목</b>에서 닉네임 · 프로필 사진을 설정합니다.</li>
-            <li>크롬의 Supabase 탭 → <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Kakao</b>를 켜고, REST API 키와 Client Secret을 넣고 저장합니다.</li>
-            <li>VS Code의 Claude Code 창에 버튼을 요청합니다. STEP 07 프롬프트에서 "구글"을 "카카오"로, provider를 <code>kakao</code>로 바꿔 씁니다.</li>
-          </ol>
-
-          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6">
-            <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i> 이메일 동의항목은 비즈 앱에서만</h3>
-            <p class="text-sm text-amber-950 leading-relaxed">카카오 계정 이메일(account_email)은 사업자 정보를 등록한 <strong>비즈 앱</strong>에서만 받을 수 있습니다. 개인 연습이라면 이메일 없이 진행하고, Supabase의 Kakao 설정에서 <strong>Allow users without an email</strong>을 켜 주세요. 메뉴 이름은 카카오 업데이트에 따라 다를 수 있습니다.</p>
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-8">
+            <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i> 먼저 알아 둘 것 — 카카오는 이메일 설정이 있어야 로그인됩니다</h3>
+            <p class="text-sm text-amber-950 leading-relaxed mb-2">Supabase는 카카오에 로그인을 요청할 때 <strong>닉네임 · 프로필 사진 · 카카오계정 이메일을 항상 함께 요청</strong>합니다. 버튼 코드에서 이메일을 빼 달라고 해도 빠지지 않습니다. 그래서 카카오 앱에 이메일 동의항목이 없으면 로그인 창 대신 <code>KOE205</code> 오류가 납니다.</p>
+            <p class="text-sm text-amber-950 leading-relaxed">이메일 동의항목은 <strong>비즈 앱</strong>에서만 켤 수 있습니다. 사업자등록번호가 없어도 <strong>개인 개발자 비즈 앱</strong>으로 바꿀 수 있습니다(본인인증 + 약관 동의). ③에서 함께 합니다.</p>
           </div>
+
+          <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">① 카카오 개발자 웹사이트에서 앱 만들기</span>
+            <p class="text-xs text-slate-500 mt-3">Google Cloud에서 프로젝트를 만든 것과 같은 일입니다. 카카오에 MELLOW BEAN을 등록해 두는 칸입니다.</p>
+            <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5">
+              <li>크롬 새 탭에서 <code>developers.kakao.com</code>에 들어가 오른쪽 위 <b>로그인</b>을 눌러 내 카카오 계정으로 로그인합니다. 처음이면 개발자 등록과 약관 동의가 나옵니다.</li>
+              <li>위쪽 메뉴 <b>앱</b> → <b>앱 만들기</b>를 누릅니다.</li>
+              <li>앱 이름에 <code>MELLOW BEAN</code>을 넣고, 회사명 · 카테고리 등 나머지 칸은 화면 안내에 맞게 채운 뒤 저장합니다.</li>
+              <li>앱 목록에서 방금 만든 <b>MELLOW BEAN</b>을 누릅니다.</li>
+            </ol>
+          </div>
+
+          <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">② 카카오 개발자 웹사이트에서 열쇠 확인 · 돌아올 주소 등록하기</span>
+            <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5" start="5">
+              <li>왼쪽 메뉴 <b>앱 설정</b> → <b>앱</b> → <b>플랫폼 키</b>로 가서 <b>REST API 키</b>를 누릅니다.</li>
+              <li>보이는 <b>REST API 키</b>를 복사해 메모장에 붙여 둡니다. Supabase의 <b>Client ID</b> 칸에 넣을 값입니다.</li>
+              <li>같은 화면의 <b>카카오 로그인 Client Secret</b>을 복사해 둡니다. 보통 켜진 상태로 만들어지며, 꺼져 있으면 켭니다. Supabase의 <b>Client Secret</b> 칸에 넣을 값이고, 구글의 보안 비밀처럼 코드 · GitHub에 올리지 않습니다.</li>
+              <li><b>잠깐 Supabase로</b> — 크롬의 Supabase 탭에서 <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Kakao</b>를 펼치고 <b>Callback URL</b>을 복사합니다. 구글 때와 같은 주소입니다.</li>
+              <li>카카오 탭으로 돌아와 같은 REST API 키 화면의 <b>카카오 로그인 리다이렉트 URI</b>에 붙여 넣고 저장합니다. 여기에는 <code>127.0.0.1</code>이나 <code>github.io</code> 주소가 아니라 <strong>Supabase Callback URL만</strong> 넣습니다.</li>
+            </ol>
+          </div>
+
+          <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">③ 카카오 개발자 웹사이트에서 로그인 켜기 · 동의항목 정하기</span>
+            <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5" start="10">
+              <li>왼쪽 메뉴 <b>제품 설정</b> → <b>카카오 로그인</b> → <b>일반</b>에서 <b>사용 설정</b> 상태를 <b>ON</b>으로 바꿉니다. OFF면 다른 설정이 맞아도 로그인되지 않습니다.</li>
+              <li>왼쪽 메뉴 <b>앱 설정</b> → <b>앱</b> → <b>일반</b>의 <b>비즈니스 정보</b>에서 <b>개인 개발자 비즈 앱 전환</b>을 누르고, 본인인증과 약관 동의를 마칩니다.</li>
+              <li><b>제품 설정</b> → <b>카카오 로그인</b> → <b>동의항목</b>에서 아래 표대로 설정하고 저장합니다.</li>
+            </ol>
+            <div class="overflow-x-auto mt-4">
+              <table class="w-full text-sm border-collapse min-w-[420px]">
+                <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">동의항목</th><th class="p-3 border border-slate-200 font-bold text-slate-700">설정</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">닉네임</td><td class="p-3 border border-slate-200">사용 (필수 동의를 고를 수 있으면 필수)</td></tr>
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">프로필 사진</td><td class="p-3 border border-slate-200">사용 (선택 동의도 괜찮음)</td></tr>
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">카카오계정(이메일)</td><td class="p-3 border border-slate-200"><b>선택 동의</b> — Supabase가 늘 요청하므로 꼭 설정</td></tr>
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">성별 · 연령대 · 생일 · 전화번호</td><td class="p-3 border border-slate-200">사용 안 함 (쓰지 않는 정보는 받지 않기)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">비즈 앱 전환이나 이메일 동의항목이 바로 열리지 않으면, 화면 안내나 카카오 데브톡에서 신청 방법을 확인합니다. 메뉴 이름과 위치는 카카오 업데이트에 따라 다를 수 있습니다.</p>
+          </div>
+
+          <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">④ Supabase에서 카카오 연결하기</span>
+            <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5" start="13">
+              <li>크롬의 Supabase 탭 → <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Kakao</b>를 펼치고 켭니다.</li>
+              <li><b>Client ID</b>에 REST API 키, <b>Client Secret</b>에 카카오 로그인 Client Secret을 붙여 넣습니다.</li>
+              <li><b>Allow users without an email</b>을 켭니다. 이메일을 선택 동의로 두었으니, 이메일 제공을 거절한 사람도 가입할 수 있게 하려는 것입니다.</li>
+              <li><b>Save</b>를 누릅니다. 돌아올 주소(URL Configuration)는 구글 때 넣은 그대로 씁니다.</li>
+            </ol>
+          </div>
+
+          <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">⑤ VS Code에서 카카오 버튼 만들기</span>
+            <p class="text-sm text-slate-600 mt-3 mb-4">VS Code의 Claude Code 창에 아래 프롬프트를 넣습니다. 카카오 회원은 이메일이 없을 수 있어서, Header에 이름을 어떻게 보여 줄지도 함께 요청합니다.</p>
+            <div class="prompt-editor" data-title="카카오 버튼 — Claude Code에 입력하기"><textarea id="d5p05" class="prompt-editor__input">
+login.html에 [카카오로 로그인] 버튼을 추가해줘.
+■ 기능
+- Supabase Auth의 signInWithOAuth에서 provider를 kakao로 해줘.
+- 로그인이 끝나면 지금 구글 로그인과 같은 방식으로 index.html로 돌아오게 해줘. (Live Server와 GitHub Pages 두 곳 모두)
+■ 이메일이 없는 회원
+- 카카오 회원은 이메일이 없을 수 있어. 이메일이 없어도 오류 없이 로그인되게 해줘.
+- Header에는 이메일이 있으면 이메일 앞부분, 없으면 카카오 닉네임, 둘 다 없으면 "회원 님"을 보여줘.
+■ 지킬 것
+- 기존 이메일 로그인 · 구글 로그인 기능과 디자인은 그대로 둬.
+- 카카오 버튼은 카카오 로그인 디자인 가이드(노란 버튼)에 맞추고, 구글 버튼 아래에 나란히 놓아줘.
+- REST API 키와 Client Secret은 코드에 넣지 마.
+- 고치기 전에 어느 파일의 어디를 바꿀지 먼저 알려줘.</textarea></div>
+          </div>
+
+          <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
+            <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">⑥ 크롬에서 확인하기</span>
+            <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mt-4 list-decimal pl-5" start="17">
+              <li>Live Server로 연 크롬 탭에서 로그아웃한 뒤 login.html의 <b>카카오로 로그인</b>을 누릅니다.</li>
+              <li>카카오 계정으로 로그인하고 동의 화면에서 <b>동의하고 계속하기</b>를 누릅니다.</li>
+              <li>index.html로 돌아와 Header에 내 이름(닉네임)이 보이는지 봅니다.</li>
+              <li>크롬의 Supabase 탭 → <b>Authentication</b> → <b>Users</b>에서 Provider 칸에 <code>kakao</code>가 보이는지 봅니다.</li>
+              <li>로그아웃한 뒤 구글 로그인도 여전히 되는지 확인합니다.</li>
+              <li>VS Code <b>Source Control</b>에서 Commit · Push하고, 1~2분 뒤 크롬 시크릿 창에서 공개 주소로도 카카오 로그인을 해 봅니다.</li>
+            </ol>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">안 될 때 — 화면에 나오는 말로 원인 찾기</h3>
+          <div class="overflow-x-auto mb-4">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">이렇게 나오면</th><th class="p-3 border border-slate-200 font-bold text-slate-700">원인</th></tr></thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>KOE205</code> · 설정하지 않은 동의항목</td><td class="p-3 border border-slate-200">가장 흔한 원인. 동의항목에 카카오계정(이메일)이 없음 → ③의 비즈 앱 전환 · 이메일 선택 동의 확인</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>KOE004</code></td><td class="p-3 border border-slate-200">카카오 로그인 사용 설정이 OFF → ③ 10번</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>KOE006</code></td><td class="p-3 border border-slate-200">카카오 로그인 리다이렉트 URI에 Supabase Callback URL이 없거나 한 글자라도 다름 → ② 9번</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>KOE101</code></td><td class="p-3 border border-slate-200">Supabase에 넣은 REST API 키가 틀림 (다른 키를 넣었거나 오타)</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>KOE010</code></td><td class="p-3 border border-slate-200">Supabase에 넣은 Client Secret이 비었거나 틀림</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Header에 "undefined 님"</td><td class="p-3 border border-slate-200">이메일이 없는 카카오 회원을 처리하지 못함 → "이메일이 없으면 카카오 닉네임을 보여줘"라고 다시 요청</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">로그인 후 엉뚱한 주소로 돌아감</td><td class="p-3 border border-slate-200">STEP 06의 Supabase URL Configuration(Redirect URLs) 확인</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500">카카오 화면 이름은 자주 바뀝니다. 막히면 Claude Code에게 "카카오 개발자 사이트에서 Supabase 카카오 로그인 설정 순서를 지금 화면 기준으로 알려줘"라고 물어보세요.</p>
         </section>
 
         <!-- SECTION 13 -->

@@ -9,6 +9,18 @@
 |---|---|---|---|---|
 | 바이브코딩 | `vibecoding` | indigo | Claude Code · Supabase · GitHub Pages | 연결 중인 페이지: day01 · day02 · **day03v2** · day04 · **day05v3 · day06v3** · day07 · **day08v3** (예전 버전은 `_사용안함_보관/바이브코딩/`) |
 
+**어디에 무엇이 있나 (다른 컴퓨터에서 이어서 작업할 때 먼저 볼 것)**
+- 수강생이 보는 페이지: `html/vibecoding/<dayNN>/index.html` → 실제 주소 `http://workproai.kr/html/vibecoding/<dayNN>/index.html`
+- 강사용 기획 · 시간 배분 · 강사 메모: `참고자료/바이브코딩 자료/바이브코딩_N일차 커리큘럼.txt`(4일차 파일 이름은 `_4일차  커리큘럼.txt`처럼 띄어쓰기가 두 칸), 전체 흐름은 `바이브코딩 1-8일차 커리큘럼.txt`
+- **페이지를 고치면 같은 날 txt도 함께 고친다.** 두 문서는 STEP 번호가 다를 수 있다(예: DAY 04 페이지 STEP 12 = txt "실습 마무리 STEP"). 번호 말고 내용으로 맞춘다.
+- 결정의 근거로 쓴 외부 문서(구글 · 카카오 · Supabase)는 결정 기록과 txt에 주소를 남긴다. 화면 이름이 자주 바뀌니 다시 확인할 때 이 주소부터 본다.
+
+**남은 일 · 강사 확인 필요 (2026-12-02 기준)**
+- DAY 04 2교시: GitHub Pages 공개(8분)를 넣어 합계 54분. 실제 수업에서 무엇을 줄였는지 사용자에게 듣고 txt 시간 배분을 맞춘다.
+- DAY 05 카카오: 개인 개발자 비즈 앱으로 바꾼 뒤 이메일 동의항목이 바로 켜지는지, 심사가 필요한지 공식 문서로 확인하지 못함. 강사 계정으로 끝까지 해 본 결과를 듣고 페이지 ③을 고친다.
+- DAY 05 STEP 05 화면 캡처는 아직 없음(Google Cloud · 카카오 화면이 자주 바뀌어 글로만 안내 중). 캡처를 넣을 때는 공통 규칙 5절 · 이 파일 2절의 캡처 규칙을 따른다.
+- "어디서 하나요?" 상자는 DAY 05에만 넣었다. 다른 DAY를 고칠 때 같은 방식으로 넣는다(3절).
+
 ## 2. 확정된 내용
 
 **바이브코딩 (2026-11-18 v3 재구성 · 사용자 요청)**
@@ -20,7 +32,7 @@
 - MELLOW BEAN 메뉴는 4개(Cream Latte 6500 · Cappuccino 5500 · Classic Tiramisu 7000 · Mellow Ade 6000) + DAY 04에서 Strawberry Latte 7000 추가. DAY 04 · 06 프롬프트는 "메뉴 한 줄"로 부른다(Menu Card 아님).
 - md 줄기: DAY 03 디자인노트.md · 작업노트.md(내가 읽는 메모) → DAY 06 CLAUDE.md(AI가 자동으로 읽는 메모, 8줄 안팎) → DAY 07 · 08에서 "CLAUDE.md도 고쳐줘"를 짧게 언급. PROJECT_PLAN · BUILD_SPEC · wireframe.html은 쓰지 않는다.
 - **GitHub Pages 첫 공개는 DAY 04 마지막 (2026-12-02 사용자 확인 · 실제 수업)**: DAY 04 STEP 12 "GitHub Pages로 내 사이트 공개하기"(공개 전 점검 프롬프트 → Settings → Pages → 주소 받기 · 확인 · "Push 후 1~2분 뒤 반영"). DAY 08은 DAY 06에 새로 만든 최종 프로젝트 Repository를 같은 순서로 **한 번 더** 공개하고 새 주소만 추가 등록한다(복습 톤). 자료에서 "GitHub Pages = DAY 08"이라고 쓰지 않는다.
-- 소셜 로그인: 구글은 수업 실습(Google Auth Platform → 대상 외부 · 테스트 사용자 → 클라이언트 웹 애플리케이션, 리디렉션 = Supabase Callback URL). **주소는 둘 다 등록하고 이유를 가르친다 (2026-12-02 사용자 확정)**: 내 컴퓨터 주소(127.0.0.1:5500 · localhost:5500 = 작업실, 고치고 바로 확인)와 공개 주소(github.io = 손님이 오는 가게). 하나만 등록하면 그쪽이 막힌다는 설명과, 이메일 로그인은 주소 등록이 필요 없는데 구글은 "내보냈다 데려오기" 때문에 필요하다는 설명을 함께 둔다. 구글 원본 = `http://127.0.0.1:5500` · `http://localhost:5500` · `https://아이디.github.io`(경로 · 끝 / 없이), Supabase Site URL = 공개 주소, Redirect URLs = 세 주소 + `/**`. STEP 07은 확인하기 ① Live Server → ② Push 후 시크릿 창으로 공개 주소에서 확인. 같은 Gmail이면 Users에 새 줄 대신 기존 줄에 google이 붙을 수 있으니 "Provider 칸에 google이 보이면 성공"으로 쓴다. 카카오는 혼자 해 보기(이메일 동의항목은 비즈 앱 전용 → Allow users without an email). 네이버는 Supabase 기본 목록에 없어 "알아만 두기".
+- 소셜 로그인: 구글은 수업 실습(Google Auth Platform → 대상 외부 · 테스트 사용자 → 클라이언트 웹 애플리케이션, 리디렉션 = Supabase Callback URL). **주소는 둘 다 등록하고 이유를 가르친다 (2026-12-02 사용자 확정)**: 내 컴퓨터 주소(127.0.0.1:5500 · localhost:5500 = 작업실, 고치고 바로 확인)와 공개 주소(github.io = 손님이 오는 가게). 하나만 등록하면 그쪽이 막힌다는 설명과, 이메일 로그인은 주소 등록이 필요 없는데 구글은 "내보냈다 데려오기" 때문에 필요하다는 설명을 함께 둔다. 구글 원본 = `http://127.0.0.1:5500` · `http://localhost:5500` · `https://아이디.github.io`(경로 · 끝 / 없이), Supabase Site URL = 공개 주소, Redirect URLs = 세 주소 + `/**`. STEP 07은 확인하기 ① Live Server → ② Push 후 시크릿 창으로 공개 주소에서 확인. 같은 Gmail이면 Users에 새 줄 대신 기존 줄에 google이 붙을 수 있으니 "Provider 칸에 google이 보이면 성공"으로 쓴다. 카카오는 혼자 해 보기(①앱 만들기 ②플랫폼 키 → REST API 키 화면에서 키 · Client Secret · 카카오 로그인 리다이렉트 URI ③사용 설정 ON · 개인 개발자 비즈 앱 전환 · 동의항목 ④Supabase · Allow users without an email ⑤버튼 ⑥확인 + KOE 오류 표). **Supabase는 카카오에 account_email을 항상 함께 요청하므로(supabase/auth kakao.go, scopes는 추가만 됨) 이메일 동의항목(선택 동의)이 꼭 있어야 한다 — 없으면 KOE205.** "이메일 사용 안 함"으로 안내하지 않는다. 네이버는 Supabase 기본 목록에 없어 "알아만 두기".
 - 하네스 설명: 회사 → 채팅 앱 → 일하는 앱(하네스) → 모델(엔진) 층 표(Anthropic / OpenAI 비교) + 자동차 SVG 비유 + 게임 엔진(Unity · Godot · Phaser) 비교 상자. 별도 PART로 떼지 않고 DAY 06 최종 프로젝트 시작에 녹인다.
 - **AI SPACE · MCP 실습은 하지 않는다**(MCP는 결제 · 구독한 서비스에서만 가능, 시연도 없음). 배포는 GitHub Pages 하나. AI SPACE는 DAY 04 8번 "무료 호스팅의 한계와 다음 단계 — 카페24 AI SPACE"에서 둘러보기 · 요금표로 소개하고, DAY 08 "나만의 사이트 주소"에서 카페24와 함께 다시 짧게 소개. MCP는 DAY 08 이론(USB-C 비유 · ChatGPT 설정 → 앱 예시 · 분야별 표 · 확인할 것 세 가지).
 - **AI SPACE는 "개념 먼저 → 그 뒤에 소개"로 자연스럽게 알린다 (2026-11-30 사용자 방향)**: 학원이 홍보해야 하지만 교육 자료에서 광고 티가 나면 안 된다. 배포 · 호스팅 · DB · 도메인 · SSL · 트래픽 · 동시접속을 먼저 가르치고, 학생이 직접 겪은 번거로움(GitHub Pages는 화면만 · Supabase 따로 · DNS · SSL · Push)이 쌓인 뒤에 "이걸 한 곳에서 해 주는 서비스"로 소개한다. 상품 이름은 개념 설명 중에 꺼내지 않고("어떤 호스팅은…"), 다른 선택지와 나란히 놓은 비교 표 안에서 소개하며, 마케팅 문구는 옮기지 않고 단점과 확인할 것도 함께 적는다. 조사 내용 · 요금 · 쓰지 않을 표현은 `참고자료/바이브코딩 자료/AI SPACE 조사.md`.
@@ -35,6 +47,8 @@
 - **오늘 작업 저장 (Git) 한 줄 체크**(바이브코딩 DAY 04 이후): `fa-floppy-disk` + "□ Stage → Commit(메시지 예) → Push" + DAY 03의 `#sec-git-save` 링크.
 
 ## 4. 결정 기록 (최근 순)
+
+- 2026-12-02 · 바이브코딩: DAY 05 카카오 혼자 해 보기를 GPT 검토 + 카카오 · Supabase 문서 + Supabase 소스(kakao.go)로 점검해 ①~⑥ 묶음으로 다시 썼다. GPT 안("이메일 사용 안 함 + 코드에서 account_email 빼기")은 Supabase가 서버에서 항상 이메일을 요청해 KOE205가 나므로 따르지 않고, 개인 개발자 비즈 앱 전환 + 이메일 선택 동의 + Allow users without an email로 바꿨다. 리다이렉트 URI 위치(플랫폼 키 → REST API 키), 이메일 없는 회원의 Header 이름(닉네임 → "회원 님"), KOE205 · 004 · 006 · 101 · 010 표, 공개 주소 확인을 넣었다. GPT의 진행률 체크리스트는 넣지 않음(혼자 해 보기라 표 하나로 충분).
 
 - 2026-12-02 · 바이브코딩: DAY 05 STEP 05를 GPT 검토와 Google 공식 문서로 다시 점검해 고쳤다. ① 이름 · 이메일 · 프로필만 요청하는 구글 로그인은 테스트 사용자가 아니어도 "테스트 중인 앱" 경고를 거쳐 로그인될 수 있다(support.google.com/cloud/answer/15549945) → "테스트 사용자만 가능" 단정 문구를 DAY 05 · 08에서 뺐고, 안 될 때 표에 "경고 화면 = 정상, 계속"을 따로 둠. ② 2025-06부터 클라이언트 보안 비밀은 만들 때 한 번만 보임(support.google.com/cloud/answer/15549257) → 20번에 "닫기 전에 꼭 복사", 놓쳤을 때 새 보안 비밀 추가, ID · 보안 비밀 비교 표. ③ "처음부터 끝까지 Google Cloud" → "대부분 Google Cloud, 17번만 Supabase". ④ Live Server 번호가 5501 등이면 그 번호로, 원본의 `아이디` = 내 GitHub 아이디. JavaScript 원본 등록은 Supabase 방식에서 필수는 아니지만 공식 안내에 있으므로 유지.
 

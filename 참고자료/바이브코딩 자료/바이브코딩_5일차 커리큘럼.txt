@@ -214,21 +214,23 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
 
 수업에서는 안내만 한다. 순서는 웹 페이지에 있으니 말로는 구조만 짚는다. 어디서 : 카카오 개발자 웹사이트(developers.kakao.com) → 크롬의 Supabase 탭 → VS Code의 Claude Code 창 순서. 구조는 구글과 같다 : 그 회사 개발자 사이트에 앱 등록 → 열쇠 받기 → Supabase에 넣기 → 버튼
 
-카카오 (Supabase 기본 지원)
-① developers.kakao.com → 로그인 → 앱 → 앱 만들기
-② 앱 설정 → 앱 → 플랫폼 키 → REST API 키 = Client ID, 같은 화면에서 카카오 로그인 Client Secret 확인 · 활성화
-③ 카카오 로그인 Redirect URI에 Supabase Callback URL 등록
-④ 제품 설정 → 카카오 로그인 → 사용 설정 ON
-⑤ 동의항목 : 닉네임 · 프로필 사진. 이메일(account_email)은 비즈 앱(사업자 정보 등록)에서만 받을 수 있음
-⑥ 이메일을 못 받으면 Supabase Kakao 설정에서 "Allow users without an email" 켜기
-⑦ Supabase → Sign In / Providers → Kakao 켜기 → 키 넣기 → Save → 버튼 프롬프트는 구글과 같고 provider만 kakao
+카카오 (Supabase 기본 지원) — 페이지는 ①~⑥ 묶음 + 안 될 때 표 (2026-12-02 보완)
+핵심 (강사가 꼭 말할 것) : Supabase는 카카오에 account_email · profile_image · profile_nickname을 항상 함께 요청한다 (supabase/auth kakao.go 기본 scopes, 코드에서 scopes를 넘겨도 추가만 되고 빠지지 않음). 그래서 이메일 동의항목이 없으면 KOE205. 이메일 동의항목은 비즈 앱에서만 → 사업자 없어도 "개인 개발자 비즈 앱 전환"(본인인증 + 약관) 가능
+① developers.kakao.com → 로그인(처음이면 개발자 등록 · 약관) → 앱 → 앱 만들기 → MELLOW BEAN
+② 앱 설정 → 앱 → 플랫폼 키 → REST API 키 클릭 : REST API 키 = Client ID / 카카오 로그인 Client Secret(보통 켜진 상태로 생성) = Client Secret / 같은 화면 "카카오 로그인 리다이렉트 URI"에 Supabase Callback URL (Supabase → Authentication → Sign In / Providers → Kakao에서 복사)
+③ 제품 설정 → 카카오 로그인 → 일반 → 사용 설정 ON / 앱 설정 → 앱 → 일반 → 비즈니스 정보 → 개인 개발자 비즈 앱 전환 / 동의항목 : 닉네임 · 프로필 사진 사용, 카카오계정(이메일) 선택 동의, 나머지 사용 안 함
+④ Supabase → Sign In / Providers → Kakao 켜기 → Client ID · Client Secret → Allow users without an email 켜기(이메일 선택 동의를 거절한 사람도 가입되게) → Save. URL Configuration은 구글 때 그대로
+⑤ 버튼 프롬프트 : provider kakao + 이메일 없는 회원은 Header에 카카오 닉네임 (없으면 "회원 님") — 안 하면 "undefined 님"
+⑥ 확인 : Live Server → Users Provider kakao → 구글도 여전히 되는지 → Push 후 공개 주소
+오류 : KOE205 동의항목(이메일) 없음 · KOE004 사용 설정 OFF · KOE006 리다이렉트 URI · KOE101 REST API 키 오타 · KOE010 Client Secret
+GPT 검토(2026-12)는 "이메일 사용 안 함 + 코드에서 account_email 요청하지 않기"를 권했으나, Supabase가 서버에서 항상 이메일을 요청하므로 그대로 하면 KOE205가 난다 → 따르지 않음
 
 네이버 (Supabase 기본 목록에 없음)
 - 기본으로 연결되는 목록에 네이버가 없다. 사용자 지정 로그인(Custom OAuth)으로 붙일 수 있지만, 네이버가 돌려주는 정보 모양이 표준과 달라 중간에서 바꿔 주는 서버 코드(Edge Function)가 필요하다
 - 초보자 수업 범위를 넘는다. 도전하고 싶으면 Claude Code에게 : "Supabase에 네이버 로그인을 붙이는 방법을 단계별로 알려줘. 내가 직접 해야 하는 설정과 코드가 필요한 부분을 나눠서"
 - 실제 서비스에서 네이버 로그인이 꼭 필요하면 개발자에게 맡기는 부분이라고 알려 둔다
 
-강사 확인 필요 — 카카오 메뉴 이름(플랫폼 키 위치), 비즈 앱 조건, Supabase 사용자 지정 로그인 기능의 무료 플랜 제공 여부는 수업 전에 확인
+강사 확인 필요 — 카카오 메뉴 이름(플랫폼 키 위치), 개인 개발자 비즈 앱 전환 후 이메일 동의항목이 바로 켜지는지(심사 여부) 강사 계정으로 끝까지 해 보기, Supabase 사용자 지정 로그인 기능의 무료 플랜 제공 여부는 수업 전에 확인
 
 # 06. 오늘의 결과물 · 정리 (2분)
 
