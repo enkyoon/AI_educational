@@ -483,7 +483,7 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
           <div class="flex items-start gap-3 p-4 mb-8 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
             <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
             <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬 브라우저의 Google Cloud 웹사이트</span>
-            <p class="text-slate-700 leading-relaxed">STEP 05는 처음부터 끝까지 구글이 운영하는 <b>Google Cloud 웹사이트</b>에서 합니다. VS Code나 Supabase가 아닙니다. 크롬에서 <b>새 탭</b>을 열고 주소창에 <code>console.cloud.google.com</code>을 입력한 뒤 내 Gmail 계정으로 로그인합니다. 중간에 한 번만 Supabase 탭에 다녀옵니다(17번).</p></div>
+            <p class="text-slate-700 leading-relaxed">STEP 05는 대부분 구글이 운영하는 <b>Google Cloud 웹사이트</b>에서 합니다. VS Code가 아닙니다. 크롬에서 <b>새 탭</b>을 열고 주소창에 <code>console.cloud.google.com</code>을 입력한 뒤 내 Gmail 계정으로 로그인합니다. 17번에서만 Supabase 탭에 잠깐 다녀와 주소 하나를 복사합니다.</p></div>
           </div>
 
           <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
@@ -509,7 +509,7 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
               <li>정책 동의에 체크하고 <b>만들기</b>를 누릅니다.</li>
               <li>Google Auth Platform 왼쪽 메뉴 <b>대상</b> → <b>테스트 사용자</b>의 <b>사용자 추가</b>를 누르고 내 Gmail을 넣어 저장합니다.</li>
             </ol>
-            <p class="text-xs text-slate-500 mt-4">지금 앱은 "테스트 중" 상태라서 <strong>테스트 사용자에 적은 계정만</strong> 구글 로그인을 할 수 있습니다. 수업용으로는 이것으로 충분합니다.</p>
+            <p class="text-xs text-slate-500 mt-4">지금 앱은 개발 · 시험용인 "테스트 중" 상태입니다. 이번 수업에서는 앱 게시나 구글 검토를 하지 않습니다. 내 Gmail을 테스트 사용자로 넣어 두면 수업 중에 막힘 없이 로그인을 시험할 수 있습니다. 로그인할 때 <strong>"테스트 중인 앱" 경고 화면</strong>이 뜰 수 있는데, 정상이니 <b>계속</b>을 누르면 됩니다.</p>
           </div>
 
           <div class="mb-8 p-6 sm:p-8 bg-slate-50 border border-slate-200 rounded-2xl">
@@ -522,14 +522,26 @@ Header의 다른 메뉴와 디자인, 다른 Section은 수정하지 마.
                 <ul class="list-disc pl-5 mt-1 space-y-1">
                   <li><code>http://127.0.0.1:5500</code> — 내 컴퓨터</li>
                   <li><code>http://localhost:5500</code> — 내 컴퓨터 (다른 이름)</li>
-                  <li><code>https://아이디.github.io</code> — 공개 주소. <strong>저장소 이름과 끝의 <code>/</code>는 빼고</strong> 넣습니다. 이 칸은 사이트 이름까지만 받습니다.</li>
+                  <li><code>https://아이디.github.io</code> — 공개 주소. <code>아이디</code> 자리에는 <strong>내 GitHub 아이디</strong>를 넣고, <strong>저장소 이름 · <code>index.html</code> · 끝의 <code>/</code>는 빼고</strong> 넣습니다. 이 칸은 사이트 이름까지만 받습니다.</li>
                 </ul>
+                <p class="text-xs text-slate-500 mt-1">Live Server로 연 크롬 주소창의 번호가 <code>5500</code>이 아니라 <code>5501</code> 등이면, 그 번호로 바꿔 등록합니다. STEP 06의 Redirect URLs도 같은 번호로 맞춥니다.</p>
               </li>
               <li><b>잠깐 Supabase로</b> — 크롬의 Supabase 탭(mellow-bean 프로젝트)으로 바꿔 <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Google</b>을 펼치고 <b>Callback URL</b>을 복사합니다. 아직 아무것도 켜거나 저장하지 않습니다.</li>
               <li>크롬의 <b>Google Cloud 탭</b>으로 돌아와 <b>승인된 리디렉션 URI</b>의 <b>URI 추가</b>를 누르고 복사한 주소를 붙여 넣습니다.</li>
               <li><b>만들기</b>를 누릅니다.</li>
-              <li>나타난 <b>클라이언트 ID</b>와 <b>클라이언트 보안 비밀</b>을 복사해 메모장에 잠깐 붙여 둡니다.</li>
+              <li>나타난 <b>클라이언트 ID</b>와 <b>클라이언트 보안 비밀</b>을 복사해 메모장에 잠깐 붙여 둡니다. 다음 STEP에서 Supabase에 넣습니다. <strong class="text-rose-700">보안 비밀은 이 창에서 한 번만 보여 줍니다. 창을 닫으면 다시 볼 수 없으니, 반드시 닫기 전에 복사합니다.</strong></li>
             </ol>
+            <div class="overflow-x-auto mt-4">
+              <table class="w-full text-sm border-collapse min-w-[480px]">
+                <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">구분</th><th class="p-3 border border-slate-200 font-bold text-slate-700">클라이언트 ID</th><th class="p-3 border border-slate-200 font-bold text-slate-700">클라이언트 보안 비밀</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">하는 일</td><td class="p-3 border border-slate-200">어느 앱인지 알려 주는 이름표</td><td class="p-3 border border-slate-200">그 앱이 맞는지 확인하는 비밀번호</td></tr>
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">남에게 보여도 되나</td><td class="p-3 border border-slate-200">괜찮음</td><td class="p-3 border border-slate-200 text-rose-700 font-semibold">안 됨</td></tr>
+                  <tr><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">넣는 곳</td><td class="p-3 border border-slate-200">Supabase</td><td class="p-3 border border-slate-200">Supabase에만</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">보안 비밀을 복사하지 못하고 창을 닫았다면, <b>클라이언트</b>에서 방금 만든 <code>mellow-bean-web</code>을 열고 보안 비밀을 새로 추가해 그 값을 복사합니다. 버튼 이름은 화면 업데이트에 따라 다를 수 있습니다.</p>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-6">
@@ -622,7 +634,8 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">이렇게 나오면</th><th class="p-3 border border-slate-200 font-bold text-slate-700">원인</th></tr></thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>redirect_uri_mismatch</code></td><td class="p-3 border border-slate-200">구글에 넣은 리디렉션 URI가 Supabase Callback URL과 한 글자라도 다름</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>403 access_denied</code> · "앱이 테스트 중"</td><td class="p-3 border border-slate-200">대상 → 테스트 사용자에 그 Gmail이 없음</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">"테스트 중인 앱" · "확인되지 않은 앱" 경고 화면</td><td class="p-3 border border-slate-200">오류가 아님. 수업용 앱이라 뜨는 화면이니 <b>계속</b>을 누름</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50"><code>403 access_denied</code></td><td class="p-3 border border-slate-200">Google Cloud → Google Auth Platform → 대상 → 테스트 사용자에 그 Gmail을 추가하고 다시 시도</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">내 컴퓨터에서 로그인했는데 공개 사이트로 돌아감</td><td class="p-3 border border-slate-200">Redirect URLs에 <code>http://127.0.0.1:5500/**</code>가 없어서 Supabase가 기본 주소(Site URL)로 보냄</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 사이트에서 로그인했는데 <code>127.0.0.1</code>로 돌아감 · 페이지를 찾을 수 없음</td><td class="p-3 border border-slate-200">Redirect URLs에 <code>https://아이디.github.io/저장소이름/**</code>가 없음. 또는 돌아오는 주소에 저장소 이름이 빠짐 → Claude Code에게 "GitHub Pages에서 구글 로그인 후 돌아오는 주소가 틀려. 저장소 이름까지 포함하게 고쳐줘"</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 사이트에서만 <code>origin</code> · 승인되지 않음 오류</td><td class="p-3 border border-slate-200">구글 승인된 JavaScript 원본에 <code>https://아이디.github.io</code>가 없음 (저장 후 반영까지 몇 분 걸릴 수 있음)</td></tr>

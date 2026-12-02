@@ -151,18 +151,18 @@ Live Server 기본 주소는 http://127.0.0.1:5500. 주소창에 localhost:5500�
 
 # 실습 STEP 05
 # Google Cloud에서 로그인 열쇠 만들기 (15분)
-어디서 : 크롬 새 탭 → console.cloud.google.com (구글이 운영하는 Google Cloud 웹사이트. VS Code · Supabase 아님) → 내 Gmail로 로그인. 여기서 만드는 "프로젝트"는 구글에 MELLOW BEAN을 등록하는 칸 — Supabase 프로젝트 · VS Code 폴더와 다른 것이라고 꼭 말해 주기. ⑧에서만 Supabase 탭에 잠깐 다녀옴
+어디서 : 크롬 새 탭 → console.cloud.google.com (구글이 운영하는 Google Cloud 웹사이트. VS Code 아님, 대부분 여기서 진행) → 내 Gmail로 로그인. 여기서 만드는 "프로젝트"는 구글에 MELLOW BEAN을 등록하는 칸 — Supabase 프로젝트 · VS Code 폴더와 다른 것이라고 꼭 말해 주기. ⑧에서만 Supabase 탭에 잠깐 다녀옴
 
 console.cloud.google.com → 구글 계정 로그인 (처음이면 약관 동의 · 국가 선택) — 결제 정보는 필요 없음
 ① 위쪽 프로젝트 선택 → 새 프로젝트 → 이름 mellow-bean-login → 만들기 → 만든 프로젝트 선택
 ② 왼쪽 메뉴(또는 검색창) Google Auth Platform → 시작하기
 ③ 앱 정보 : 앱 이름 MELLOW BEAN, 사용자 지원 이메일 = 내 Gmail → 다음
 ④ 대상(Audience) : 외부 → 다음 → 연락처 이메일 = 내 Gmail → 동의 → 만들기
-⑤ 대상 메뉴 → 테스트 사용자 → 사용자 추가 → 내 Gmail (테스트 중인 앱은 여기에 적은 계정만 로그인할 수 있음)
+⑤ 대상 메뉴 → 테스트 사용자 → 사용자 추가 → 내 Gmail (수업 중 막힘 없이 시험하려고 넣음. 이름 · 이메일만 쓰는 구글 로그인은 테스트 사용자가 아니어도 "테스트 중인 앱" 경고를 거쳐 로그인될 수 있다 — Google 문서 확인 2026-12. 경고 화면이 떠도 정상, 계속 누르기)
 ⑥ 클라이언트(Clients) → 클라이언트 만들기 → 애플리케이션 유형 "웹 애플리케이션" → 이름 mellow-bean-web
-⑦ 승인된 JavaScript 원본 : URI 추가를 세 번 → http://127.0.0.1:5500 / http://localhost:5500 / https://아이디.github.io (저장소 이름과 끝의 / 없이 — 이 칸은 사이트 이름까지만 받음)
+⑦ 승인된 JavaScript 원본 : URI 추가를 세 번 → http://127.0.0.1:5500 / http://localhost:5500 / https://아이디.github.io (저장소 이름과 끝의 / 없이 — 이 칸은 사이트 이름까지만 받음). 아이디 = 내 GitHub 아이디, index.html도 넣지 않음. Live Server 번호가 5501 등이면 그 번호로 (STEP 06 Redirect URLs도 같이)
 ⑧ 승인된 리디렉션 URI : Supabase → Authentication → Sign In / Providers → Google을 펼치면 보이는 Callback URL 복사해서 붙여넣기
-⑨ 만들기 → 클라이언트 ID와 클라이언트 보안 비밀 복사 (메모장에 잠깐, 수업 끝나면 지우기)
+⑨ 만들기 → 클라이언트 ID와 클라이언트 보안 비밀 복사 (메모장에 잠깐, 수업 끝나면 지우기). 보안 비밀은 이 창에서 한 번만 보임 — 2025-06부터 Google이 만든 뒤에는 가려서 보여 줌. 창 닫기 전에 꼭 복사하라고 강조. 놓쳤으면 클라이언트 mellow-bean-web을 열어 보안 비밀 새로 추가. ID = 이름표(보여도 됨) · 보안 비밀 = 비밀번호(Supabase에만)
 주의 — 클라이언트 보안 비밀은 비밀용 키와 같다. 코드 · GitHub · 카톡 · 캡처에 올리지 않는다. Supabase 화면에만 넣는다.
 화면 이름은 자주 바뀜 → 막히면 Claude Code에게 "Google Cloud에서 Supabase 구글 로그인용 OAuth 클라이언트를 만드는 순서를 지금 화면 기준으로 알려줘"
 
@@ -201,7 +201,8 @@ Google Cloud와 Supabase 설정은 내가 이미 끝냈어. Client Secret은 코
 
 안 될 때 가장 흔한 원인 (화면에 나오는 말 → 원인)
 - redirect_uri_mismatch → 구글에 적은 리디렉션 URI가 Supabase Callback URL과 한 글자라도 다름
-- 403 access_denied / 앱이 테스트 중 → 대상 → 테스트 사용자에 내 Gmail이 없음
+- "테스트 중인 앱" · "확인되지 않은 앱" 경고 화면 → 오류 아님, 계속
+- 403 access_denied → 대상 → 테스트 사용자에 그 Gmail 추가 후 다시
 - 내 컴퓨터에서 로그인했는데 공개 사이트로 돌아감 → Redirect URLs에 http://127.0.0.1:5500/** 가 없어서 Site URL로 보냄
 - 공개 사이트에서 로그인했는데 127.0.0.1로 돌아감 · 페이지를 찾을 수 없음 → Redirect URLs에 github.io/저장소이름/** 가 없음, 또는 돌아오는 주소에 저장소 이름이 빠짐 ("GitHub Pages에서 구글 로그인 후 돌아오는 주소가 틀려. 저장소 이름까지 포함하게 고쳐줘")
 - 공개 사이트에서만 origin · 승인되지 않음 오류 → 구글 승인된 JavaScript 원본에 https://아이디.github.io 가 없음 (반영까지 몇 분)
