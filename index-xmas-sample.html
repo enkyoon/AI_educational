@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 강의자료</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="AI 강의자료" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 (초기화·게이트 등) -->
+  <link rel="stylesheet" href="css/theme.css">
+
+  <!-- 메인 페이지 전용 스타일: AI 컨셉 (어두운 배경 · 신경망 · 프롬프트) -->
+  <style>
+    :root {
+      --ink: #06060c;
+      --ink-2: #0d0d18;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --fg: #f4f4fb;
+      --fg-2: #b4b4c8;
+      --fg-3: #6e6e86;
+      --violet: #8b5cf6;
+      --indigo: #6366f1;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --grad: linear-gradient(100deg, #a78bfa 0%, #818cf8 35%, #22d3ee 70%, #f0abfc 100%);
+    }
+    body {
+      background: var(--ink);
+      color: var(--fg-2);
+    }
+    ::selection { background: rgba(139, 92, 246, 0.45); color: #fff; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 639px) { .wrap { padding: 0 16px; } }
+
+    /* ---------- 헤더 ---------- */
+    .x-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: 64px;
+      transition: background 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .x-header.is-scrolled {
+      background: rgba(6, 6, 12, 0.72);
+      backdrop-filter: blur(14px) saturate(160%);
+      border-color: var(--line);
+    }
+    .x-header .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .x-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .x-brand__mark {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+    }
+    .x-header__link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .x-header__link:hover {
+      color: #fff;
+      border-color: rgba(167, 139, 250, 0.6);
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    /* ---------- 히어로 ---------- */
+    .x-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 120px 0 96px;
+    }
+    #neural {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+    }
+    .x-hero__glow {
+      position: absolute;
+      z-index: -3;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .x-hero__glow--a { width: 560px; height: 560px; left: -120px; top: -80px; background: #4f46e5; animation: drift 14s ease-in-out infinite alternate; }
+    .x-hero__glow--b { width: 480px; height: 480px; right: -120px; top: 18%; background: #7c3aed; animation: drift 18s ease-in-out infinite alternate-reverse; }
+    .x-hero__glow--c { width: 420px; height: 420px; left: 35%; bottom: -220px; background: #0891b2; opacity: 0.4; animation: drift 16s ease-in-out infinite alternate; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(60px, 40px) scale(1.12); }
+    }
+    /* 격자 + 아래쪽으로 어두워지는 마스크 */
+    .x-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    }
+    .x-hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 180px;
+      z-index: -1;
+      background: linear-gradient(to bottom, transparent, var(--ink));
+    }
+
+    .x-hero__inner { text-align: center; }
+    .x-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg-2);
+    }
+    .x-chip__dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .x-chip__dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--cyan);
+      animation: ping 2s ease-out infinite;
+    }
+    @keyframes ping {
+      from { transform: scale(0.6); opacity: 1; }
+      to { transform: scale(2.2); opacity: 0; }
+    }
+    .x-chip__mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--fg-3);
+    }
+
+    .x-title {
+      margin-top: 28px;
+      font-size: clamp(40px, 7.4vw, 88px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+      text-wrap: balance;
+    }
+    .x-title__grad {
+      background: var(--grad);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 8s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: -200% 0; }
+    }
+    .x-lead {
+      max-width: 620px;
+      margin: 24px auto 0;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.7;
+      color: var(--fg-2);
+      text-wrap: balance;
+    }
+
+    /* 프롬프트 입력창 */
+    .x-prompt {
+      position: relative;
+      max-width: 680px;
+      margin: 44px auto 0;
+      padding: 1px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, rgba(167, 139, 250, 0.7), rgba(34, 211, 238, 0.35) 45%, rgba(255, 255, 255, 0.08) 70%, rgba(240, 171, 252, 0.6));
+      box-shadow: 0 20px 80px -20px rgba(99, 102, 241, 0.55);
+    }
+    .x-prompt__box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 16px 16px 20px;
+      border-radius: 17px;
+      background: rgba(10, 10, 20, 0.88);
+      backdrop-filter: blur(12px);
+      text-align: left;
+    }
+    .x-prompt__icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      font-size: 15px;
+    }
+    .x-prompt__text {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .x-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      margin-left: 2px;
+      vertical-align: -0.2em;
+      background: var(--cyan);
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .x-prompt__send {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .x-prompt__send:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(255, 255, 255, 0.25);
+    }
+    @media (max-width: 639px) {
+      .x-prompt__box { padding: 12px 12px 12px 14px; gap: 10px; }
+      .x-prompt__icon { display: none; }
+      .x-prompt__text { font-size: 14px; }
+      .x-prompt__send span { display: none; }
+    }
+
+    .x-scroll {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--fg-3);
+    }
+    .x-scroll__line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(var(--fg-3), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+      transform-origin: top;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); }
+      50% { transform: scaleY(1); }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    /* ---------- 과목 목록 ---------- */
+    .x-subjects {
+      position: relative;
+      padding: 40px 0 160px;
+      scroll-margin-top: 24px;
+    }
+    @media (max-width: 639px) { .x-subjects { padding-bottom: 112px; } }
+    .x-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .x-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: #a78bfa;
+    }
+    .x-h2 {
+      margin-top: 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+    }
+    .x-section-head p {
+      font-size: 14px;
+      color: var(--fg-3);
+    }
+    @media (max-width: 639px) {
+      .x-section-head { flex-direction: column; align-items: flex-start; }
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* 정규 과목 목록 아래의 소제목 (특강 등) */
+    .subject-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+      margin: 56px 0 18px;
+    }
+    .subject-group-head__title {
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .subject-group-head__desc {
+      font-size: 14px;
+      color: var(--fg-3);
+    }
+    .subject-box {
+      position: relative;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .subject-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--grad);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+    .subject-box:hover::before,
+    .subject-box:has(.subject-head[aria-expanded="true"])::before { opacity: 1; }
+    .subject-box:has(.subject-head[aria-expanded="true"]) {
+      box-shadow: 0 24px 80px -30px rgba(139, 92, 246, 0.6);
+    }
+
+    .subject-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 24px;
+      text-align: left;
+    }
+    .subject-head:focus-visible { box-shadow: inset 0 0 0 2px #a78bfa; border-radius: 18px; }
+    .subject-num {
+      flex-shrink: 0;
+      width: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--fg-3);
+    }
+    .subject-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      background: var(--icon-bg, linear-gradient(135deg, #6366f1, #8b5cf6));
+      box-shadow: 0 8px 24px -6px var(--icon-glow, rgba(99, 102, 241, 0.7));
+    }
+    .subject-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .subject-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+    .subject-desc {
+      font-size: 14px;
+      color: var(--fg-2);
+    }
+    .subject-meta {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .subject-meta.is-muted {
+      color: var(--fg-3);
+      background: transparent;
+      border-color: var(--line-strong);
+    }
+    .subject-chevron {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--fg-2);
+      border: 1px solid var(--line-strong);
+      transition: transform 0.25s, background 0.25s, color 0.25s;
+    }
+    .subject-head[aria-expanded="true"] .subject-chevron {
+      transform: rotate(180deg);
+      background: #fff;
+      color: var(--ink);
+    }
+    @media (max-width: 639px) {
+      .subject-head { gap: 12px; padding: 18px 16px; }
+      .subject-num, .subject-meta { display: none; }
+      .subject-icon { width: 40px; height: 40px; font-size: 16px; }
+      .subject-title { font-size: 17px; }
+    }
+
+    .subject-panel {
+      padding: 0 24px 24px 118px;
+    }
+    @media (max-width: 639px) { .subject-panel { padding: 0 12px 12px; } }
+    .subject-empty {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px dashed var(--line-strong);
+      font-size: 14px;
+      color: var(--fg-3);
+    }
+    .day-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 767px) { .day-list { grid-template-columns: 1fr; } }
+    .day-link {
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .day-link:hover {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: rgba(167, 139, 250, 0.45);
+      transform: translateY(-2px);
+    }
+    /* DAY 배지: 작은 고정폭 글씨 대신 또렷한 배지 (노안이 있는 학습자도 읽기 쉽게) */
+    .day-link__day {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #a5f3fc;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-link__body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .day-link__title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+    .day-link__desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #a3a3b8;
+    }
+    .day-link__arrow {
+      flex-shrink: 0;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--fg-3);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .day-link:hover .day-link__arrow { color: #fff; transform: translateX(3px); }
+    /* 모바일: 배지를 제목 위로 올려 제목이 한 줄 폭을 다 쓰게 */
+    @media (max-width: 639px) {
+      .day-link { flex-wrap: wrap; gap: 10px 12px; }
+      .day-link__body { flex-basis: 100%; order: 2; }
+      .day-link__arrow { margin-left: auto; }
+    }
+
+    /* ---------- 푸터 (한 줄) ---------- */
+    .x-footer {
+      padding: 32px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--fg-3);
+    }
+    .x-footer__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+    .x-footer__info {
+      margin: 0;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+    }
+    .x-footer__info dt { display: inline; margin-right: 6px; }
+    .x-footer__info dd { display: inline; margin: 0; color: var(--fg-2); }
+    @media (max-width: 480px) { .x-footer__info { flex-direction: column; } }
+    .x-footer__info .x-footer__ask dd { color: var(--fg); font-weight: 600; user-select: all; }
+    .x-footer__ask dt i { color: #a78bfa; margin-right: 4px; }
+
+    /* 스크롤하면 나타나기 */
+    /* 스크립트가 동작할 때만 숨김 (스크립트가 실패해도 목록은 보이도록) */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .js-reveal .reveal.is-in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .x-hero__glow, .x-title__grad, .x-chip__dot::after, .x-scroll__line { animation: none; }
+    }
+
+    /* ---------- 헤더 버튼 묶음 ---------- */
+    .x-header__nav { display: flex; align-items: center; gap: 8px; }
+    .x-header__link { display: inline-flex; align-items: center; gap: 7px; }
+    .x-header__link--accent {
+      color: #fff;
+      border-color: rgba(167, 139, 250, 0.55);
+      background: rgba(139, 92, 246, 0.16);
+    }
+    @media (max-width: 400px) {
+      .x-header__link { padding: 8px 11px; font-size: 13px; }
+    }
+    /* 좁은 화면에선 헤더 버튼을 작게 */
+    @media (max-width: 560px) {
+      .x-header__nav { gap: 6px; }
+      .x-header__link { white-space: nowrap; padding: 8px 10px; font-size: 13px; }
+      .x-header__link .fa-user-tie, .x-header__link .fa-circle-play { display: none; }
+    }
+    @media (max-width: 420px) {
+      .x-brand { font-size: 0; gap: 0; }
+      .x-header__link { padding: 7px 9px; font-size: 12.5px; }
+    }
+
+    /* ---------- 오리엔테이션 과목 선택 팝업 ---------- */
+    .x-modal--intro { width: min(560px, calc(100% - 32px)); }
+    .x-intro__title { font-size: 22px; font-weight: 800; color: var(--fg); padding-right: 44px; }
+    .x-intro__desc { margin-top: 6px; font-size: 14px; color: var(--fg-2); }
+    .x-intro__list { display: grid; gap: 10px; margin-top: 22px; }
+    .x-intro__item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.03); color: var(--fg); transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+    .x-intro__item:hover, .x-intro__item:focus-visible { border-color: rgba(167, 139, 250, 0.6); background: rgba(139, 92, 246, 0.12); transform: translateY(-1px); outline: none; }
+    .x-intro__icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 18px; flex: none; background: var(--icon-bg); box-shadow: 0 6px 20px -6px var(--icon-glow); }
+    .x-intro__text b { display: block; font-size: 16px; font-weight: 700; }
+    .x-intro__text span { display: block; margin-top: 2px; font-size: 13px; color: var(--fg-3); }
+    .x-intro__item > .fa-chevron-right { margin-left: auto; color: var(--fg-3); font-size: 13px; }
+    .x-intro__divider { margin: 10px 2px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--fg-3); }
+
+    /* ---------- 강사 소개 팝업 ---------- */
+    html.modal-open { overflow: hidden; }
+    .x-modal {
+      width: min(880px, calc(100% - 32px));
+      max-height: calc(100dvh - 48px);
+      padding: 1px;
+      border: 0;
+      border-radius: 24px;
+      background: linear-gradient(140deg, rgba(167, 139, 250, 0.8), rgba(34, 211, 238, 0.35) 45%, rgba(255, 255, 255, 0.08) 70%, rgba(240, 171, 252, 0.6));
+      color: var(--fg-2);
+      box-shadow: 0 40px 120px -20px rgba(99, 102, 241, 0.6);
+      overflow: hidden;
+    }
+    .x-modal::backdrop {
+      background: rgba(3, 3, 8, 0.7);
+      backdrop-filter: blur(6px);
+    }
+    .x-modal[open] { animation: modalIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+    .x-modal__card {
+      position: relative;
+      max-height: calc(100dvh - 50px);
+      overflow-y: auto;
+      padding: 32px;
+      border-radius: 23px;
+      background:
+        radial-gradient(420px 220px at 0% 0%, rgba(99, 102, 241, 0.28), transparent 70%),
+        radial-gradient(380px 220px at 100% 100%, rgba(8, 145, 178, 0.2), transparent 70%),
+        #0b0b16;
+    }
+    @media (max-width: 480px) { .x-modal__card { padding: 24px 20px; } }
+    .x-modal__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg-2);
+      border: 1px solid var(--line-strong);
+      transition: background 0.2s, color 0.2s;
+    }
+    .x-modal__close:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+    /* 2단 배치: 왼쪽 큰 사진 · 오른쪽 소개와 자격 (좁은 화면에서는 위아래로) */
+    .x-modal__layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .x-modal__layout { grid-template-columns: 1fr; gap: 20px; }
+    }
+    /* 왼쪽 칸(사진 + 이름·담당 과목)은 스크롤해도 따라옴 */
+    .x-modal__side {
+      position: sticky;
+      top: 0;
+    }
+    .x-modal__photo {
+      padding: 3px;
+      border-radius: 22px;
+      background: var(--grad);
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.4);
+    }
+    @media (max-width: 760px) {
+      .x-modal__side { position: static; }
+      .x-modal__photo { width: min(220px, 100%); }
+    }
+    .x-modal__photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 19px;
+      border: 3px solid #0b0b16;
+    }
+    .x-modal__intro { margin-top: 20px; }
+    /* 오른쪽 칸은 자격증부터 바로 시작 — 첫 제목은 닫기 버튼과 겹치지 않게 오른쪽을 비워 둠 */
+    .x-modal__body > .x-modal__section:first-child { margin-top: 0; }
+    .x-modal__body > .x-modal__section:first-child .x-modal__h3 { padding-right: 44px; min-height: 36px; align-items: center; }
+    .x-modal__name {
+      margin-top: 6px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .x-modal__role { margin-top: 2px; font-size: 15px; color: var(--fg-2); }
+    .x-modal__subjects {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    /* 연락처 — 팝업 맨 아래 가로 띠 */
+    .x-modal__contact {
+      margin-top: 28px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
+    .x-modal__contact-label { font-size: 13px; font-weight: 700; color: var(--fg-3); white-space: nowrap; }
+    .x-modal__contact-label i { color: #a78bfa; margin-right: 6px; }
+    .x-modal__contact-mail { font-size: 16px; font-weight: 700; color: var(--fg); user-select: all; }
+    .x-modal__contact-note { flex: 1 1 320px; font-size: 13px; line-height: 1.6; color: var(--fg-2); }
+    .x-modal__subjects li {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .x-modal__section { margin-top: 28px; }
+    .x-modal__h3 {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .x-modal__h3 span { font-size: 12px; font-weight: 500; color: var(--fg-3); }
+
+    /* 국가기술자격: 금색으로 강조 */
+    .x-cert-national {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 480px) { .x-cert-national { grid-template-columns: 1fr; } }
+    .x-cert-national li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.05));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .x-cert-national__icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #1c1400;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.7);
+    }
+    .x-cert-national__text { display: flex; flex-direction: column; gap: 3px; }
+    .x-cert-national__text strong { font-size: 16px; font-weight: 700; color: #fff; }
+    .x-cert-national__text em {
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .x-cert-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .x-cert-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 15px;
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+    }
+    .x-cert-tag {
+      flex-shrink: 0;
+      min-width: 46px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg-2);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .x-cert-tag--ai {
+      color: #0b0b16;
+      background: var(--grad);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .x-modal[open] { animation: none; }
+    }
+
+    /* ---------- 크리스마스 트리 배경 (샘플) ---------- */
+    #xmas { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+    .x-hero { background: #040716; }
+    .x-hero::before { display: none; }
+    /* 글자 뒤만 살짝 어둡게 해서 제목이 묻히지 않게 */
+    .x-hero__scrim {
+      position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(4, 7, 22, 0.6), transparent 72%);
+    }
+    .x-title, .x-lead { text-shadow: 0 2px 24px rgba(2, 4, 16, 0.85); }
+    /* 휴대폰에서는 트리가 글자 뒤 가운데에 오므로 더 어둡게 */
+    @media (max-width: 899px) {
+      .x-hero__scrim { background: rgba(4, 7, 22, 0.45); }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#subjects" class="skip-link">과목 목록 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="x-header" id="xHeader">
+    <div class="wrap">
+      <a href="index.html" class="x-brand">
+        <img class="x-brand__mark" src="img/common/logo-mark.png" alt="" width="34" height="34">
+        AI 강의자료
+      </a>
+      <nav class="x-header__nav">
+        <!-- 오리엔테이션: 누르면 과목 목록 창이 열림 (스크립트가 꺼져 있으면 과목 선택 페이지로 이동) -->
+        <a href="html/intro/index.html" class="x-header__link" id="introOpen" aria-haspopup="dialog" aria-controls="introModal"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> 오리엔테이션</a>
+        <button type="button" class="x-header__link x-header__link--accent" id="instructorOpen" aria-haspopup="dialog" aria-controls="instructorModal">
+          <i class="fa-solid fa-user-tie" aria-hidden="true"></i> 강사 소개
+        </button>
+        <a href="#subjects" class="x-header__link">과목 보기</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- id를 mainContent로 두지 않음: theme.css의 강의 페이지용 섹션 규칙(구분선·여백)이 적용되지 않게 -->
+  <main id="main">
+
+    <!-- 히어로 -->
+    <section class="x-hero">
+      <canvas id="xmas" data-tree-x="0.84" aria-hidden="true"></canvas>
+      <div class="x-hero__scrim" aria-hidden="true"></div>
+
+      <div class="wrap x-hero__inner">
+        <span class="x-chip">
+          <span class="x-chip__dot" aria-hidden="true"></span>
+          AI 활용 교육과정
+          <span class="x-chip__mono">2026</span>
+        </span>
+
+        <h1 class="x-title">
+          AI와 함께 배우는<br>
+          <span class="x-title__grad">새로운 학습 여정</span>
+        </h1>
+        <p class="x-lead">AI 오피스실무와 콘텐츠 제작부터 바이브코딩, AI 에이전트까지. 말로 설명하면 결과물이 되는 방법을 직접 만들며 배웁니다.</p>
+
+        <!-- AI에게 요청하는 듯한 입력창 (예시 문장이 자동으로 타이핑됨) -->
+        <div class="x-prompt">
+          <div class="x-prompt__box">
+            <span class="x-prompt__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+            <p class="x-prompt__text" aria-live="off">
+              <span id="typeText">카페 소개 웹페이지를 만들어줘</span><span class="x-caret" aria-hidden="true"></span>
+            </p>
+            <a href="#subjects" class="x-prompt__send"><span>과목 보기</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="x-scroll" aria-hidden="true">SCROLL<span class="x-scroll__line"></span></div>
+    </section>
+
+    <!-- 과목별 학습자료 -->
+    <section id="subjects" class="x-subjects" aria-labelledby="subjectsHeading">
+      <div class="wrap">
+        <div class="x-section-head reveal">
+          <div>
+            <p class="x-kicker">// CURRICULUM</p>
+            <h2 id="subjectsHeading" class="x-h2">과목별 학습자료</h2>
+          </div>
+          <p>과목을 누르면 일자별 강의가 펼쳐집니다</p>
+        </div>
+
+        <div class="subject-list">
+
+          <!-- 과목 (숨김): AI 프롬프트 엔지니어링 1 — 페이지는 남겨 두고 홈에서만 숨김 -->
+          <div id="box-prompt-eng-1" class="subject-box reveal" hidden style="display:none">
+            <button type="button" class="subject-head" onclick="toggleSubject('prompt-eng-1')" aria-expanded="false" aria-controls="panel-prompt-eng-1">
+              <span class="subject-num">01</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#0ea5e9,#6366f1);--icon-glow:rgba(14,165,233,.6)"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">AI 프롬프트 엔지니어링</span>
+                <span class="subject-desc">AI에게 원하는 결과를 얻어내는 프롬프트 작성 기초</span>
+              </span>
+              <span class="subject-meta">8개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-prompt-eng-1" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/prompt-eng-1/day01/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">생성형 AI 이해와 ChatGPT 시작하기</span>
+                    <span class="day-link__desc">AI를 안전하게 쓰는 습관, ChatGPT 맞춤 설정, 답을 보고 필요한 정보 거꾸로 찾아보기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day02/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">프롬프트의 원리와 구조</span>
+                    <span class="day-link__desc">좋은 프롬프트를 고르는 눈, 프롬프트 7칸, 요구 조건만 보고 직접 프롬프트 쓰기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day03/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI 이미지 생성과 참고 이미지 활용</span>
+                    <span class="day-link__desc">이미지 프롬프트 8요소와 결과물 키워드, 완성된 광고를 보고 프롬프트 거꾸로 쓰기, 참고 이미지로 고치기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day04/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">4컷 콘텐츠와 AI 광고 비주얼</span>
+                    <span class="day-link__desc">대본 · 캐릭터 · 4컷을 차례로 만들고, 광고 기획 · 문구 · 시안 · 디렉팅으로 광고 이미지 완성하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day05/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI로 Excel 데이터 만들기 · 분석</span>
+                    <span class="day-link__desc">분석 계획을 직접 세우고 함수 · 요약표 · 차트 · 검산 · 보고 메일까지 처리하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day06/index.html" class="day-link">
+                  <span class="day-link__day">DAY 06</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">나만의 플러그인 · 심층 리서치 · ChatGPT Work</span>
+                    <span class="day-link__desc">체계적인 지침으로 자격증 출제 플러그인을 만들고, 조사와 여러 단계의 일을 AI에게 맡겨 보기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day07/index.html" class="day-link">
+                  <span class="day-link__day">DAY 07</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI로 아이디어 기획하기</span>
+                    <span class="day-link__desc">GPT와 회의하며 브랜드 · 프로젝트를 정하고, 기준으로 고른 콘셉트를 한 장 기획안으로 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-1/day08/index.html" class="day-link">
+                  <span class="day-link__day">DAY 08</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">기획안 고도화와 웹페이지 체험</span>
+                    <span class="day-link__desc">피드백으로 기획안을 완성하고, 내 브랜드 웹페이지를 말로 만들어 보기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 과목 (숨김): AI 프롬프트 엔지니어링 2 — 페이지는 남겨 두고 홈에서만 숨김 -->
+          <div id="box-prompt-eng-2" class="subject-box reveal" hidden style="display:none">
+            <button type="button" class="subject-head" onclick="toggleSubject('prompt-eng-2')" aria-expanded="false" aria-controls="panel-prompt-eng-2">
+              <span class="subject-num">02</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#06b6d4,#3b82f6);--icon-glow:rgba(6,182,212,.6)"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">AI 프롬프트 엔지니어링 2</span>
+                <span class="subject-desc">심화 프롬프트 설계와 실전 활용</span>
+              </span>
+              <span class="subject-meta">8개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-prompt-eng-2" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/prompt-eng-2/day01v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Gemini와 Google AI로 업무 시작하기</span>
+                    <span class="day-link__desc">하나의 업무를 Gemini로 시작해 문서·시트·슬라이드로 확장하는 실습</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day02/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">나만의 Gem 만들기와 Gemini 이미지 활용</span>
+                    <span class="day-link__desc">반복 업무를 위한 Gem 제작과 이미지 생성을 단계적으로 발전시키는 실습</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day03/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">NotebookLM으로 자료를 수집하고 분석해 결과물 만들기</span>
+                    <span class="day-link__desc">자료 수집·정제·분석부터 보고서·슬라이드·오디오 결과물 제작까지 실습</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day04/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Gemini Deep Research와 Canvas로 조사부터 결과물까지</span>
+                    <span class="day-link__desc">Deep Research로 조사하고 Canvas에서 보고자료·슬라이드·웹페이지로 발전시키는 실습</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day05/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI 이미지로 영상소스 만들고 Google Flow 시작하기</span>
+                    <span class="day-link__desc">Google Flow에서 영상용 이미지(Nano Banana 2)를 만들고 Omni로 짧은 영상까지 만드는 실습</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day06/index.html" class="day-link">
+                  <span class="day-link__day">DAY 06</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI로 짧은 애니메이션 만들기</span>
+                    <span class="day-link__desc">스토리 기획, 주인공 캐릭터 고정, Flow 에이전트로 5장면 애니메이션 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day07/index.html" class="day-link">
+                  <span class="day-link__day">DAY 07</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">CapCut 편집과 AI 음악 만들기</span>
+                    <span class="day-link__desc">이어 붙이기, 레이어, 목소리, AI 음악(Lyria·Suno), 속도, 페이드 인·아웃까지 처음 하는 편집</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/prompt-eng-2/day08/index.html" class="day-link">
+                  <span class="day-link__day">DAY 08</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">나만의 영상 — 기획부터 완성까지</span>
+                    <span class="day-link__desc">애니메이션·광고·자기소개 중 골라 기획, 장면 제작, 음악, 편집까지 혼자 완성</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 과목 1: 바이브코딩 -->
+          <div id="box-vibecoding" class="subject-box reveal">
+            <button type="button" class="subject-head" onclick="toggleSubject('vibecoding')" aria-expanded="false" aria-controls="panel-vibecoding">
+              <span class="subject-num">01</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#6366f1,#a855f7);--icon-glow:rgba(139,92,246,.65)"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">바이브코딩</span>
+                <span class="subject-desc">생성형 AI로 나만의 웹사이트 제작하기</span>
+              </span>
+              <span class="subject-meta">8개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-vibecoding" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/vibecoding/day01/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">바이브코딩 및 웹 개발 기본 이해</span>
+                    <span class="day-link__desc">바이브코딩 개념과 웹사이트 제작의 전체 흐름 이해하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day02/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Claude Code 및 웹 개발환경 구축</span>
+                    <span class="day-link__desc">AI 코딩도구와 개발도구의 역할을 이해하고 VS Code 작업환경 구성하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day03v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">카페 웹페이지 만들기 — 디자인 고르기와 사진 정리</span>
+                    <span class="day-link__desc">디자인 결정을 먼저 적고 한 번에 만든 뒤, AI 티를 지우고 사진을 명령으로 다루며 카페 페이지 완성하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day04/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">서버 기본 개념 · Supabase로 메뉴 데이터 관리</span>
+                    <span class="day-link__desc">서버·스토리지·트래픽·API 키를 이해하고, AI에게 SQL을 요청해 메뉴를 Database에 저장하고 웹사이트에 자동 반영하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day05v3/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">회원가입 · 로그인 — 이메일 · 구글</span>
+                    <span class="day-link__desc">Supabase로 이메일과 구글 계정 가입 · 로그인을 실제로 성공시키기 · 카카오 · 네이버는 혼자 해 보기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day06v3/index.html" class="day-link">
+                  <span class="day-link__day">DAY 06</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">회원 주문 · 최종 프로젝트 시작</span>
+                    <span class="day-link__desc">장바구니부터 주문 저장까지 확인하고, 하네스와 엔진을 이해한 뒤 짧은 CLAUDE.md로 내 프로젝트 첫 화면 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day07/index.html" class="day-link">
+                  <span class="day-link__day">DAY 07</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">최종 프로젝트 ② — 기능 완성 · 반응형</span>
+                    <span class="day-link__desc">꼭 필요한 기능 완성 · 직접 눌러 보며 확인 · 오류 고치기 · PC와 휴대폰 화면 정리</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/vibecoding/day08v3/index.html" class="day-link">
+                  <span class="day-link__day">DAY 08</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">최종 완성 — 공개 · 주소 · 제출</span>
+                    <span class="day-link__desc">다듬고 점검해 GitHub Pages로 공개하고, 나만의 도메인 · MCP를 알아본 뒤 제출하고 피드백 반영하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 과목 2: AI 에이전트 -->
+          <div id="box-ai-agent" class="subject-box reveal">
+            <button type="button" class="subject-head" onclick="toggleSubject('ai-agent')" aria-expanded="false" aria-controls="panel-ai-agent">
+              <span class="subject-num">02</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#d946ef,#8b5cf6);--icon-glow:rgba(217,70,239,.55)"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">AI 에이전트</span>
+                <span class="subject-desc">스스로 작업을 수행하는 AI 에이전트 이해와 활용</span>
+              </span>
+              <span class="subject-meta">8개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-ai-agent" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/ai-agent/day01/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI Agent 이해와 노드 기반 사고 시작하기</span>
+                    <span class="day-link__desc">일을 작은 단계(Node)로 나누어 생각하고 Google Opal로 AI 도구 만들어 보기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day02/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">n8n 시작하기와 첫 번째 Workflow</span>
+                    <span class="day-link__desc">n8n에서 Node를 연결하고 앞 Node의 데이터를 꺼내 쓰는 방법 익히기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day03/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Google Sheets와 이메일 연결하기</span>
+                    <span class="day-link__desc">고객 정보를 시트에 저장하고 이름이 바뀌는 확인 이메일 자동 발송하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day04/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">트리거와 실무 Node로 만드는 자동화</span>
+                    <span class="day-link__desc">신청 폼 · 메일 · 정해진 시간으로 시작하는 자동화 6개 — 시트 · Gmail · 캘린더 · 드라이브 활용</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day05/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">조건 분기와 AI를 섞은 자동화</span>
+                    <span class="day-link__desc">IF · Switch · Filter와 Gemini를 섞어 문의 분류 · 긴급 알림 · 답장 초안 · 후기 분석 Flow 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day06/index.html" class="day-link">
+                  <span class="day-link__day">DAY 06</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI Agent와 Tool 사용하기</span>
+                    <span class="day-link__desc">시트 · 메일 · 캘린더를 Tool로 쥔 Agent 6개 — 조회 · 등록 · 일정 · 기억 · 메일로 일하는 Agent</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day07v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 07</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">나만의 자동화 기획하고 만들기 시작</span>
+                    <span class="day-link__desc">내 자동화에 맞는 구조를 골라 기획서 쓰기, 이어서 한 칸씩 연결하며 직접 만들기 시작</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/day08/index.html" class="day-link">
+                  <span class="day-link__day">DAY 08</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">나만의 AI 자동화 완성하고 마무리하기</span>
+                    <span class="day-link__desc">지난 시간에 이어 끝까지 완성하고, 다섯 종류 테스트로 검증한 뒤 프로젝트 기록 제출</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-agent/aispace/index.html" class="day-link">
+                  <span class="day-link__day">별도</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">별도 실습 · AI SPACE 초대장</span>
+                    <span class="day-link__desc">AI SPACE에 내 초대장을 배포하고, [참여하기] 응답을 n8n Webhook으로 받아 Google Sheets에 저장</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 과목 3: AI 오피스실무 -->
+          <div id="box-ai-office" class="subject-box reveal">
+            <button type="button" class="subject-head" onclick="toggleSubject('ai-office')" aria-expanded="false" aria-controls="panel-ai-office">
+              <span class="subject-num">03</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#3b82f6,#0ea5e9);--icon-glow:rgba(59,130,246,.6)"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">AI 오피스실무</span>
+                <span class="subject-desc">Gemini로 끝내는 문서·슬라이드·시트·조사·기획 업무</span>
+              </span>
+              <span class="subject-meta">8개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-ai-office" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/ai-office/day01v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Gemini 기본기와 업무 요청 시작하기</span>
+                    <span class="day-link__desc">내 일을 나누고 요청·수정·확인의 기본 흐름 익히기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day02v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">업무 요청 · 메일과 회의록 · Gem과 예약 작업</span>
+                    <span class="day-link__desc">메일·회의록을 만들고 Gem과 예약 작업으로 반복 요청 활용하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day03v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">자료로 쓰는 업무 문서 · Canvas와 Google 문서</span>
+                    <span class="day-link__desc">자료로 소개서를 쓰고 실제 문서 화면에서 수정·검토하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day04v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">결정을 돕는 보고 슬라이드 만들기</span>
+                    <span class="day-link__desc">요약표의 숫자와 차트로 보고 슬라이드를 하루 안에 완성하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day05v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">데이터 실무 ① · 정리 · 집계 · 조건 찾기 · 연결</span>
+                    <span class="day-link__desc">판매기록을 정리하고 조건별 집계·검색·연결·피벗으로 검산하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day06v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 06</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">데이터 실무 ② · 자료 대조 · 통합 · 대시보드</span>
+                    <span class="day-link__desc">정산의 차이와 누락을 찾고 파일을 합쳐 대시보드로 정리하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day07v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 07</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Deep Research와 Gemini Notebook · 조사와 내 자료 활용</span>
+                    <span class="day-link__desc">외부 조사와 내 자료를 비교하고 Notebook에서 근거와 결과물 확인하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-office/day08v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 08</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">실행할 기획안 만들기 · 나만의 선택 과제</span>
+                    <span class="day-link__desc">기획안을 함께 만든 뒤 서로 다른 세 과제 중 하나를 혼자 완성하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 과목 4: AI 스마트스튜디오 -->
+          <div id="box-ai-content" class="subject-box reveal">
+            <button type="button" class="subject-head" onclick="toggleSubject('ai-content')" aria-expanded="false" aria-controls="panel-ai-content">
+              <span class="subject-num">04</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#ec4899,#a855f7);--icon-glow:rgba(236,72,153,.55)"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">AI 스마트스튜디오</span>
+                <span class="subject-desc">이미지·카드뉴스·만화·영상·애니메이션·노래를 AI로 만드는 과정</span>
+              </span>
+              <span class="subject-meta">8개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-ai-content" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/ai-content/day01/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">오리엔테이션 · AI 콘텐츠 시장 · Gemini로 첫 이미지 만들기</span>
+                    <span class="day-link__desc">저작권·초상권 안전 수칙을 익히고, 이미지 프롬프트 6칸으로 첫 이미지와 프로필 이미지 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day02/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">여러 구도 · 여러 콘셉트로 바꾸기</span>
+                    <span class="day-link__desc">같은 제품을 6가지 구도와 여러 분위기·계절·화풍으로 바꿔 보고 아이콘 세트 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day03v3/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI 광고 이미지 제작 · 기획부터 수정까지</span>
+                    <span class="day-link__desc">피드·캐러셀·스토리의 내용과 순서를 기획하고, 필요한 사진과 문구로 세 가지 광고 제작하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day04v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Google Flow로 30초 광고 컷 만들기 · AI 광고 음악</span>
+                    <span class="day-link__desc">Flow로 이미지를 움직여 30초 광고에 쓸 컷 10여 개를 만들고, Gemini로 광고 음악까지 준비하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day05/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">CapCut 편집 · AI 배경음악 · 썸네일 · 이미지 릴스</span>
+                    <span class="day-link__desc">장면을 자르고 이어 15초 광고를 완성하고, AI 배경음악·유튜브 썸네일·이미지 릴스까지</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day06/index.html" class="day-link">
+                  <span class="day-link__day">DAY 06</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">캐릭터 · 이모티콘 · 4컷 만화</span>
+                    <span class="day-link__desc">캐릭터 설정표로 같은 모습을 유지하며 이모티콘 세트와 홍보용 4컷 만화 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day07/index.html" class="day-link">
+                  <span class="day-link__day">DAY 07</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">캐릭터 애니메이션 + TTS 내레이션</span>
+                    <span class="day-link__desc">스토리 기획, 주인공 고정, Flow 에이전트로 장면 영상, AI 목소리 내레이션까지 한 편 완성</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/ai-content/day08/index.html" class="day-link">
+                  <span class="day-link__day">DAY 08</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">뮤직비디오 또는 자유 주제</span>
+                    <span class="day-link__desc">캐릭터 장면에 AI 노래를 입혀 애니메이션 뮤직비디오를 만들거나, 광고·카드뉴스·만화·애니메이션 중 골라 완성</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 특강 — 새 특강은 이 목록 아래에 02, 03 … 으로 추가 -->
+        <div class="subject-group-head reveal">
+          <p class="x-kicker">// SPECIAL</p>
+          <h3 class="subject-group-head__title">특강</h3>
+          <p class="subject-group-head__desc">대상과 주제에 맞춰 짧게 진행하는 특강입니다</p>
+        </div>
+        <div class="subject-list">
+
+          <!-- 특강 1: 수학학원 AI 활용 특강 -->
+          <div id="box-math-academy" class="subject-box reveal">
+            <button type="button" class="subject-head" onclick="toggleSubject('math-academy')" aria-expanded="false" aria-controls="panel-math-academy">
+              <span class="subject-num">01</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#14b8a6,#0ea5e9);--icon-glow:rgba(20,184,166,.55)"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">수학학원 AI 활용 특강</span>
+                <span class="subject-desc">수학학원을 위한 Claude 활용 특강 — 시험지 분석·홍보·업무 도구 배포</span>
+              </span>
+              <span class="subject-meta">5개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-math-academy" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/math-academy/day01/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI 활용 기초와 학원 자료 분석</span>
+                    <span class="day-link__desc">AI의 원리와 요청 4칸을 익히고, 시험지를 Claude 프로젝트에 등록해 도형 읽기 확인·문항 검색·기본 분석표 만들기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/math-academy/day02v2/index.html" class="day-link">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">시험지 분석을 채점·보충 자료로</span>
+                    <span class="day-link__desc">같은 기본 분석표에서 출발해 서술형 채점 기준을 만들고, 유사 문제를 직접 풀어 검증하고, 학생 오답으로 보충학습 계획 세우기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/math-academy/day03/index.html" class="day-link">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">학원 홍보 랜딩페이지 제작</span>
+                    <span class="day-link__desc">Claude로 1페이지 홍보 웹사이트를 만들어 말로 고치고, 파일질라로 닷홈에 올려 휴대폰으로 열어 보기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/math-academy/day04/index.html" class="day-link">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">PPT·마케팅 콘텐츠 제작</span>
+                    <span class="day-link__desc">AI PPT 시안을 레퍼런스로 내 설명회 PPT를 만들고, 모집·SNS 문구와 Flow 영상 프롬프트까지</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><a href="html/math-academy/day05/index.html" class="day-link">
+                  <span class="day-link__day">DAY 05</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">Claude로 만들고 AI SPACE로 배포하기</span>
+                    <span class="day-link__desc">평가 피드백 도우미를 Claude로 만들어 테스트하고, AI SPACE에 "배포해줘" 한 마디로 올리기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="x-footer">
+    <div class="wrap x-footer__row">
+      <dl class="x-footer__info">
+        <div><dt>상호</dt><dd>워크프로 에이아이(WORKPRO AI)</dd></div>
+        <div><dt>대표</dt><dd>박재윤</dd></div>
+        <div><dt>사업자등록번호</dt><dd>348-48-01112</dd></div>
+        <div class="x-footer__ask"><dt><i class="fa-regular fa-envelope" aria-hidden="true"></i>강연 · 과외 · 교육 문의</dt><dd>enkyoon@gmail.com</dd></div>
+      </dl>
+      <p>© 2026 WORKPRO AI. 무단 복제·배포 금지</p>
+    </div>
+  </footer>
+
+  <!-- 강사 소개 팝업 -->
+  <!-- 오리엔테이션 과목 선택 팝업 -->
+  <dialog id="introModal" class="x-modal x-modal--intro" aria-labelledby="introTitle">
+    <div class="x-modal__card">
+      <button type="button" class="x-modal__close" id="introClose" aria-label="닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <h2 id="introTitle" class="x-intro__title">오리엔테이션</h2>
+      <p class="x-intro__desc">수강하는 과목을 골라 주세요. 과목마다 첫 시간에 함께 볼 이야기가 조금씩 다릅니다.</p>
+      <nav class="x-intro__list" aria-label="과목별 오리엔테이션">
+        <a class="x-intro__item" href="html/intro/ai-office/index.html"><span class="x-intro__icon" style="--icon-bg:linear-gradient(135deg,#3b82f6,#0ea5e9);--icon-glow:rgba(59,130,246,.6)"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><span class="x-intro__text"><b>AI 오피스실무</b><span>AI로 빨라진 하루, 무엇이 달라질까?</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        <a class="x-intro__item" href="html/intro/ai-content/index.html"><span class="x-intro__icon" style="--icon-bg:linear-gradient(135deg,#ec4899,#a855f7);--icon-glow:rgba(236,72,153,.55)"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span><span class="x-intro__text"><b>AI 스마트스튜디오</b><span>AI가 다 만들어 준다면, 나는 무엇을 할까?</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        <a class="x-intro__item" href="html/intro/ai-agent/index.html"><span class="x-intro__icon" style="--icon-bg:linear-gradient(135deg,#d946ef,#8b5cf6);--icon-glow:rgba(217,70,239,.55)"><i class="fa-solid fa-robot" aria-hidden="true"></i></span><span class="x-intro__text"><b>AI 에이전트</b><span>AI에게 일을, 맡길 수 있을까?</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        <a class="x-intro__item" href="html/intro/vibecoding/index.html"><span class="x-intro__icon" style="--icon-bg:linear-gradient(135deg,#6366f1,#a855f7);--icon-glow:rgba(139,92,246,.65)"><i class="fa-solid fa-code" aria-hidden="true"></i></span><span class="x-intro__text"><b>바이브코딩</b><span>코드를 몰라도, 만들 수 있을까?</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        <p class="x-intro__divider">특강</p>
+        <a class="x-intro__item" href="html/mindset/index.html"><span class="x-intro__icon" style="--icon-bg:linear-gradient(135deg,#10b981,#0ea5e9);--icon-glow:rgba(16,185,129,.55)"><i class="fa-solid fa-compass" aria-hidden="true"></i></span><span class="x-intro__text"><b>AI 마인드셋</b><span>다음엔, 뭘 배워야 할까?</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="instructorModal" class="x-modal" aria-labelledby="instructorName">
+    <div class="x-modal__card">
+      <button type="button" class="x-modal__close" id="instructorClose" aria-label="닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+
+      <div class="x-modal__layout">
+        <div class="x-modal__side">
+          <div class="x-modal__photo">
+            <img src="img/common/profile2.jpg" alt="박재윤 강사 사진" width="480" height="480">
+          </div>
+          <div class="x-modal__intro">
+            <p class="x-kicker">// INSTRUCTOR</p>
+            <h2 id="instructorName" class="x-modal__name">박재윤</h2>
+            <p class="x-modal__role">AI 활용 교육 강사</p>
+            <ul class="x-modal__subjects" aria-label="담당 과목">
+              <li>AI 프롬프트 엔지니어링</li>
+              <li>바이브코딩</li>
+              <li>AI 에이전트</li>
+              <li>AI 오피스실무</li>
+              <li>AI 스마트스튜디오</li>
+            </ul>
+          </div>
+        </div>
+        <div class="x-modal__body">
+      <section class="x-modal__section" aria-labelledby="natCertTitle">
+        <h3 id="natCertTitle" class="x-modal__h3">국가기술자격 <span>한국산업인력공단 시행</span></h3>
+        <ul class="x-cert-national">
+          <li>
+            <span class="x-cert-national__icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+            <span class="x-cert-national__text"><strong>컴퓨터그래픽기능사</strong><em>국가기술자격</em></span>
+          </li>
+          <li>
+            <span class="x-cert-national__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+            <span class="x-cert-national__text"><strong>웹디자인기능사</strong><em>국가기술자격</em></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="x-modal__section" aria-labelledby="certTitle">
+        <h3 id="certTitle" class="x-modal__h3">AI · 디자인 · 문서 자격</h3>
+        <ul class="x-cert-list">
+          <li><span class="x-cert-tag x-cert-tag--ai">AI</span>AI-POT (AI 프롬프트 활용능력) 1급</li>
+          <li><span class="x-cert-tag x-cert-tag--ai">AI</span>GTQ-AI (그래픽기술자격-AI) 1급</li>
+          <li><span class="x-cert-tag">디자인</span>GTQ (그래픽기술자격) 1급</li>
+          <li><span class="x-cert-tag">디자인</span>GTQ 일러스트 1급</li>
+          <li><span class="x-cert-tag">디자인</span>GTQ 인디자인 1급</li>
+          <li><span class="x-cert-tag">문서</span>ITQ 아래한글 A등급</li>
+        </ul>
+      </section>
+
+        </div>
+      </div>
+      <div class="x-modal__contact" aria-label="연락처">
+        <p class="x-modal__contact-label"><i class="fa-regular fa-envelope" aria-hidden="true"></i>연락처</p>
+        <p class="x-modal__contact-mail">enkyoon@gmail.com</p>
+        <p class="x-modal__contact-note">강연·과외·교육 문의는 메일로 편하게 보내 주세요. 전화 상담을 원하시면 메일로 말씀해 주시면 개인 연락처를 안내해 드립니다.</p>
+      </div>
+    </div>
+  </dialog>
+
+
+  <script src="js/tree.js"></script>
+  <script src="js/index.js"></script>
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 강사 소개 팝업: 버튼으로 열고, 닫기·Esc·바깥 클릭으로 닫기
+      var modal = document.getElementById('instructorModal');
+      var openBtn = document.getElementById('instructorOpen');
+      if (modal && openBtn && modal.showModal) {
+        openBtn.addEventListener('click', function () {
+          modal.showModal();
+          document.documentElement.classList.add('modal-open');
+        });
+        document.getElementById('instructorClose').addEventListener('click', function () { modal.close(); });
+        // 바깥을 "눌렀다 뗀" 경우에만 닫기 (안에서 드래그하다 바깥에서 손을 떼면 닫히지 않게)
+        var pressedOutside = false;
+        modal.addEventListener('pointerdown', function (e) { pressedOutside = e.target === modal; });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal && pressedOutside) modal.close();
+          pressedOutside = false;
+        });
+        modal.addEventListener('close', function () {
+          document.documentElement.classList.remove('modal-open');
+          openBtn.focus();
+        });
+
+      }
+
+      // 오리엔테이션 팝업: 과목 목록 (dialog를 지원하지 않는 브라우저는 링크대로 과목 선택 페이지로 이동)
+      var introModal = document.getElementById('introModal');
+      var introOpen = document.getElementById('introOpen');
+      if (introModal && introOpen && introModal.showModal) {
+        introOpen.addEventListener('click', function (e) {
+          e.preventDefault();
+          introModal.showModal();
+          document.documentElement.classList.add('modal-open');
+        });
+        document.getElementById('introClose').addEventListener('click', function () { introModal.close(); });
+        var introPressedOutside = false;
+        introModal.addEventListener('pointerdown', function (e) { introPressedOutside = e.target === introModal; });
+        introModal.addEventListener('click', function (e) {
+          if (e.target === introModal && introPressedOutside) introModal.close();
+          introPressedOutside = false;
+        });
+        introModal.addEventListener('close', function () {
+          document.documentElement.classList.remove('modal-open');
+          introOpen.focus();
+        });
+      }
+
+      // 헤더: 스크롤하면 배경이 생김
+      var header = document.getElementById('xHeader');
+      function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 20); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 스크롤하면 나타나기
+      if (!reduceMotion) document.documentElement.classList.add('js-reveal');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el, i) {
+        el.style.transitionDelay = (i * 60) + 'ms';
+        io.observe(el);
+      });
+
+      // 프롬프트 타이핑: 과목별 예시 요청을 번갈아 입력
+      var prompts = [
+        '카페 소개 웹페이지를 만들어줘',
+        '이 회의록을 한 장짜리 보고서로 정리해줘',
+        '신제품 광고 이미지를 세 가지 콘셉트로 그려줘',
+        'NotebookLM으로 자료를 모아 오디오 요약을 만들어줘',
+        '반복 업무를 대신 처리해줄 AI 에이전트를 설계해줘'
+      ];
+      var el = document.getElementById('typeText');
+      if (el && !reduceMotion) {
+        var p = 0, i = prompts[0].length, deleting = true;
+        (function tick() {
+          var text = prompts[p];
+          if (deleting) {
+            i--;
+            if (i <= 0) { deleting = false; p = (p + 1) % prompts.length; }
+          } else {
+            i++;
+            if (i >= prompts[p].length) { deleting = true; el.textContent = prompts[p]; return setTimeout(tick, 2200); }
+          }
+          el.textContent = prompts[p].slice(0, Math.max(i, 0));
+          setTimeout(tick, deleting ? 28 : 70);
+        })();
+      }
+
+      // 신경망 배경: 천천히 떠다니는 점과, 가까운 점끼리 이어지는 선
+      var canvas = document.getElementById('neural');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var nodes = [], w, h, mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.round(Math.min(90, (w * h) / 16000));
+        nodes = [];
+        for (var k = 0; k < count; k++) {
+          nodes.push({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+            r: Math.random() * 1.6 + 0.6
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        var maxDist = 140;
+        for (var a = 0; a < nodes.length; a++) {
+          var n = nodes[a];
+          if (!reduceMotion) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+          }
+          for (var b = a + 1; b < nodes.length; b++) {
+            var m = nodes[b];
+            var dx = n.x - m.x, dy = n.y - m.y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < maxDist) {
+              ctx.strokeStyle = 'rgba(165, 180, 252,' + (0.18 * (1 - d / maxDist)) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+            }
+          }
+          // 마우스 근처 점은 밝게 + 연결선
+          var mdx = n.x - mouse.x, mdy = n.y - mouse.y, md = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (md < 180) {
+            ctx.strokeStyle = 'rgba(34, 211, 238,' + (0.35 * (1 - md / 180)) + ')';
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+          ctx.fillStyle = md < 180 ? 'rgba(103, 232, 249, 0.95)' : 'rgba(199, 210, 254, 0.7)';
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+        }
+        if (!reduceMotion) requestAnimationFrame(draw);
+      }
+
+      canvas.parentElement.addEventListener('mousemove', function (e) {
+        var rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+        if (reduceMotion) draw();
+      });
+      canvas.parentElement.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; });
+      window.addEventListener('resize', function () { resize(); if (reduceMotion) draw(); });
+      resize();
+      draw();
+    })();
+  </script>
+  <!-- 이 PC에서만: 테스트 구역 (js/local-test.js는 저장소에 올리지 않음) -->
+  <script>if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var lt = document.createElement('script'); lt.src = 'js/local-test.js'; document.body.appendChild(lt); }</script>
+
+</body>
+</html>
