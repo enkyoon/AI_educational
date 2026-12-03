@@ -115,28 +115,75 @@
     let x;
     [bgC, x] = makeCanvas(W, H);
     const g = x.createLinearGradient(0, 0, 0, S);
-    g.addColorStop(0, '#030716');
-    g.addColorStop(0.55, '#0a1838');
-    g.addColorStop(1, '#16305a');
+    g.addColorStop(0, '#02040f');
+    g.addColorStop(0.45, '#071330');
+    g.addColorStop(0.85, '#0f2a4c');
+    g.addColorStop(1, '#173a5a');
     x.fillStyle = g; x.fillRect(0, 0, W, S);
+    // 지평선 위 대기광: 아주 옅은 청록
+    const ag = x.createLinearGradient(0, S * 0.7, 0, S);
+    ag.addColorStop(0, 'rgba(70,190,160,0)');
+    ag.addColorStop(1, 'rgba(70,190,160,0.10)');
+    x.fillStyle = ag; x.fillRect(0, S * 0.7, W, S * 0.3);
+
+    // 은하수: 왼쪽 위에서 오른쪽 아래로 비스듬한 띠
+    const mx0 = W * -0.05, my0 = S * 0.05, mx1 = W * 1.05, my1 = S * 0.62;
+    const mdx = mx1 - mx0, mdy = my1 - my0, mlen = Math.hypot(mdx, mdy);
+    const nx = -mdy / mlen, ny = mdx / mlen;
+    const band = S * 0.16;
+    x.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 26; i++) {                     // 띠의 뿌연 빛
+      const k = i / 25, wob = (n1(k * 6 + 50) - 0.5) * band * 0.8;
+      const cx = mx0 + mdx * k + nx * wob, cy = my0 + mdy * k + ny * wob;
+      const r = band * (0.9 + 0.8 * n1(k * 9 + 80));
+      const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      const warm = n1(k * 4 + 20);
+      rg.addColorStop(0, `rgba(${(120 + 60 * warm) | 0},${(120 + 20 * warm) | 0},${(200 - 40 * warm) | 0},0.065)`);
+      rg.addColorStop(1, 'rgba(120,120,200,0)');
+      x.fillStyle = rg; x.fillRect(cx - r, cy - r, r * 2, r * 2);
+    }
+    const nDust = Math.round(mlen / dpr * 2.2);         // 띠를 채우는 아주 작은 별 가루
+    for (let i = 0; i < nDust; i++) {
+      const k = rnd();
+      const off = ((rnd() + rnd() + rnd()) / 3 - 0.5) * band * 2.2 + (n1(k * 6 + 50) - 0.5) * band * 0.8;
+      const px = mx0 + mdx * k + nx * off, py = my0 + mdy * k + ny * off;
+      if (py > S) continue;
+      const near = 1 - Math.abs(off) / (band * 1.1);
+      x.fillStyle = `rgba(210,220,255,${(0.1 + 0.5 * Math.max(0, near) * rnd()).toFixed(3)})`;
+      x.fillRect(px, py, dpr, dpr);
+    }
+    x.globalCompositeOperation = 'source-over';
+
     const lg = x.createLinearGradient(0, S, 0, H);
-    lg.addColorStop(0, '#0d2244');
-    lg.addColorStop(1, '#040b1c');
+    lg.addColorStop(0, '#0c2240');
+    lg.addColorStop(1, '#030918');
     x.fillStyle = lg; x.fillRect(0, S, W, L);
     // 화면 전체에 옅은 점 격자 (글자 화면 느낌)
-    x.fillStyle = 'rgba(150,190,255,0.06)';
+    x.fillStyle = 'rgba(150,190,255,0.035)';
     const d = Math.max(1, Math.round(dpr));
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) x.fillRect(c * cw + cw / 2, r * chH + chH / 2, d, d);
   }
 
+  // 능선 높이: 큰 굴곡 + 잔 굴곡
+  const ridge = (px, sc, s0) => n1(px / sc + s0) * 0.65 + n1(px / sc * 3.1 + s0 + 40) * 0.25 + n1(px / sc * 9 + s0 + 90) * 0.1;
+
   function buildTrees() {
-    const th = Math.round(30 * dpr);
+    const th = Math.round(64 * dpr);
     let x;
     [treeC, x] = makeCanvas(W, th);
-    // 먼 언덕
-    x.fillStyle = '#0a1730';
+    // 아주 먼 산: 오로라 빛을 받아 위쪽이 옅은 청록
+    const fg = x.createLinearGradient(0, 0, 0, th);
+    fg.addColorStop(0, '#2a5a70');
+    fg.addColorStop(0.6, '#0c1d36');
+    fg.addColorStop(1, '#0a1730');
+    x.fillStyle = fg;
     x.beginPath(); x.moveTo(0, th);
-    for (let px = 0; px <= W; px += 4 * dpr) x.lineTo(px, th - (4 + 6 * n1(px / dpr / 90 + 7)) * dpr);
+    for (let px = 0; px <= W; px += 3 * dpr) x.lineTo(px, th - (8 + 54 * Math.pow(ridge(px / dpr, 260, 7), 1.6)) * dpr);
+    x.lineTo(W, th); x.fill();
+    // 조금 가까운 산
+    x.fillStyle = '#081428';
+    x.beginPath(); x.moveTo(0, th);
+    for (let px = 0; px <= W; px += 3 * dpr) x.lineTo(px, th - (5 + 26 * Math.pow(ridge(px / dpr, 150, 31), 1.4)) * dpr);
     x.lineTo(W, th); x.fill();
     // 침엽수 무리
     x.fillStyle = '#03070f';
@@ -158,8 +205,8 @@
   const MOTION = 2.2;     // 커튼이 구불거리고 흐르는 속도 (1 = 느긋, 3 = 빠름)
   const SWING = 1.0;      // 진폭이 랜덤하게 커졌다 작아지는 정도
   const RED = 1.0;        // 붉은 꼭대기가 나오는 빈도·세기
-  const BRIGHT = 0.72;    // 오로라 밝기 (1 = 처음 밝기, 낮을수록 은은)
-  const SANTA = true;     // 가끔 루돌프 썰매를 탄 산타가 하늘을 가로지름 (false = 끔)
+  const BRIGHT = 0.8;     // 오로라 밝기 (1 = 처음 밝기, 낮을수록 은은)
+  const SANTA = true;     // 가끔 도트 그림 산타 썰매가 먼 하늘로 날아감 (false = 끔)
 
   function updateCurtain(c, t) {
     const m = t * MOTION;
@@ -219,7 +266,10 @@
           }
           if (v < 0.003) continue;
           const g = Math.exp(-d * 1.7);
-          let R = 25 + 55 * g, G = 175 + 80 * g, B = 205 - 60 * g;
+          let R = 30 + 70 * g, G = 180 + 75 * g, B = 190 - 55 * g;
+          // 커튼 위쪽 끝은 보랏빛으로 옅어짐 (제목 그라데이션과 같은 계열)
+          const vt = smooth(0.45, 1.25, d) * 0.85;
+          R += (150 - R) * vt; G += (110 - G) * vt; B += (235 - B) * vt;
           const cr = Math.min(1, smooth(0.22, 0.75, d) * sg * 1.3);
           if (cr > 0) {
             // 붉은색 → 위로 갈수록 자주·보라
@@ -256,12 +306,22 @@
     skyX.drawImage(bgC, 0, 0, W, S, 0, 0, W, S);
 
     // 별
-    skyX.font = `${Math.round(9 * dpr)}px monospace`;
     skyX.textAlign = 'center'; skyX.textBaseline = 'middle';
+    const d1 = Math.max(1, Math.round(dpr));
     for (const s of stars) {
-      const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.rate + s.ph));
-      if (s.big) { skyX.fillStyle = `rgba(225,235,255,${a})`; skyX.fillText('+', s.x, s.y); }
-      else { skyX.fillStyle = `rgba(200,215,255,${a * 0.8})`; skyX.fillRect(s.x, s.y, dpr, dpr); }
+      const tw = 0.5 + 0.5 * Math.sin(t * s.rate + s.ph);
+      const a = 0.3 + 0.7 * tw;
+      const col = s.ph < 1 ? '255,226,200' : s.ph < 2 ? '200,220,255' : '232,238,255';   // 별마다 살짝 다른 색
+      if (s.big) {
+        // 큰 별: 점 하나 + 반짝일 때만 십자 빛
+        const x0 = Math.round(s.x), y0 = Math.round(s.y);
+        skyX.fillStyle = `rgba(${col},${a.toFixed(2)})`;
+        skyX.fillRect(x0 - d1, y0 - d1, d1 * 2, d1 * 2);
+        skyX.fillStyle = `rgba(${col},${(a * 0.35 * tw).toFixed(2)})`;
+        const arm = d1 * (2 + 3 * tw);
+        skyX.fillRect(x0 - arm, y0 - d1 / 2, arm * 2, d1);
+        skyX.fillRect(x0 - d1 / 2, y0 - arm, d1, arm * 2);
+      } else { skyX.fillStyle = `rgba(${col},${(a * 0.75).toFixed(2)})`; skyX.fillRect(s.x, s.y, d1, d1); }
     }
 
     // 별똥별
@@ -288,8 +348,10 @@
     glowX.clearRect(0, 0, glowC.width, glowC.height);
     glowX.drawImage(auroraC, 0, 0, glowC.width, glowC.height);
     skyX.imageSmoothingEnabled = true;
-    skyX.globalAlpha = 0.9 * BRIGHT; skyX.drawImage(glowC, 0, 0, W, S);
-    skyX.globalAlpha = 0.75 * BRIGHT; skyX.drawImage(auroraC, 0, 0, W, S);
+    skyX.globalAlpha = 1.0 * BRIGHT; skyX.drawImage(glowC, 0, 0, W, S);
+    skyX.globalAlpha = 0.8 * BRIGHT; skyX.drawImage(auroraC, 0, 0, W, S);
+    // 위로 길게 늘인 사본: 빛줄기가 하늘로 번져 오르는 느낌
+    skyX.globalAlpha = 0.22 * BRIGHT; skyX.drawImage(glowC, 0, -S * 0.12, W, S * 1.0);
     skyX.globalAlpha = 1;
 
     // 빛 위를 흐르는 글자
@@ -304,9 +366,9 @@
         const py = r * chH + chH / 2;
         const j = Math.min(ah - 1, Math.floor(py / AS)) * aw + ax;
         const l = lum[j];
-        if (l < 0.12) continue;
+        if (l < 0.32) continue;                          // 밝은 빛줄기 안에서만 글자가 보이게
         const q = j * 4;
-        const a = Math.min(1, (l - 0.1) * 1.6) * (0.4 + 0.6 * BRIGHT);
+        const a = Math.min(0.5, (l - 0.3) * 1.1) * (0.4 + 0.6 * BRIGHT);
         skyX.fillStyle = `rgba(${Math.min(255, p[q] * 1.2 + 40) | 0},${Math.min(255, p[q + 1] * 1.1 + 40) | 0},${Math.min(255, p[q + 2] * 1.1 + 40) | 0},${a.toFixed(2)})`;
         skyX.fillText(CHARS[(h2(c, Math.floor(r - fall)) * CHARS.length) | 0], px, py);
       }
@@ -315,151 +377,126 @@
     drawSanta(t);   // 하늘에 그리므로 호수에도 저절로 비침
   }
 
-  /* ---------- 루돌프 썰매를 탄 산타 ---------- */
+  /* ---------- 루돌프 썰매를 탄 산타 (도트 그림) ----------
+   * 글자 한 개 = 점 한 칸. 지평선 쪽 먼 하늘에서 들어와 점점 작아지며 오로라 위쪽으로 멀어진다.
+   */
   let santa = null, nextSanta = 3, sparks = [];
   const SANTA_AT = parseFloat(new URLSearchParams(location.search).get('santa')); // ?santa=0.4 처럼 산타 위치 미리보기
 
-  // 순록 한 마리 (오른쪽을 봄, 단위 길이 기준 좌표)
-  function drawDeer(X, x, y, ph, lead, t) {
-    const g = Math.sin(ph);
-    X.lineCap = 'round';
-    // 다리: 앞다리는 앞으로, 뒷다리는 뒤로 뻗었다 접었다
-    const leg = (bx, a, col) => {
-      X.strokeStyle = col; X.lineWidth = 0.065;
-      X.beginPath(); X.moveTo(bx, y + 0.06);
-      X.quadraticCurveTo(bx + Math.sin(a) * 0.18, y + 0.06 + Math.cos(a) * 0.14, bx + Math.sin(a + 0.4 * g) * 0.3, y + 0.06 + Math.cos(a + 0.4 * g) * 0.26);
-      X.stroke();
-    };
-    leg(x + 0.18, 0.9 + 0.5 * g, '#4a2f1f');
-    leg(x - 0.2, -0.9 + 0.5 * g, '#4a2f1f');
-    leg(x + 0.22, 0.6 + 0.5 * g, '#7a5236');
-    leg(x - 0.16, -1.2 + 0.5 * g, '#7a5236');
-    // 몸 · 목 · 머리
-    X.fillStyle = '#7a5236';
-    X.beginPath(); X.ellipse(x, y, 0.3, 0.13, -0.08, 0, TAU); X.fill();
-    X.beginPath();
-    X.moveTo(x + 0.12, y - 0.08); X.lineTo(x + 0.3, y - 0.3); X.lineTo(x + 0.41, y - 0.25); X.lineTo(x + 0.27, y + 0.02);
-    X.closePath(); X.fill();
-    X.beginPath(); X.ellipse(x + 0.42, y - 0.29, 0.11, 0.065, 0.35, 0, TAU); X.fill();
-    X.fillStyle = '#e8d6c0';                                  // 하얀 꼬리
-    X.beginPath(); X.ellipse(x - 0.3, y - 0.07, 0.05, 0.035, -0.5, 0, TAU); X.fill();
-    // 뿔
-    X.strokeStyle = '#d9b98f'; X.lineWidth = 0.035;
-    X.beginPath();
-    X.moveTo(x + 0.36, y - 0.34); X.lineTo(x + 0.27, y - 0.55);
-    X.moveTo(x + 0.31, y - 0.44); X.lineTo(x + 0.4, y - 0.53);
-    X.moveTo(x + 0.29, y - 0.5); X.lineTo(x + 0.2, y - 0.56);
-    X.stroke();
-    // 마구(가슴 끈)
-    X.strokeStyle = '#c0392b'; X.lineWidth = 0.04;
-    X.beginPath(); X.moveTo(x + 0.2, y - 0.1); X.lineTo(x + 0.28, y + 0.05); X.stroke();
-    if (lead) {                                               // 빨간 코
-      const nx = x + 0.53, ny = y - 0.26;
-      const pulse = 0.75 + 0.25 * Math.sin(t * 6);
-      X.save();
-      X.globalCompositeOperation = 'lighter';
-      const rg = X.createRadialGradient(nx, ny, 0, nx, ny, 0.35);
-      rg.addColorStop(0, `rgba(255,60,50,${(0.7 * pulse).toFixed(2)})`);
-      rg.addColorStop(1, 'rgba(255,60,50,0)');
-      X.fillStyle = rg; X.fillRect(nx - 0.35, ny - 0.35, 0.7, 0.7);
-      X.restore();
-      X.fillStyle = '#ff4a3d';
-      X.beginPath(); X.arc(nx, ny, 0.045, 0, TAU); X.fill();
-    }
+  // 밤하늘에 묻히도록 채도를 낮춘 색
+  const PAL = {
+    b: '#5e4232', d: '#33241c', a: '#b39b7a', n: '#ff5a4e', w: '#d9d0c2', r: '#a8323a',
+    h: '#b0343e', W: '#e4ddd2', f: '#d9b08f', s: '#6a5034', R: '#a8323a', S: '#7c1e29', g: '#c99a45',
+  };
+  function sprite(rows) {
+    const out = {};
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') (out[ch] = out[ch] || []).push(x, y); }));
+    return out;
   }
+  // 순록 (오른쪽을 봄, 14×8칸). 다리를 뻗은 장면 / 접은 장면을 번갈아 그린다. X = 코 자리
+  const DEER_TOP = [
+    '...........a.a',
+    '............a.',
+    '...........bb.',
+    '..........bbbX',
+    'w.bbbbbbbbbb..',
+    '.bbbbbbbbrb...',
+  ];
+  const DEER = [
+    sprite([...DEER_TOP, '.d.......d....', 'd.........d...']),
+    sprite([...DEER_TOP, '..dd...dd.....', '...d....d.....']),
+  ];
+  // 썰매와 산타 (오른쪽을 봄, 16×10칸)
+  const SLEIGH = sprite([
+    '.....hhh........',
+    '....W..hh.......',
+    '..ss..WffW......',
+    '.ssss.WWWRR.....',
+    '.ssss.RRRR.RR...',
+    'gSSSSSSSSSSg..gS',
+    '.SSSSSSSSSSSSSSg',
+    '..SSSSSSSSSSSS..',
+    '..g.......g...g.',
+    '.gggggggggggggg.',
+  ]);
 
-  // 썰매와 산타 (썰매 앞코가 원점, 오른쪽을 봄)
-  function drawSleigh(X) {
-    X.lineCap = 'round';
-    // 선물 자루
-    X.fillStyle = '#7b5a36';
-    X.beginPath(); X.ellipse(-1.12, -0.48, 0.22, 0.2, 0.3, 0, TAU); X.fill();
-    // 산타
-    X.fillStyle = '#c62d36';
-    X.beginPath(); X.arc(-0.72, -0.4, 0.2, 0, TAU); X.fill();          // 몸
-    X.strokeStyle = '#c62d36'; X.lineWidth = 0.09;
-    X.beginPath(); X.moveTo(-0.64, -0.45); X.lineTo(-0.42, -0.36); X.stroke();   // 고삐 쥔 팔
-    X.fillStyle = '#f2c9a5';
-    X.beginPath(); X.arc(-0.66, -0.68, 0.1, 0, TAU); X.fill();         // 얼굴
-    X.fillStyle = '#f4f1ea';
-    X.beginPath(); X.ellipse(-0.62, -0.6, 0.1, 0.09, 0.3, 0, TAU); X.fill();     // 수염
-    X.fillStyle = '#c62d36';
-    X.beginPath(); X.moveTo(-0.78, -0.74); X.lineTo(-0.55, -0.74); X.lineTo(-0.9, -0.96); X.closePath(); X.fill(); // 모자
-    X.fillStyle = '#f4f1ea';
-    X.fillRect(-0.79, -0.78, 0.25, 0.06);                               // 모자 테
-    X.beginPath(); X.arc(-0.9, -0.96, 0.045, 0, TAU); X.fill();        // 방울
-    // 썰매 몸통
-    X.fillStyle = '#9e1b26';
-    X.beginPath();
-    X.moveTo(-1.42, -0.52); X.lineTo(-1.32, -0.03); X.lineTo(-0.2, -0.03);
-    X.quadraticCurveTo(0.06, -0.06, 0.02, -0.36);
-    X.quadraticCurveTo(-0.06, -0.22, -0.26, -0.26);
-    X.lineTo(-1.12, -0.26); X.lineTo(-1.2, -0.52);
-    X.closePath(); X.fill();
-    X.strokeStyle = '#e0b04f'; X.lineWidth = 0.035; X.stroke();
-    // 썰매 날
-    X.lineWidth = 0.045;
-    X.beginPath();
-    X.moveTo(-1.38, 0.13); X.lineTo(-0.05, 0.13);
-    X.quadraticCurveTo(0.2, 0.13, 0.16, -0.04);
-    X.moveTo(-1.1, -0.03); X.lineTo(-1.1, 0.13);
-    X.moveTo(-0.35, -0.03); X.lineTo(-0.35, 0.13);
-    X.stroke();
+  function drawSprite(X, spr, ox, oy, lead) {
+    for (const k in spr) {
+      if (k === 'X') { if (lead) continue; X.fillStyle = PAL.b; }   // 맨 앞 순록의 코는 따로 그림
+      else X.fillStyle = PAL[k];
+      const a = spr[k];
+      for (let i = 0; i < a.length; i += 2) X.fillRect(ox + a[i], oy + a[i + 1], 1.04, 1.04);
+    }
   }
 
   function drawSanta(t) {
     if (!SANTA) return;
     if (!santa && t > nextSanta) {
-      santa = { dir: rnd() < 0.5 ? 1 : -1, t0: t, y: S * (0.3 + rnd() * 0.1), dur: 15 + rnd() * 6, arc: S * (0.03 + rnd() * 0.04) };
+      const dir = rnd() < 0.5 ? 1 : -1;
+      santa = {
+        dir, t0: t, dur: 22 + rnd() * 6,
+        y0: S * (0.44 + rnd() * 0.06),                // 지평선 쪽 먼 하늘에서 들어와
+        x1: dir > 0 ? W * (0.6 + rnd() * 0.15) : W * (0.25 + rnd() * 0.15),
+        y1: S * (0.14 + rnd() * 0.06),                // 오로라 위쪽 하늘로 멀어진다
+      };
       if (SANTA_AT >= 0 && SANTA_AT <= 1) santa.t0 = t - santa.dur * SANTA_AT;
     }
     const X = skyX;
-    // 썰매 뒤로 흩날리는 금빛 가루
+    // 썰매 뒤로 떨어지는 금빛 점
     X.save();
     X.globalCompositeOperation = 'lighter';
     sparks = sparks.filter((s) => {
-      const a = (t - s.b) / 1.8;
+      const a = (t - s.b) / 2.2;
       if (a > 1 || a < 0) return a < 0;
-      const tw = 0.6 + 0.4 * Math.sin(t * 12 + s.ph);
-      X.fillStyle = `rgba(255,${(200 + 40 * tw) | 0},130,${((1 - a) * 0.8 * tw).toFixed(2)})`;
-      const r = (1 - a * 0.6) * s.r;
-      X.fillRect(s.x + s.vx * a, s.y + a * 14 * dpr, r, r);
+      const tw = 0.5 + 0.5 * Math.sin(t * 10 + s.ph);
+      X.fillStyle = `rgba(255,214,140,${((1 - a) * s.o * tw).toFixed(2)})`;
+      X.fillRect(s.x, s.y + a * s.fall, s.r, s.r);
       return true;
     });
     X.restore();
     if (!santa) return;
 
     const k = (t - santa.t0) / santa.dur;
-    if (k > 1) { santa = null; nextSanta = t + 18 + rnd() * 22; return; }
-    const u = 34 * dpr * (W / dpr < 700 ? 0.6 : 1);       // 그림 한 칸의 크기
-    const x = santa.dir > 0 ? lerp(-4.6 * u, W + 1.6 * u, k) : lerp(W + 4.6 * u, -1.6 * u, k);
-    const y = santa.y - Math.sin(k * Math.PI) * santa.arc + Math.sin(t * 1.6) * 0.1 * u;
-    const tilt = -0.07 * Math.cos(k * Math.PI) + 0.02 * Math.sin(t * 1.6 + 1);
+    if (k > 1) { santa = null; nextSanta = t + 15 + rnd() * 20; return; }
+    const e = 1 - Math.pow(1 - k, 1.7);                // 멀어질수록 느려 보이게
+    const c0 = (W / dpr < 700 ? 1.5 : 2.2) * dpr;      // 처음 점 한 칸 크기
+    const c = c0 * lerp(1, 0.22, e);                    // 멀어질수록 작아짐
+    const xs = santa.dir > 0 ? -40 * c0 : W + 40 * c0;
+    const x = lerp(xs, santa.x1, e);
+    const y = lerp(santa.y0, santa.y1, e * e) + Math.sin(t * 1.4) * 1.2 * c;
+    const fade = smooth(0, 0.03, k) * (1 - smooth(0.72, 1, k));
+    if (fade <= 0) return;
 
-    for (let i = 0; i < 2; i++) {
-      sparks.push({ x: x - santa.dir * 1.35 * u + (rnd() - 0.5) * 0.3 * u, y: y + (rnd() - 0.4) * 0.3 * u, b: t, vx: -santa.dir * rnd() * 0.6 * u, r: (1 + rnd() * 1.6) * dpr, ph: rnd() * TAU });
+    if (rnd() < 0.6) {
+      sparks.push({
+        x: x - santa.dir * 39 * c + (rnd() - 0.5) * 2 * c, y: y + (rnd() - 0.2) * 3 * c, b: t,
+        r: Math.max(dpr * 0.8, c * (0.6 + rnd() * 0.5)), fall: c * 10, o: 0.7 * fade, ph: rnd() * TAU,
+      });
     }
 
     X.save();
-    X.setTransform(santa.dir, 0, 0, 1, x, y);
-    X.rotate(tilt);
-    X.scale(u, u);
-    // 은은한 빛무리 (어두운 하늘에서도 보이게)
-    X.globalCompositeOperation = 'lighter';
-    const halo = X.createRadialGradient(1.4, -0.3, 0, 1.4, -0.3, 3.2);
-    halo.addColorStop(0, 'rgba(255,225,170,0.10)');
-    halo.addColorStop(1, 'rgba(255,225,170,0)');
-    X.fillStyle = halo; X.fillRect(-2, -3.5, 7, 6.5);
-    X.globalCompositeOperation = 'source-over';
-    // 고삐: 산타 손 → 순록들
+    X.globalAlpha = 0.9 * fade;
+    X.setTransform(santa.dir * c, 0, 0, c, x, y);
+    X.translate(-38, -5);                               // 전체(76×10칸)의 가운데를 경로 위에
     const deer = [];
-    for (let d = 0; d < 4; d++) deer.push([0.78 + d * 0.95, -0.24 + Math.sin(t * 5 + d * 0.9) * 0.06]);
-    X.strokeStyle = '#e0b04f'; X.lineWidth = 0.022;
-    X.beginPath(); X.moveTo(-0.42, -0.36);
-    for (const [dx, dy] of deer) X.lineTo(dx + 0.22, dy - 0.05);
+    for (let i = 0; i < 4; i++) deer.push([18 + i * 15, 1 + Math.round(Math.sin(t * 3 + i * 1.1) * 0.6), Math.floor(t * 7 + i * 0.5) & 1]);
+    // 고삐
+    X.strokeStyle = PAL.g; X.lineWidth = 0.4;
+    X.beginPath(); X.moveTo(12.5, 4.5);
+    for (const [dx, dy] of deer) X.lineTo(dx + 9.5, dy + 5.2);
     X.stroke();
-    drawSleigh(X);
-    deer.forEach(([dx, dy], d) => drawDeer(X, dx, dy, t * 7 + d * 0.9, d === 3, t));
+    drawSprite(X, SLEIGH, 0, 0, false);
+    deer.forEach(([dx, dy, f], i) => drawSprite(X, DEER[f], dx, dy, i === 3));
+    // 맨 앞 순록의 빨간 코
+    const [lx, ly] = deer[3];
+    const pulse = 0.7 + 0.3 * Math.sin(t * 5);
+    X.globalCompositeOperation = 'lighter';
+    const rg = X.createRadialGradient(lx + 13.5, ly + 3.5, 0, lx + 13.5, ly + 3.5, 4);
+    rg.addColorStop(0, `rgba(255,70,60,${(0.55 * pulse).toFixed(2)})`);
+    rg.addColorStop(1, 'rgba(255,70,60,0)');
+    X.fillStyle = rg; X.fillRect(lx + 9.5, ly - 0.5, 8, 8);
+    X.globalCompositeOperation = 'source-over';
+    X.fillStyle = PAL.n; X.fillRect(lx + 13, ly + 3, 1.04, 1.04);
     X.restore();
   }
 
@@ -512,9 +549,9 @@
         const ax = Math.max(0, Math.min(aw - 1, Math.floor((px - dx) / AS)));
         const j = Math.floor(sy / AS) * aw + ax;
         const l = lum[j];
-        if (l < 0.18) continue;
+        if (l < 0.35) continue;
         const q = j * 4;
-        ctx.fillStyle = `rgba(${p[q]},${p[q + 1]},${p[q + 2]},${(Math.min(1, l) * 0.45 * (1 - z * 0.5)).toFixed(2)})`;
+        ctx.fillStyle = `rgba(${p[q]},${p[q + 1]},${p[q + 2]},${(Math.min(1, l) * 0.22 * (1 - z * 0.6)).toFixed(2)})`;
         ctx.fillText(CHARS[(h2(c + 999, Math.floor(r + fall)) * CHARS.length) | 0], px, py);
       }
     }
