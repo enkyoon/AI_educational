@@ -8,16 +8,21 @@
   if (!root) return;
   var slide = root.closest('.slide');
 
-  // ---------- 데이터 (백만 명, 근사치) ----------
-  // anchors: [월 순번(2024-01 = 0), 값]. 사이의 달은 선형 보간.
+  // ---------- 데이터 (백만 명) ----------
+  // anchors: [월 순번(2024-01 = 0), 값]. 사이의 달은 선형 보간. (2026-12-03 자료 조사로 갱신)
+  // ChatGPT: OpenAI 발표 주간 사용자 — 2024.08 2억 · 2024.12 3억 · 2025.03 5억 · 2025.08 7억 · 2025.10 8억(DevDay)
+  //          · 2026.02 9억 · 2026.09 12억(DevDay)
+  // Gemini:  Alphabet 발표 월간 사용자 — 2024.10 9천만 · 2025.03 3.5억 · 2025.05 4억 · 2025.07 4.5억 · 2025.09 6.5억
+  //          · 2025.12 7.5억 · 2026.06 9.5억(Q2 실적) · 2026.09 10억 이상(Q3 실적)
+  // Claude:  공식 수치 없음 — Similarweb · Sensor Tower 등 외부 추정을 낮은 쪽으로 잡음
   var SERIES = [
-    { name: 'ChatGPT', color: '#34e0a1', anchors: [[0,100],[7,200],[11,300],[13,400],[14,500],[19,700],[21,800],[25,900],[29,950],[35,1050]] },
-    { name: 'Gemini',  color: '#4f8ff7', anchors: [[0,40],[5,70],[9,90],[14,350],[16,400],[18,450],[21,650],[23,750],[29,850],[35,950]] },
-    { name: 'Claude',  color: '#f2784b', anchors: [[0,5],[5,10],[11,18],[17,30],[23,45],[26,80],[29,110],[35,160]] }
+    { name: 'ChatGPT', color: '#34e0a1', anchors: [[0,100],[7,200],[11,300],[13,400],[14,500],[19,700],[21,800],[25,900],[32,1200],[33,1200]] },
+    { name: 'Gemini',  color: '#4f8ff7', anchors: [[0,40],[5,70],[9,90],[14,350],[16,400],[18,450],[20,650],[23,750],[29,950],[32,1000],[33,1000]] },
+    { name: 'Claude',  color: '#f2784b', anchors: [[0,5],[5,10],[11,18],[17,30],[23,45],[26,80],[29,110],[33,160]] }
   ];
-  var N = 36;               // 2024.01 ~ 2026.12
-  var FORECAST_FROM = 29;   // 2026.06 이후 점선(추정)
-  var MS_PER_MONTH = 457;   // 전체 약 16초
+  var N = 34;               // 2024.01 ~ 2026.10 (마지막 공식 발표 시점)
+  var FORECAST_FROM = N;    // 점선 구간 없음 (전부 발표 · 보도 수치)
+  var MS_PER_MONTH = 762;   // 전체 약 27초 (457ms의 0.6배속)
 
   SERIES.forEach(function (s) {
     s.values = [];
@@ -40,7 +45,7 @@
     return i >= N - 1 ? s.values[N - 1] : s.values[i] + (s.values[i + 1] - s.values[i]) * (time - i);
   }
   // y축은 몇 단계로만 바뀜 (최대값, 눈금 간격) — 백만 단위
-  var TIERS = [[250, 50], [600, 100], [1200, 200]];
+  var TIERS = [[250, 50], [600, 100], [1400, 200]];
   var tier = 0;
 
   // ---------- 그리기 ----------
@@ -48,7 +53,7 @@
   var stage = root.querySelector('.race-stage');
   var W, H, M, iw, ih;
   var t = 0, yMax = TIERS[0][0];
-  var started = false;   // 처음엔 축만 있고 선은 없는 상태
+  var started = true;    // 재생 전에도 2024.01 시작점(점 · 이름 · 수치)을 보여 줌
 
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
@@ -138,8 +143,8 @@
   var thumbEl = root.querySelector('.race-thumb');
   var trackEl = root.querySelector('.race-track-wrap');
 
-  root.querySelector('.race-years').innerHTML = [0, 12, 24, 35].map(function (i) {
-    return '<span style="left:' + (i / (N - 1)) * 100 + '%">' + (i === 35 ? '2026.12' : 2024 + i / 12) + '</span>';
+  root.querySelector('.race-years').innerHTML = [0, 12, 24, N - 1].map(function (i) {
+    return '<span style="left:' + (i / (N - 1)) * 100 + '%">' + (i === N - 1 ? label(N - 1) : 2024 + i / 12) + '</span>';
   }).join('');
 
   var playing = false, dragging = false, wasPlaying = false, last = null;
@@ -182,7 +187,7 @@
 
   function reset() {
     setPlaying(false);
-    t = 0; started = false; tier = 0; yMax = TIERS[0][0];
+    t = 0; tier = 0; yMax = TIERS[0][0];
     playBtn.classList.remove('is-ended');
   }
 
