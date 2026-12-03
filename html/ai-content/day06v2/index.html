@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 06. Flow 캐릭터로 짧은 애니메이션 만들기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 06. Flow 캐릭터로 짧은 애니메이션 만들기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 콘텐츠제작" data-day="6">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 스마트스튜디오</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 4주(28일) 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 스마트스튜디오</span><span class="day-select__day">DAY 06</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 스마트스튜디오 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>14개 세션</span>
+    </div>
+    <nav class="toc">
+      <p class="toc-group">PART A · 캐릭터 설정하고 만들기</p>
+      <a href="#sec-overview" class="toc-link">1. 오늘의 수업</a>
+      <a href="#sec-flow" class="toc-link">2. 오늘 배우는 내용 & 전체 흐름</a>
+      <a href="#sec-setting" class="toc-link">3. 캐릭터 설정이란</a>
+      <a href="#sec-builder" class="toc-link">4. 실습: 내 캐릭터 설정 골라 정하기</a>
+      <a href="#sec-create" class="toc-link">5. 실습: Flow에 새 캐릭터 등록하기</a>
+      <a href="#sec-call" class="toc-link">6. 실습: 캐릭터를 붙여 같은 모습인지 확인하기</a>
+      <p class="toc-group">PART B · 만화 기획</p>
+      <a href="#sec-shape" class="toc-link">7. 짧은 만화는 4장면이면 충분합니다</a>
+      <a href="#sec-story" class="toc-link">8. 실습: Gemini로 4장면 이야기 짜기</a>
+      <p class="toc-group">PART C · 애니메이션처럼 만들기</p>
+      <a href="#sec-scenes" class="toc-link">9. 실습: 장면 이미지 4장 만들기</a>
+      <a href="#sec-move" class="toc-link">10. 실습: 장면마다 움직이는 영상 만들기</a>
+      <a href="#sec-edit" class="toc-link">11. 실습: CapCut으로 대사 · 소리 넣고 완성하기</a>
+      <p class="toc-group">PART D · 마무리</p>
+      <a href="#sec-help" class="toc-link">12. 막혔을 때 & 더 해 보기</a>
+      <a href="#sec-outcome" class="toc-link">13. 오늘의 결과물</a>
+      <a href="#sec-summary" class="toc-link">14. 오늘의 핵심 & 다음 수업</a>
+    </nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 06</span><span>AI 스마트스튜디오</span></p>
+          <h1>Flow 캐릭터로 짧은 애니메이션 만들기</h1>
+          <p class="doc-lead">장면마다 캐릭터 얼굴이 바뀌면 이야기가 이어지지 않습니다. 오늘은 내 캐릭터를 직접 설정해 Google Flow에 등록하고, 그 캐릭터가 나오는 짧은 만화를 기획한 뒤 장면을 움직여 애니메이션처럼 완성합니다. 편집은 지난 시간에 익힌 CapCut으로 합니다.</p>
+        </section>
+
+
+        <!-- SECTION 1 -->
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>오늘의 수업</span></h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-6">
+              <span class="text-xs font-semibold text-slate-400 block mb-2">수업 난이도</span>
+              <p class="text-slate-800 font-semibold text-base leading-relaxed">Flow와 CapCut을 한 번씩 써 본 초보자</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-6">
+              <span class="text-xs font-semibold text-slate-400 block mb-2">수업방식</span>
+              <p class="text-slate-800 font-semibold text-base leading-relaxed">캐릭터 설정 · Flow에 등록 · 4장면 기획 · 장면 움직이기 · CapCut 편집</p>
+            </div>
+          </div>
+          <div class="bg-pink-50/70 border border-pink-100 rounded-xl p-6 mb-8">
+            <span class="text-xs font-semibold text-pink-500 block mb-2">핵심목표</span>
+            <p class="text-pink-900 font-bold text-base leading-relaxed">내 캐릭터를 Flow에 등록하고, 같은 캐릭터가 계속 나오는 15~25초 애니메이션 한 편 완성하기</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <span class="text-xs font-bold text-pink-700 block mb-2"><i class="fa-solid fa-screwdriver-wrench mr-1"></i> 오늘 쓰는 도구</span>
+              <p class="text-sm text-slate-700">Google Flow (캐릭터 · 장면 이미지 · 영상), Gemini (이야기 짜기), CapCut (편집)</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <span class="text-xs font-bold text-pink-700 block mb-2"><i class="fa-solid fa-film mr-1"></i> 오늘 완성할 것</span>
+              <p class="text-sm text-slate-700">내 캐릭터가 주인공인 4장면짜리 짧은 애니메이션입니다. 주제는 각자 자유롭게 고릅니다.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 mb-6"><i class="fa-solid fa-coins text-pink-500 mt-1"></i><p><strong>오늘 쓸 크레딧</strong> — 캐릭터 만들기와 장면 이미지는 이미지라 크레딧이 들지 않습니다. 크레딧은 장면 영상 4~6개에만 쓰고, 약 60~90크레딧입니다(DAY 04와 같은 설정 기준). 영상을 만들기 전에 예상 크레딧을 꼭 확인하세요.</p></div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-flow">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>오늘 배우는 내용 & 전체 흐름</span></h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 bg-pink-50/50 border border-pink-200 rounded-2xl">
+              <span class="text-xs font-bold text-pink-700 block mb-4">캐릭터 만들기</span>
+              <div class="space-y-1 text-center text-sm font-semibold text-slate-800">
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">캐릭터 설정 골라 정하기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">Flow에 새 캐릭터 등록하기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-pink-600 text-white rounded-lg">캐릭터를 붙여 같은 모습인지 확인</div>
+              </div>
+            </div>
+            <div class="p-6 bg-pink-50/50 border border-pink-200 rounded-2xl">
+              <span class="text-xs font-bold text-pink-700 block mb-4">만화를 애니메이션으로</span>
+              <div class="space-y-1 text-center text-sm font-semibold text-slate-800">
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">4장면 이야기 짜기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">장면 이미지 4장 만들기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">장면마다 움직이는 영상 만들기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-pink-600 text-white rounded-lg">CapCut으로 대사 · 소리 넣고 완성</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-setting">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>캐릭터 설정이란</span></h2>
+          <div class="bg-pink-50/80 border-l-4 border-pink-600 p-5 rounded-r-xl mb-6">
+            <h3 class="text-sm font-bold text-pink-900 mb-1">캐릭터 설정</h3>
+            <p class="text-slate-800 text-sm leading-relaxed font-medium">캐릭터가 어떤 모습이고 어떤 성격인지 미리 정해 둔 기준입니다. 기준이 있어야 장면이 바뀌어도 같은 캐릭터로 보입니다.</p>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">애니메이션 회사도 그림을 그리기 전에 캐릭터 설정부터 정합니다. 우리는 아래 항목을 정해서 Flow에 알려 줍니다.</p>
+          <div class="overflow-x-auto mb-6">
+            <table class="w-full min-w-[520px] text-sm text-left border border-slate-200">
+              <thead class="bg-slate-100 text-slate-700"><tr><th class="px-4 py-3 font-bold">정할 것</th><th class="px-4 py-3 font-bold">이렇게 정하면 좋습니다</th></tr></thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold bg-slate-50/50">이름</td><td class="px-4 py-3">짧고 부르기 쉽게. Flow 캐릭터 목록에서 바로 찾을 수 있게 짓습니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold bg-slate-50/50">무엇인지</td><td class="px-4 py-3">사람 · 동물 · 얼굴이 있는 사물 · 상상 속 생물 중 하나</td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold bg-slate-50/50">그림체</td><td class="px-4 py-3">한 번 정하면 모든 장면에서 같게 씁니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold bg-slate-50/50">대표 색</td><td class="px-4 py-3">2가지 정도. 색이 많을수록 장면마다 달라지기 쉽습니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold bg-slate-50/50">눈에 띄는 소품</td><td class="px-4 py-3">안경 · 리본 · 모자처럼 한눈에 알아보는 것 하나</td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold bg-slate-50/50">성격</td><td class="px-4 py-3">성격이 정해지면 표정과 행동도 정해집니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700"><i class="fa-solid fa-ban text-pink-500 mt-1"></i><p>이미 있는 유명 캐릭터와 비슷하게 만들지 않습니다. 캐릭터 이름을 넣어 "○○처럼"이라고 요청하지 않습니다.</p></div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-builder">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>실습: 내 캐릭터 설정 골라 정하기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 01</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">버튼을 눌러 고르면 맨 아래 칸에 Flow에 넣을 캐릭터 설명이 만들어집니다. <strong>버튼을 다 고른 뒤에</strong> 맨 위 두 줄의 [ ] 칸을 채우세요. 버튼을 다시 누르면 칸에 쓴 내용이 처음으로 돌아갑니다.</p>
+
+          <div class="prompt-builder p-5 sm:p-6 bg-pink-50/40 border border-pink-200 rounded-2xl mb-6" style="--pb-on:#db2777" data-target="ac6-char-built" data-head="아래 설정으로 캐릭터를 만들어줘.&#10;- 이름: [캐릭터 이름]&#10;- 무엇인지: [어떤 동물 · 사람 · 사물인지 한 줄로]" data-tail="- 화면: 흰 배경, 정면, 머리부터 발끝까지 전신이 보이게&#10;글자는 넣지 말고, 이미 있는 유명 캐릭터와 비슷하지 않게 해줘.">
+            <p class="text-xs font-bold text-pink-700 mb-1"><i class="fa-solid fa-hand-pointer mr-1" aria-hidden="true"></i> 누를 때마다 맨 아래 설명이 바뀝니다</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-2 sm:gap-4 py-4 border-b border-pink-100" data-pb-group="종류" data-required>
+              <p class="text-sm font-bold text-slate-900 sm:pt-1.5">종류<span class="block text-xs font-semibold text-pink-600">하나 고르기</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-value="동물 캐릭터" aria-pressed="true">동물</button>
+                <button type="button" data-value="사람 캐릭터">사람</button>
+                <button type="button" data-value="얼굴과 팔다리가 있는 사물 캐릭터">얼굴 있는 사물</button>
+                <button type="button" data-value="상상 속 생물 캐릭터">상상 속 생물</button>
+                <button type="button" data-value="작고 귀여운 로봇 캐릭터">로봇</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-2 sm:gap-4 py-4 border-b border-pink-100" data-pb-group="그림체" data-required>
+              <p class="text-sm font-bold text-slate-900 sm:pt-1.5">그림체<span class="block text-xs font-semibold text-pink-600">하나 고르기</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-value="두꺼운 선의 귀여운 2D 일러스트" aria-pressed="true">귀여운 2D 그림</button>
+                <button type="button" data-value="한국 웹툰 그림체">웹툰</button>
+                <button type="button" data-value="부드러운 3D 애니메이션 영화 느낌">3D 애니메이션</button>
+                <button type="button" data-value="점토로 빚은 인형 느낌(클레이)">점토 인형</button>
+                <button type="button" data-value="수채화 동화책 그림">수채화 동화책</button>
+                <button type="button" data-value="픽셀 아트(도트 그림)">도트 그림</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-2 sm:gap-4 py-4 border-b border-pink-100" data-pb-group="몸 비율" data-required>
+              <p class="text-sm font-bold text-slate-900 sm:pt-1.5">몸 비율<span class="block text-xs font-semibold text-pink-600">하나 고르기</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-value="머리가 아주 큰 2등신" aria-pressed="true">머리 큰 2등신</button>
+                <button type="button" data-value="3등신">3등신</button>
+                <button type="button" data-value="실제와 비슷한 보통 비율">보통 비율</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-2 sm:gap-4 py-4 border-b border-pink-100" data-pb-group="대표 색" data-required data-max="2">
+              <p class="text-sm font-bold text-slate-900 sm:pt-1.5">대표 색<span class="block text-xs font-semibold text-pink-600">두 개까지</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-value="빨강">빨강</button>
+                <button type="button" data-value="주황" aria-pressed="true">주황</button>
+                <button type="button" data-value="노랑">노랑</button>
+                <button type="button" data-value="연두">연두</button>
+                <button type="button" data-value="초록">초록</button>
+                <button type="button" data-value="하늘색">하늘색</button>
+                <button type="button" data-value="파랑">파랑</button>
+                <button type="button" data-value="보라">보라</button>
+                <button type="button" data-value="분홍">분홍</button>
+                <button type="button" data-value="크림색" aria-pressed="true">크림색</button>
+                <button type="button" data-value="갈색">갈색</button>
+                <button type="button" data-value="회색">회색</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-2 sm:gap-4 py-4 border-b border-pink-100" data-pb-group="눈에 띄는 소품">
+              <p class="text-sm font-bold text-slate-900 sm:pt-1.5">눈에 띄는 소품<span class="block text-xs font-semibold text-slate-500">안 골라도 됨 · 하나만</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-value="동그란 안경">동그란 안경</button>
+                <button type="button" data-value="머리 위 큰 리본">큰 리본</button>
+                <button type="button" data-value="작은 모자">모자</button>
+                <button type="button" data-value="목도리">목도리</button>
+                <button type="button" data-value="헤드폰">헤드폰</button>
+                <button type="button" data-value="작은 배낭">배낭</button>
+                <button type="button" data-value="앞치마">앞치마</button>
+                <button type="button" data-value="망토">망토</button>
+                <button type="button" data-value="별 모양 머리핀">별 머리핀</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-2 sm:gap-4 py-4" data-pb-group="성격" data-required data-max="2">
+              <p class="text-sm font-bold text-slate-900 sm:pt-1.5">성격<span class="block text-xs font-semibold text-pink-600">두 개까지</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-value="밝고 명랑한" aria-pressed="true">밝은</button>
+                <button type="button" data-value="엉뚱한">엉뚱한</button>
+                <button type="button" data-value="수줍음이 많은">수줍은</button>
+                <button type="button" data-value="똑똑한">똑똑한</button>
+                <button type="button" data-value="덜렁대는">덜렁대는</button>
+                <button type="button" data-value="용감한">용감한</button>
+                <button type="button" data-value="느긋한">느긋한</button>
+                <button type="button" data-value="겉은 까칠하지만 속은 다정한">츤데레</button>
+              </div>
+            </div>
+
+            <div class="prompt-editor mt-2" data-title="완성된 캐릭터 설명 — Flow 새 캐릭터에 입력하기"><textarea id="ac6-char-built" class="prompt-editor__input">
+아래 설정으로 캐릭터를 만들어줘.
+- 이름: [캐릭터 이름]
+- 무엇인지: [어떤 동물 · 사람 · 사물인지 한 줄로]
+- 종류: 동물 캐릭터
+- 그림체: 두꺼운 선의 귀여운 2D 일러스트
+- 몸 비율: 머리가 아주 큰 2등신
+- 대표 색: 주황, 크림색
+- 성격: 밝고 명랑한
+- 화면: 흰 배경, 정면, 머리부터 발끝까지 전신이 보이게
+글자는 넣지 말고, 이미 있는 유명 캐릭터와 비슷하지 않게 해줘.</textarea></div>
+            <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기 — 다른 캐릭터로 쓴 예">아래 설정으로 캐릭터를 만들어줘.
+- 이름: 콩이
+- 무엇인지: 도토리 껍질을 모자처럼 쓴 작은 다람쥐
+- 종류: 동물 캐릭터
+- 그림체: 부드러운 3D 애니메이션 영화 느낌
+- 몸 비율: 머리가 아주 큰 2등신
+- 대표 색: 갈색, 연두
+- 눈에 띄는 소품: 작은 배낭
+- 성격: 덜렁대는, 용감한
+- 화면: 흰 배경, 정면, 머리부터 발끝까지 전신이 보이게
+글자는 넣지 말고, 이미 있는 유명 캐릭터와 비슷하지 않게 해줘.</div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-create">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>실습: Flow에 새 캐릭터 등록하기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 02</p>
+          <p class="text-sm text-slate-600 mb-4">Flow에 캐릭터를 등록해 두면 다음 그림을 만들 때 <strong>+</strong> 버튼으로 골라 붙이기만 하면 같은 캐릭터를 불러올 수 있습니다. 메뉴 이름과 위치는 업데이트에 따라 다를 수 있습니다.</p>
+
+          <h3 class="text-lg mt-10 mb-4 font-bold text-slate-900">STEP 01 새 프로젝트에서 캐릭터 메뉴 열기</h3>
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] gap-6 items-start mb-6">
+            <ol class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span><span><strong>labs.google/flow</strong>에 접속해 <strong>새 프로젝트</strong>를 만들고, 이름을 "06_캐릭터_이름"으로 바꿉니다.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span><span>왼쪽 메뉴에서 <strong>캐릭터</strong>를 누릅니다.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span><span><strong>새 캐릭터</strong>를 누릅니다.</span></li>
+            </ol>
+            <figure class="doc-figure" style="max-width:240px">
+              <a href="../../../img/ai-content/flow-menu-character.jpg" class="doc-figure__zoom" aria-label="크게 보기: Flow 왼쪽 메뉴, 전체 미디어 · 캐릭터 · 장면 · 도구">
+                <img src="../../../img/ai-content/flow-menu-character.jpg" alt="Flow 왼쪽 메뉴, 전체 미디어 · 캐릭터 · 장면 · 도구" width="293" height="337" loading="lazy">
+              </a>
+            </figure>
+          </div>
+
+          <h3 class="text-lg mt-12 pt-10 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 설명을 넣어 캐릭터 만들기</h3>
+          <figure class="doc-figure mb-6">
+            <a href="../../../img/ai-content/day06/flow-new-character.jpg" class="doc-figure__zoom" aria-label="크게 보기: Flow 새 캐릭터 화면. 샘플 캐릭터 6개와 아래쪽 캐릭터 설명 입력창, 업로드 · 프로젝트에서 추가 버튼, 오른쪽 위 완료 버튼">
+              <img src="../../../img/ai-content/day06/flow-new-character.jpg" alt="Flow 새 캐릭터 화면. 샘플 캐릭터 6개와 아래쪽 캐릭터 설명 입력창, 업로드 · 프로젝트에서 추가 버튼, 오른쪽 위 완료 버튼" width="1400" height="659" loading="lazy">
+            </a>
+            <figcaption>가운데 샘플은 예시 캐릭터입니다. 오늘은 4번에서 만든 설명으로 직접 만듭니다.</figcaption>
+          </figure>
+          <ol class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span><span>4번 맨 아래 <strong>완성된 캐릭터 설명</strong>을 복사합니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span><span>아래쪽 <strong>캐릭터를 설명해 주세요</strong> 칸에 붙여 넣고 오른쪽 화살표를 누릅니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span><span>캐릭터 모습 이미지가 1~2장 만들어집니다. 마음에 들지 않으면 설명을 한 줄만 고쳐 다시 만듭니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">4</span><span>캐릭터 <strong>이름</strong>을 넣습니다. 4번에서 정한 이름을 씁니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">5</span><span>목소리를 고르는 단계가 나오면 오늘은 건너뛰어도 됩니다. 목소리는 다음 시간에 다룹니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">6</span><span>오른쪽 위 <strong>완료</strong>를 누릅니다. 왼쪽 <strong>캐릭터</strong> 메뉴에 내 캐릭터가 보이면 등록이 끝난 것입니다.</span></li>
+          </ol>
+
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 items-center mb-6">
+            <figure class="doc-figure" style="max-width:420px">
+              <a href="../../../img/ai-content/day06/flow-character-assets.png" class="doc-figure__zoom" aria-label="크게 보기: 입력창의 + 버튼을 누르면 열리는 창. 전체 · 이미지 · 캐릭터 · 아바타 · 업로드 메뉴">
+                <img src="../../../img/ai-content/day06/flow-character-assets.png" alt="입력창의 + 버튼을 누르면 열리는 창. 전체 · 이미지 · 캐릭터 · 아바타 · 업로드 메뉴" width="793" height="760" loading="lazy">
+              </a>
+            </figure>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl text-sm text-slate-700">
+              <h3 class="text-sm font-bold text-slate-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-plus text-pink-500"></i> 이 창을 기억해 두세요</h3>
+              <p class="leading-relaxed mb-2">입력창의 <strong>+</strong>를 누르면 열리는 창입니다. 왼쪽 <strong>캐릭터</strong>를 누르면 등록한 캐릭터가 보이고, 골라서 입력창에 붙일 수 있습니다. 6번부터 장면을 만들 때마다 이 창에서 내 캐릭터를 붙입니다.</p>
+              <p class="leading-relaxed text-slate-500">이미 그려 둔 그림이 있으면 캐릭터를 만들 때 아래 <strong>업로드</strong>로 올려 캐릭터 모습으로 써도 됩니다. 사람 사진은 본인 사진만 씁니다.</p>
+            </div>
+          </div>
+
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-6"><h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 확인하기</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>머리부터 발끝까지 전신이 보이나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>고른 대표 색과 소품이 들어가 있나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>너무 복잡해서 다음 장면에서 다시 그리기 어려운 부분은 없나? 있으면 "더 단순하게"로 다시 만듭니다.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-call">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>실습: 캐릭터를 붙여 같은 모습인지 확인하기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 03 · 이미지 3장</p>
+          <p class="text-sm text-slate-600 mb-4">이야기를 만들기 전에, 등록한 캐릭터가 다른 장면에서도 같은 모습으로 나오는지 먼저 시험해 봅니다.</p>
+          <ol class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span><span>프로젝트 화면 아래 입력창의 설정에서 <strong>이미지</strong>, 비율 <strong>세로 9:16</strong>, 개수 <strong>x2</strong>를 고릅니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span><span>입력창의 <strong>+</strong>를 누르고, 열린 창 왼쪽 <strong>캐릭터</strong>에서 내 캐릭터를 고릅니다. 입력창에 캐릭터 그림이 붙으면 준비된 것입니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span><span>이어서 아래 작성 틀의 장면을 쓰고 만듭니다. 장소와 동작만 바꿔 세 번 만듭니다.</span></li>
+          </ol>
+          <div class="prompt-editor" data-title="작성 틀 ① — 캐릭터 시험 장면 (Flow 이미지)"><textarea id="ac6-test" class="prompt-editor__input">
+첨부한 캐릭터가 [장소]에서 [동작]을 하는 모습.
+표정: [표정]
+[그림체]로, 세로 9:16, 캐릭터가 화면 가운데에 크게.
+캐릭터의 생김새와 색은 그대로 유지하고, 글자는 넣지 말아줘.</textarea></div>
+          <div class="p-5 bg-white border border-pink-200 rounded-xl mb-6">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">이 세 가지로 바꿔 만들어 보기</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>방 안에서 손을 흔들며 인사하는 모습 · 활짝 웃는 표정</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>공원에서 깜짝 놀라 뛰어오르는 모습 · 놀란 표정</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>비 오는 거리에서 우산을 쓰고 걷는 모습 · 시무룩한 표정</span></li>
+            </ul>
+          </div>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-6"><h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 세 장을 나란히 놓고 확인하기</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>얼굴 · 대표 색 · 소품이 세 장 모두 같은가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>그림체가 세 장 모두 같은가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>장소와 표정은 잘 바뀌었나?</span></li>
+            </ul>
+          </div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-4 border-t border-dashed border-slate-200 font-bold text-slate-900">같은 캐릭터로 계속 나오게 하려면</h3>
+          <ol class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span><span>그림을 만들 때마다 <strong>+ → 캐릭터</strong>로 내 캐릭터를 꼭 붙입니다. 빠뜨리면 그 장면만 다른 캐릭터가 나옵니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span><span><strong>그림체 문장</strong>은 처음 정한 것을 그대로 씁니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span><span>한 번에 <strong>하나만</strong> 바꿉니다. 장소를 바꿀 때 표정과 옷까지 한꺼번에 바꾸지 않습니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">4</span><span>모습이 달라지면 "첨부한 캐릭터의 생김새와 색은 그대로, [바꿀 것]만 바꿔 줘"로 고칩니다.</span></li>
+          </ol>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec-shape">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>짧은 만화는 4장면이면 충분합니다</span></h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-center mb-6">
+            <div class="p-4 bg-white rounded-xl border border-pink-100"><strong class="block text-pink-700 mb-1">1장면 시작</strong>누가, 어디에 있나</div>
+            <div class="p-4 bg-white rounded-xl border border-pink-100"><strong class="block text-pink-700 mb-1">2장면 사건</strong>무슨 일이 생기나</div>
+            <div class="p-4 bg-white rounded-xl border border-pink-100"><strong class="block text-pink-700 mb-1">3장면 반전</strong>예상 밖의 일</div>
+            <div class="p-4 bg-pink-600 text-white rounded-xl"><strong class="block mb-1">4장면 마무리</strong>웃음이나 한마디</div>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">4컷 만화와 같은 구조입니다. 다른 점은 장면마다 <strong>움직임</strong>이 하나씩 들어간다는 것입니다. 한 장면에 4~6초씩, 4장면이면 15~25초 애니메이션이 됩니다.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl text-sm text-slate-700"><strong class="block text-rose-800 mb-1">✕ 한 장면에 움직임이 여러 개</strong>"문을 열고 들어와서 의자에 앉아 책을 펴고 웃는다" — 영상이 짧아 다 담기지 않고, 모습이 흐트러지기 쉽습니다.</div>
+            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-700"><strong class="block text-emerald-800 mb-1">○ 한 장면에 움직임 하나</strong>"의자에 앉은 채 책을 펼치며 활짝 웃는다" — 한 가지 동작이라 깔끔하게 나옵니다.</div>
+          </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section id="sec-story">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>실습: Gemini로 4장면 이야기 짜기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 04</p>
+          <p class="text-sm text-slate-600 mb-3">주제는 자유입니다. 떠오르지 않으면 아래에서 하나 골라도 됩니다.</p>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">월요일 아침 알람과의 싸움</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">다이어트 결심과 야식</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">처음 가 본 카페에서 생긴 일</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">비 오는 날 사라진 우산</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">친구 생일 깜짝 파티 준비</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">시험 전날 벼락치기</span>
+          </div>
+          <div class="prompt-editor" data-title="작성 틀 ② — 4장면 이야기 (Gemini 새 채팅)"><textarea id="ac6-story" class="prompt-editor__input">
+내 캐릭터가 나오는 짧은 애니메이션 이야기를 4장면으로 짜줘.
+■ 캐릭터
+- 이름과 생김새: [이름과 생김새]
+- 성격: [성격]
+■ 이야기
+- 주제: [주제]
+- 마지막에 남길 한마디: [한마디]
+■ 정리 방법
+장면마다 장면 · 캐릭터의 움직임 · 대사(15자 이내) · 표정을 표로 정리해줘.
+움직임은 장면마다 하나만 넣어줘.
+마지막 장면에서 가볍게 웃을 수 있게 해줘.</textarea></div>
+          <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기 — 다른 캐릭터로 쓴 예">내 캐릭터가 나오는 짧은 애니메이션 이야기를 4장면으로 짜줘.
+■ 캐릭터
+- 이름과 생김새: 콩이, 도토리 껍질을 모자처럼 쓴 작은 다람쥐
+- 성격: 덜렁대고 용감함
+■ 이야기
+- 주제: 겨울잠을 자려는데 자꾸 택배가 옴
+- 마지막에 남길 한마디: 겨울잠은 내일부터!
+■ 정리 방법
+장면마다 장면 · 캐릭터의 움직임 · 대사(15자 이내) · 표정을 표로 정리해줘.
+움직임은 장면마다 하나만 넣어줘.
+마지막 장면에서 가볍게 웃을 수 있게 해줘.</div>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-6"><h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 받은 표 확인하기</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>장면마다 움직임이 하나인가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>대사가 짧아서 2초 안에 읽을 수 있나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>3장면에서 이야기가 한 번 뒤집히나?</span></li>
+            </ul>
+          </div>
+          <p class="text-sm text-slate-600">마음에 안 들면 같은 채팅에서 이어서 — "3장면 반전을 더 엉뚱하게 바꾼 버전 2개" / "대사를 더 짧게" / "장면마다 Flow에 넣을 장면 설명을 한 줄씩 따로 정리해줘"</p>
+        </section>
+
+        <!-- SECTION 9 -->
+        <section id="sec-scenes">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>실습: 장면 이미지 4장 만들기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 05 · 이미지</p>
+          <p class="text-sm text-slate-600 mb-4">영상을 바로 만들지 않고 <strong>장면 이미지부터</strong> 만듭니다. 이미지는 크레딧이 들지 않으니 마음에 들 때까지 고를 수 있고, 다음 단계에서 이 이미지를 시작 프레임으로 씁니다. 설정은 6번과 같게 두고(이미지 · 세로 9:16 · x2), 장면마다 <strong>+ → 캐릭터</strong>로 내 캐릭터를 붙입니다.</p>
+          <div class="prompt-editor" data-title="작성 틀 ③ — 장면 이미지 (Flow 이미지, 장면마다)"><textarea id="ac6-scene" class="prompt-editor__input">
+첨부한 캐릭터가 [장면 — 표의 장면과 움직임 시작 모습].
+표정: [표정]
+배경: [배경]
+[그림체]로, 세로 9:16, 캐릭터가 화면 가운데에 크게.
+글자와 말풍선은 넣지 말고, 위쪽에 대사를 넣을 여백을 남겨줘.</textarea></div>
+          <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기 — 다른 캐릭터로 쓴 예 (2장면)">첨부한 캐릭터가 나무 구멍 집 안 이불 속에 누워 있다가 문 두드리는 소리에 고개를 드는 모습.
+표정: 졸린 눈으로 짜증 난 표정
+배경: 낙엽이 쌓인 아늑한 나무 구멍 집 안, 따뜻한 조명
+부드러운 3D 애니메이션 영화 느낌으로, 세로 9:16, 캐릭터가 화면 가운데에 크게.
+글자와 말풍선은 넣지 말고, 위쪽에 대사를 넣을 여백을 남겨줘.</div>
+          <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 mb-6"><i class="fa-solid fa-lightbulb text-pink-500 mt-1"></i><p>장면 이미지는 <strong>움직임이 시작되기 직전 모습</strong>으로 만듭니다. 예를 들어 "뛰어오르는 장면"이면 이미지는 뛰기 직전에 웅크린 모습이 좋습니다. 그래야 영상에서 자연스럽게 움직입니다.</p></div>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-6"><h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 4장을 순서대로 놓고 확인하기</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>4장 모두 같은 캐릭터 · 같은 그림체인가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>순서대로 넘겨 보면 이야기가 이해되나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>튀는 한 장만 다시 만들고, 나머지는 그대로 둡니다.</span></li>
+            </ul>
+          </div>
+          <p class="text-sm text-slate-600">고른 이미지는 이름을 <strong>장면1 · 장면2 · 장면3 · 장면4</strong>로 바꿔 둡니다.</p>
+        </section>
+
+        <!-- SECTION 10 -->
+        <section id="sec-move">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>실습: 장면마다 움직이는 영상 만들기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 06 · 영상 4~6개</p>
+          <p class="text-sm text-slate-600 mb-4">DAY 04에서 배운 <strong>시작 프레임</strong>으로 장면 이미지를 움직입니다. 장면 하나에 영상 하나씩 만듭니다.</p>
+          <ol class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span><span>설정에서 <strong>동영상 → 프레임</strong>을 고릅니다. 개수는 <strong>x1</strong>, 길이는 장면에 맞게 4~6초로 둡니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span><span>입력창의 <strong>시작</strong> 칸에 장면1 이미지를 넣습니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span><span>아래 작성 틀을 채워 넣고, 예상 크레딧을 확인한 뒤 만듭니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">4</span><span>만들어지는 동안 다음 장면의 작성 틀을 미리 채워 둡니다.</span></li>
+          </ol>
+          <div class="keyword-box keyword-box--list p-5 bg-sky-50/60 border border-sky-200 rounded-xl mb-6">
+            <p class="text-sm font-bold text-sky-900 mb-3"><i class="fa-solid fa-tags mr-1" aria-hidden="true"></i> 캐릭터 움직임에 자주 쓰는 말</p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>손 흔들기</b> 반갑게 손을 흔든다</span>
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>고개 갸웃</b> 고개를 한쪽으로 기울인다</span>
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>깜짝 놀람</b> 놀라서 제자리에서 뛰어오른다</span>
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>걷기</b> 화면 왼쪽에서 오른쪽으로 걸어간다</span>
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>눈 깜빡</b> 눈을 천천히 깜빡인다</span>
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>신남</b> 웃으며 몸을 좌우로 흔든다</span>
+              <span class="px-2.5 py-1 bg-white border border-sky-100 rounded-lg"><b>시무룩</b> 어깨를 축 늘어뜨린다</span>
+            </div>
+          </div>
+          <div class="prompt-editor" data-title="작성 틀 ④ — 장면 움직이기 (Flow 동영상 · 프레임, 장면마다)"><textarea id="ac6-move" class="prompt-editor__input">
+이미지 속 캐릭터의 생김새와 색은 그대로 유지해줘.
+[캐릭터의 움직임].
+[배경이나 소품의 작은 움직임].
+카메라는 [카메라 움직임].
+캐릭터는 말하지 않고, 화면에 글자는 넣지 말아줘.</textarea></div>
+          <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기 — 다른 캐릭터로 쓴 예 (2장면)">이미지 속 캐릭터의 생김새와 색은 그대로 유지해줘.
+다람쥐가 이불을 걷어차며 짜증 난 얼굴로 벌떡 일어나 앉는다.
+창밖에서 낙엽이 천천히 떨어진다.
+카메라는 고정.
+캐릭터는 말하지 않고, 화면에 글자는 넣지 말아줘.</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950"><strong class="block mb-1">대사는 영상에 넣지 않습니다</strong>AI 영상은 입 모양과 글자를 어색하게 만들기 쉽습니다. 대사는 다음 단계 CapCut에서 글자로 넣습니다. 목소리는 다음 시간에 배웁니다.</div>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700"><strong class="block text-slate-900 mb-1">모습이 바뀌면</strong>움직임을 더 작게 하거나 길이를 짧게 줄여 다시 만듭니다. 시작 칸에 넣은 장면 이미지가 캐릭터와 잘 맞는지도 다시 확인합니다.</div>
+          </div>
+          <p class="text-sm text-slate-600">다운로드한 영상은 <strong>"06_캐릭터애니"</strong> 폴더에 01_장면1, 02_장면2 … 순서로 넣습니다.</p>
+        </section>
+
+        <!-- SECTION 11 -->
+        <section id="sec-edit">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>실습: CapCut으로 대사 · 소리 넣고 완성하기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 07</p>
+          <p class="text-sm text-slate-600 mb-4">CapCut 사용법은 지난 시간에 익혔으니, 오늘은 순서만 따라 합니다. 메뉴가 기억나지 않으면 DAY 05를 다시 열어 보세요.</p>
+          <ol class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span><span>새 프로젝트를 만들고 "06_캐릭터애니" 폴더의 영상을 가져와 번호 순서대로 붙입니다. 비율은 세로 9:16.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span><span>장면마다 처음에 멈춰 있는 부분, 끝에 모양이 이상해지는 부분을 잘라 냅니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span><span>영상 소리가 있으면 클립을 고르고 소리를 끕니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">4</span><span>장면마다 <strong>텍스트</strong>로 대사를 하나씩 넣습니다. 이미지 위쪽에 남겨 둔 여백에 놓습니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">5</span><span>대사 글자를 고르고 설정 창에서 글자 뒤 <strong>배경</strong>을 흰색으로 켜면 말풍선처럼 보입니다. 네 장면 모두 같은 글꼴 · 색으로 맞춥니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">6</span><span>놀라거나 웃기는 장면 한두 곳에 <strong>효과음</strong>을 넣습니다. 오디오에서 pop, boing, whoosh 같은 말로 검색합니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">7</span><span>배경음악을 깔고 싶으면 지난 시간에 만든 음악이나 CapCut 오디오의 무료 음악을 작게 넣고, 끝은 페이드 아웃합니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">8</span><span>내보내기 → 이름 "06_캐릭터애니_이름" → 한 번 더 재생해 확인합니다.</span></li>
+          </ol>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-6"><h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 완성본 확인하기</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>처음부터 끝까지 같은 캐릭터로 보이나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>대사를 다 읽기 전에 장면이 넘어가지 않나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>대사가 캐릭터 얼굴을 가리지 않나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>마지막 장면에서 웃음이나 한마디가 전해지나?</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 12 -->
+        <section id="sec-help">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>막혔을 때 & 더 해 보기</span></h2>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-6">
+            <table class="w-full text-sm text-left min-w-[520px]">
+              <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200"><tr><th class="py-3 px-4 w-2/5">이럴 때</th><th class="py-3 px-4">이렇게</th></tr></thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">+ 창에 캐릭터가 안 보여요</td><td class="py-3 px-4 text-slate-700">캐릭터를 만든 프로젝트에서 작업하는지, 캐릭터를 만들 때 오른쪽 위 완료를 눌렀는지 확인하기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">장면마다 캐릭터가 달라요</td><td class="py-3 px-4 text-slate-700">캐릭터를 붙이는 것을 빠뜨리지 않았는지, 그림체 문장이 같은지 확인하고 튀는 장면만 다시 만들기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">영상에서 얼굴이 변해요</td><td class="py-3 px-4 text-slate-700">움직임을 하나로 줄이고 길이를 짧게 해서 다시 만들기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">영상에 말소리나 글자가 나와요</td><td class="py-3 px-4 text-slate-700">CapCut에서 소리를 끄고, 글자 나온 부분은 잘라 내기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">크레딧이 모자라요</td><td class="py-3 px-4 text-slate-700">영상 대신 장면 이미지를 CapCut에 넣고, 이미지마다 애니메이션 "확대"를 걸어 움직이는 느낌 내기</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 mb-6"><i class="fa-solid fa-rocket text-pink-500 mt-1"></i><p><strong>빨리 끝났다면</strong> — 장면 이미지 4장을 Google 슬라이드에 2 × 2로 놓고, 삽입 → 도형 → 설명선으로 말풍선을 넣어 <strong>4컷 만화 한 장</strong>으로도 만들어 보세요. 같은 이야기를 영상과 만화 두 가지로 갖게 됩니다.</p></div>
+        </section>
+
+        <!-- SECTION 13 -->
+        <section id="sec-outcome">
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>오늘의 결과물</span></h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span>Flow에 등록한 내 캐릭터</div>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span>4장면 이야기 표와 장면 이미지 4장</div>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span>장면마다 움직이는 영상 4개</div>
+            <div class="p-4 bg-pink-600 text-white rounded-xl text-sm font-bold flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-white text-pink-600 text-xs font-bold flex items-center justify-center">4</span>15~25초 캐릭터 애니메이션</div>
+          </div>
+        </section>
+
+        <!-- SECTION 14 -->
+        <section id="sec-summary">
+          <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>오늘의 핵심 & 다음 수업</span></h2>
+          <div class="mb-10 p-6 sm:p-8 bg-pink-50/50 border border-pink-200 rounded-2xl">
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3 mb-6 text-sm font-semibold">
+              <div class="p-4 bg-white border border-pink-100 rounded-lg flex items-center justify-center text-center min-h-[3.5rem] text-slate-800">설정부터 정하기</div>
+              <div class="p-4 bg-white border border-pink-100 rounded-lg flex items-center justify-center text-center min-h-[3.5rem] text-slate-800">캐릭터 붙여서 만들기</div>
+              <div class="p-4 bg-white border border-pink-100 rounded-lg flex items-center justify-center text-center min-h-[3.5rem] text-slate-800">이미지 먼저, 영상은 그다음</div>
+              <div class="p-4 bg-pink-600 rounded-lg flex items-center justify-center text-center min-h-[3.5rem] text-white font-bold">한 장면에 움직임 하나</div>
+            </div>
+            <p class="text-sm text-pink-700 font-semibold text-center">핵심 — 캐릭터를 한 번 등록해 두면 장면이 바뀌어도 같은 주인공으로 이야기를 이어 갈 수 있습니다.</p>
+          </div>
+          <div class="p-8 bg-gradient-to-br from-pink-50 to-sky-50 border border-pink-200 rounded-2xl">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-2.5 py-0.5 bg-pink-600 text-white font-bold text-xs rounded-md">다음 수업</span>
+              <h3 class="text-base font-bold text-pink-950">DAY 07 — AI 목소리(TTS)로 만드는 내 캐릭터 인터뷰 영상</h3>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">글을 목소리로 바꿔 주는 TTS를 배우고, 오늘 만든 캐릭터를 미니어처 인형처럼 만들어 수업 후기를 말하는 인터뷰 영상을 만듭니다. 오늘 만든 캐릭터를 그대로 쓰니 Flow 프로젝트를 지우지 마세요.</p>
+          </div>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
