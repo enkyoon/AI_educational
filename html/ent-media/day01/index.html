@@ -16,10 +16,13 @@
     /* 이 특강에서만 쓰는 슬라이드 요소 (공통 deck.css 위에 얹음) */
     .demo-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(145,202,255,.14); border: 1px solid rgba(145,202,255,.4); color: var(--ai); font-size: 14px; font-weight: 800; letter-spacing: .04em; margin-bottom: 12px; }
     .areas { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px; width: min(1160px,100%); }
-    .area { position: relative; padding: 30px 18px 26px; border-radius: 20px; background: var(--card); border: 1px solid var(--card-line); text-align: center; }
+    .area { position: relative; opacity: 0; padding: 30px 18px 26px; border-radius: 20px; background: var(--card); border: 1px solid var(--card-line); text-align: center; }
     .area .n { position: absolute; top: 14px; left: 16px; font-size: 14px; font-weight: 800; color: var(--faint); }
     .area i { display: block; font-size: 30px; color: var(--ai); margin: 8px 0 16px; }
     .area b { font-size: clamp(18px,1.8vw,24px); line-height: 1.4; }
+    .slide.is-active.st1 .area { animation: areaIn .7s var(--ease) forwards; animation-delay: calc(var(--i) * 1.5s); }
+    @keyframes areaIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .area { opacity: 1; } }
     .area.key { background: var(--mint-dim); border-color: rgba(52,224,161,.45); }
     .area.key i { color: var(--mint); }
 
@@ -34,8 +37,10 @@
     .predict-row { display: grid; grid-template-columns: 9em 1fr 3.2em; gap: 14px; align-items: center; padding: 8px 0; font-size: clamp(16px,1.5vw,20px); }
     .predict-row .w { font-weight: 700; text-align: right; }
     .predict-row .track { height: 16px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
-    .predict-row .track i { display: block; height: 100%; width: var(--p); border-radius: 99px; background: linear-gradient(90deg, var(--ai-line), var(--mint)); }
-    .predict-row.top .w { color: var(--mint); }
+    .predict-row .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--ai-line), var(--mint)); }
+    .predict-row .track.on i { width: var(--p); transition: width 1s var(--ease) .15s; }
+    .predict-row .w { transition: color .5s ease .6s; }
+    .predict-row.top:has(.track.on) .w { color: var(--mint); }
     .predict-row .p { color: var(--muted); font-size: 15px; }
     .predict-note { margin-top: 10px; font-size: 14px; color: var(--faint); text-align: center; }
 
@@ -64,14 +69,23 @@
     .bubble { padding: 16px 20px; border-radius: 18px; font-size: clamp(16px,1.6vw,21px); line-height: 1.65; max-width: 88%; }
     .bubble.q { justify-self: end; background: rgba(52,224,161,.14); border: 1px solid rgba(52,224,161,.35); }
     .bubble.a { justify-self: start; background: rgba(255,255,255,.05); border: 1px solid var(--card-line); }
-    .bubble.a .bad { background: var(--red-dim); color: var(--red); padding: 0 4px; border-radius: 4px; }
+    .bubble.a .bad { background: var(--red-dim); color: var(--red); padding: 0 4px; border-radius: 4px; white-space: nowrap; }
     .bubble small { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    .rag-abbr { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; margin: -6px 0 26px; font-size: clamp(17px,1.7vw,22px); font-weight: 600; color: #cfdcd8; }
+    .rag-abbr b { color: var(--mint); font-weight: 900; }
+    .rag-abbr small { font-size: .8em; color: var(--muted); margin-left: 4px; }
+    .hallu-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: min(1200px,100%); align-items: start; }
+    .hallu-two .chat { width: auto; }
+    .hallu-two .bubble { max-width: 94%; }
 
     .compare2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: min(1060px,100%); }
     .compare2 .card h3 { font-size: clamp(18px,1.9vw,24px); margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
     .compare2 .card.old h3 { color: var(--muted); }
     .compare2 .card.mint h3 { color: var(--mint); }
     .compare2 .say { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.28); font-size: clamp(16px,1.5vw,20px); line-height: 1.6; color: #dbe5e2; }
+    /* 역할 부여 비교: 예시 문장 첫 줄("…투자사 임원에게")이 한 줄에 들어가도록 폭을 넓힘 */
+    .compare2.role-cmp { width: min(1200px,100%); }
+    .role-cmp .say { padding: 14px; }
 
     .rag-flow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 30px; width: min(1160px,100%); margin-top: 6px; }
     .rag-step { position: relative; padding: 26px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-line); text-align: center; }
@@ -146,11 +160,30 @@
     .ask-q em { font-style: normal; color: var(--mint); }
     .ask-label { display: block; margin-bottom: 18px; font-size: clamp(15px,1.4vw,19px); font-weight: 700; color: var(--muted); letter-spacing: .04em; }
     .ask-first.st1 .ask-label { display: none; }
+    .ask-sub { display: block; margin-top: 26px; font-size: clamp(16px,1.6vw,22px); font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .ask-first.st1 .ask-sub { display: none; }
     .ask-first.st1 .ask-q.is-myth { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(252,165,165,.8); }
     .ask-first.st1 .ask-q.is-myth em { color: inherit; }
     .ask-first:not(.st1) .ask-a { display: none; }
     .ask-first h2.ask-a { animation: askIn .6s var(--ease); }
     @keyframes askIn { from { opacity: 0; transform: translateY(16px); } }
+
+    /* 아이스브레이킹: 말이 먼저 크게 나오고, 누르면 사라지면서 사진 */
+    .joke-q { text-align: center; }
+    .joke-who { font-size: clamp(15px,1.4vw,19px); font-weight: 700; color: var(--muted); margin: 18px 0 6px; }
+    .joke-line { font-size: clamp(30px,4.2vw,58px); font-weight: 800; line-height: 1.4; letter-spacing: -.02em; text-wrap: balance; }
+    .joke-line.small { font-size: clamp(22px,2.6vw,36px); color: #dbe5e2; }
+    .joke-line em { font-style: normal; color: var(--mint); white-space: nowrap; }
+    .joke.st1 .joke-q { display: none; }
+    .joke:not(.st1) .joke-img { display: none; }
+    .joke-img { margin: 0; animation: askIn .6s var(--ease); }
+    .joke-img img { display: block; max-width: min(900px, 100%); max-height: 74vh; width: auto; height: auto; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+
+    .why-big { font-size: clamp(34px,5vw,72px); font-weight: 800; letter-spacing: -.02em; line-height: 1.3; text-align: center; text-wrap: balance; }
+    .why-big em { font-style: normal; color: var(--mint); white-space: nowrap; }
+    .why-late { opacity: 0; }
+    .slide.is-active .why-late { animation: areaIn .7s var(--ease) 1.5s forwards; }
+    @media (prefers-reduced-motion: reduce) { .why-late { opacity: 1; } }
 
     /* 케냐 실험 (마인드셋에서 가져온 그림) */
     .split-chart { width: min(980px, 100%); }
@@ -160,24 +193,33 @@
     .chips span { padding: 9px 16px; border-radius: 99px; background: var(--card); border: 1px solid var(--card-line); font-size: clamp(13px,1.2vw,15px); color: #cdd3e3; }
     .chips span i { color: var(--mint); margin-right: 6px; }
 
-    /* 실제 사례 카드 — 하나씩 크게 나오고, 다음으로 넘어가면 왼쪽에 좁게 접힘 */
-    .cases { display: flex; gap: 14px; width: min(1200px,100%); min-height: clamp(300px, 42vh, 420px); }
-    .case { position: relative; flex: 1 1 0; min-width: 0; padding: clamp(26px,3vw,44px); border-radius: 22px; background: var(--card); border: 1px solid var(--card-line); overflow: hidden; transition: flex .6s var(--ease), padding .6s var(--ease), background .6s var(--ease), border-color .6s var(--ease); }
+    /* 실제 사례 카드 — 하나씩 크게 나오고, 다음으로 넘어가면 왼쪽에 좁게 접힘.
+       순서: 본문이 먼저 흐려짐 → 카드가 천천히 좁아짐 → 접힌 카드의 작은 제목이 제자리에서 나타남 → 새 카드 본문이 떠오름.
+       접힌 카드용 작은 제목(.case-mini)은 처음부터 접힌 폭으로 배치해 두어 글자가 움직이지 않는다. */
+    .cases { --fold-w: clamp(120px, 12vw, 170px); --fold-ease: cubic-bezier(.65, 0, .35, 1); display: flex; gap: 14px; width: min(1200px,100%); height: clamp(360px, 48vh, 460px); }
+    .case { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; background: var(--card); border: 1px solid var(--card-line); overflow: hidden; transition: flex .8s var(--fold-ease) .1s, opacity .6s ease .2s, border-color .6s ease; }
     .case:not(.on) { display: none; }
-    .case.on:not(:has(+ .case.on)) { background: linear-gradient(150deg, rgba(52,224,161,.10), rgba(255,255,255,.03)); border-color: rgba(52,224,161,.4); animation: caseIn .6s var(--ease); }
-    @keyframes caseIn { from { opacity: 0; transform: translateX(40px); } }
+    .case.on:not(:has(+ .case.on)) { background: linear-gradient(150deg, rgba(52,224,161,.10), rgba(255,255,255,.03)); border-color: rgba(52,224,161,.4); animation: caseIn .8s var(--ease); }
+    @keyframes caseIn { from { opacity: 0; transform: translateX(28px); } }
+    .case-full { padding: clamp(26px,3vw,44px); }
+    .case.on:not(:has(+ .case.on)) .case-full { animation: caseFullIn .6s var(--ease) .55s both; }
+    .case:first-child:not(:has(+ .case.on)) .case-full { animation-delay: .15s; }
+    @keyframes caseFullIn { from { opacity: 0; transform: translateY(10px); } }
     .case-where { display: inline-block; font-size: clamp(14px,1.3vw,17px); font-weight: 800; color: var(--ai); letter-spacing: .02em; margin-bottom: 12px; }
-    .case b { display: block; font-size: clamp(24px,2.8vw,38px); font-weight: 800; line-height: 1.3; margin-bottom: 18px; letter-spacing: -.02em; text-wrap: balance; }
+    .case-full b { display: block; font-size: clamp(24px,2.8vw,38px); font-weight: 800; line-height: 1.3; margin-bottom: 18px; letter-spacing: -.02em; text-wrap: balance; }
     .case p { font-size: clamp(18px,1.9vw,25px); text-wrap: pretty; color: #cfdcd8; line-height: 1.7; }
     .case p em { font-style: normal; color: var(--mint); font-weight: 800; white-space: nowrap; }
     /* 강조한 말은 중간에서 끊지 않음 (페이지 전체) */
     .caption .hl, .caption b, .follow .row b, .trio-cards .card b { white-space: nowrap; }
     .case .nb { white-space: nowrap; }
-    /* 접힌 카드: 어디 이야기인지와 제목만 작게 */
-    .case.on:has(+ .case.on) { flex: 0 0 clamp(120px, 12vw, 170px); padding: 20px 16px; opacity: .6; }
-    .case.on:has(+ .case.on) .case-where { font-size: 12px; margin-bottom: 8px; }
-    .case.on:has(+ .case.on) b { font-size: clamp(14px,1.2vw,16px); margin: 0; line-height: 1.45; text-wrap: wrap; }
-    .case.on:has(+ .case.on) p { display: none; }
+    /* 접힌 카드용 작은 제목: 접힌 폭으로 미리 자리 잡아 둠 */
+    .case-mini { position: absolute; top: 0; left: 0; width: var(--fold-w); padding: 20px 16px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+    .case-mini .case-where { font-size: 12px; margin-bottom: 8px; }
+    .case-mini b { display: block; font-size: clamp(14px,1.2vw,16px); font-weight: 800; line-height: 1.45; letter-spacing: -.01em; }
+    /* 접힐 때: 본문은 폭을 그대로 둔 채 흐려지고(줄바꿈이 다시 일어나지 않음), 작은 제목이 뒤이어 나타남 */
+    .case.on:has(+ .case.on) { flex: 0 0 var(--fold-w); opacity: .6; }
+    .case.on:has(+ .case.on) .case-full { position: absolute; top: 0; left: 0; width: min(1000px, 80vw); opacity: 0; transition: opacity .25s ease; }
+    .case.on:has(+ .case.on) .case-mini { opacity: 1; transition: opacity .45s ease .7s; }
 
     /* 법 장: 출처 한 줄 */
     .caution.law .caution-row p small { display: block; margin-top: 6px; font-size: 13px; color: var(--faint); }
@@ -198,15 +240,19 @@
     .tutor-tags li i { color: var(--mint); font-size: .85em; }
 
     /* AI 챗봇 사용자 레이스 (ai-user-race.js) */
-    .race { width: min(1200px,100%); }
-    .race-stage { position: relative; height: clamp(260px, 46vh, 520px); }
+    .race { width: min(1200px, calc(100% - 230px)); margin-right: 230px; }   /* 오른쪽 230px은 끝점 이름 · 수치 자리 */
+    .race-stage { position: relative; height: max(320px, calc(100vh - 380px)); }
+    /* 그래프를 세로로 크게: 이 장만 위아래 여백 · 제목을 줄임 */
+    .race-slide { padding-top: 36px; padding-bottom: 76px; }
+    .race-slide h2 { font-size: clamp(24px,3vw,40px); margin-bottom: 10px; }
     .race-svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .race-tick { fill: var(--faint); font-size: 14px; font-weight: 600; }
     .race-grid { stroke: rgba(255,255,255,.06); }
     .race-month { fill: rgba(255,255,255,.2); font-size: clamp(64px, 8vw, 120px); font-weight: 800; letter-spacing: -.04em; }
     .race-name { fill: var(--text); font-size: 18px; font-weight: 700; }
     .race-val { font-size: 18px; font-weight: 800; }
-    .race-timeline { display: flex; align-items: center; gap: 18px; margin-top: 14px; padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+    .race-ev { font-size: 14px; font-weight: 800; paint-order: stroke; stroke: #050d0b; stroke-width: 4px; }
+    .race-timeline { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
     .race-play { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; background: var(--mint); color: #04120c; display: grid; place-items: center; box-shadow: 0 0 24px rgba(52,224,161,.35); transition: transform .15s; }
     .race-play:hover { transform: scale(1.06); }
     .race-play svg { width: 16px; height: 16px; fill: currentColor; overflow: visible; }
@@ -231,8 +277,11 @@
       .reach { grid-template-columns: 1fr 1fr; }
       .twin { grid-template-columns: 1fr; gap: 10px; }
       .aipicks { grid-template-columns: 1fr; }
-      .cases { flex-direction: column; min-height: 0; }
+      .cases { flex-direction: column; height: auto; }
       .case.on:has(+ .case.on) { flex: 0 0 auto; }
+      .case-mini { display: none; }
+      .case.on:has(+ .case.on) .case-mini { display: block; position: static; width: auto; }
+      .case.on:has(+ .case.on) .case-full { display: none; }
       .q-row { grid-template-columns: 44px 1fr; }
       .q-row .k { grid-column: 2; }
       .nest, .ctx-wrap, .compare2, .trio-cards { grid-template-columns: 1fr; }
@@ -242,6 +291,7 @@
       .rag-tag { display: none; }
       .areas { grid-template-columns: 1fr 1fr; }
       .predict-row { grid-template-columns: 7em 1fr 3em; }
+      .hallu-two { grid-template-columns: 1fr; }
       .follow .row { grid-template-columns: 1fr; gap: 6px; }
     }
   </style>
@@ -292,21 +342,55 @@
       </div>
     </section>
 
+    <!-- 1-2. 아이스브레이킹 ① 감자 -->
+    <section class="slide joke" data-steps="1">
+      <div class="joke-q">
+        <p class="joke-line">"여보~ 거기 까만 봉지에 있는 감자<br><em>반만 깎아서</em> 냄비에 삶아 줘~"</p>
+      </div>
+      <figure class="joke-img"><img src="../../../img/ent-media/day01/icebreak-potato.jpg" alt="냄비 속 감자가 모두 껍질이 절반만 깎인 채 삶아지고 있는 사진" width="660" height="570"></figure>
+    </section>
+
+    <!-- 1-3. 아이스브레이킹 ② 만두 -->
+    <section class="slide joke" data-steps="1">
+      <div class="joke-q">
+        <p class="joke-who">남편</p>
+        <p class="joke-line small">"여보~ 나 만두 먹고 싶은데…"</p>
+        <p class="joke-who">아내</p>
+        <p class="joke-line">"고구마랑 감자 찌고 있으니까<br><em>그 위에 올려놔~</em>"</p>
+      </div>
+      <figure class="joke-img"><img src="../../../img/ent-media/day01/icebreak-dumpling.jpg" alt="찜기 냄비 뚜껑 위에 만두 네 개가 그대로 올려져 있는 사진" width="740" height="760"></figure>
+    </section>
+
+    <!-- 1-4. 아이스브레이킹 ③ 배추 -->
+    <section class="slide joke" data-steps="1">
+      <div class="joke-q">
+        <p class="joke-line">"여보~ 배추 <em>반으로 잘라서</em><br>물에 담가 놔~"</p>
+      </div>
+      <figure class="joke-img"><img src="../../../img/ent-media/day01/icebreak-cabbage.jpg" alt="배추를 세로가 아니라 가로로 반 잘라 물에 담가 둔 사진" width="739" height="527"></figure>
+    </section>
+
+    <!-- 1-5. 아이스브레이킹 정리: 프롬프트를 잘 써야 하는 이유 -->
+    <section class="slide" data-steps="0">
+      <p class="eyebrow">이 사진들을 보여 드린 이유</p>
+      <p class="why-big">AI도 <em>말한 그대로</em> 알아듣습니다</p>
+      <p class="why-big why-late" style="margin-top:28px">그래서 <em>프롬프트를 잘 써야</em> 합니다</p>
+    </section>
+
     <!-- 2. 엔터 업계에서 AI를 쓸 수 있는 분야 -->
-    <section class="slide" data-steps="5">
+    <section class="slide" data-steps="1">
       <p class="eyebrow">엔터테인먼트 산업과 AI</p>
       <h2>AI를 쓸 수 있는 분야는<br><em>생각보다 넓습니다</em></h2>
       <div class="areas">
-        <div class="area f" data-f="1"><span class="n">01</span><i class="fa-solid fa-clapperboard"></i><b>콘텐츠<br>기획 · 제작</b></div>
-        <div class="area f" data-f="2"><span class="n">02</span><i class="fa-solid fa-user-tie"></i><b>배우 · 아티스트<br>매니지먼트</b></div>
-        <div class="area f" data-f="3"><span class="n">03</span><i class="fa-solid fa-bullhorn"></i><b>홍보 ·<br>마케팅</b></div>
-        <div class="area f" data-f="4"><span class="n">04</span><i class="fa-solid fa-briefcase"></i><b>경영 ·<br>사무 업무</b></div>
-        <div class="area key f" data-f="5"><span class="n">05</span><i class="fa-solid fa-wand-magic-sparkles"></i><b>생성형 AI<br>콘텐츠 제작</b></div>
+        <div class="area" style="--i:0"><span class="n">01</span><i class="fa-solid fa-clapperboard"></i><b>콘텐츠<br>기획 · 제작</b></div>
+        <div class="area" style="--i:1"><span class="n">02</span><i class="fa-solid fa-user-tie"></i><b>배우 · 아티스트<br>매니지먼트</b></div>
+        <div class="area" style="--i:2"><span class="n">03</span><i class="fa-solid fa-bullhorn"></i><b>홍보 ·<br>마케팅</b></div>
+        <div class="area" style="--i:3"><span class="n">04</span><i class="fa-solid fa-briefcase"></i><b>경영 ·<br>사무 업무</b></div>
+        <div class="area key" style="--i:4"><span class="n">05</span><i class="fa-solid fa-wand-magic-sparkles"></i><b>생성형 AI<br>콘텐츠 제작</b></div>
       </div>
     </section>
 
     <!-- 3. AI 챗봇 사용자 레이스 -->
-    <section class="slide" data-steps="2">
+    <section class="slide race-slide" data-steps="1">
       <p class="eyebrow">지금 AI를 쓰는 사람은 얼마나 될까</p>
       <h2>2년 사이, AI 챗봇을 쓰는 사람이<br><em>억 단위</em>로 늘었습니다</h2>
       <div class="race" id="race">
@@ -326,34 +410,45 @@
           </div>
         </div>
       </div>
-      <p class="caption f" data-f="2">AI는 이제 몇몇 사람만 쓰는 도구가 아닙니다.<br>우리와 함께 일하는 사람들도 <span class="hl">이미 쓰고 있을 가능성이 큽니다.</span></p>
       <p class="cmp-note"><i class="fa-solid fa-circle-info"></i>ChatGPT는 OpenAI 발표 주간 사용자, Gemini는 Alphabet 실적 발표 월간 사용자 기준입니다(2026년 10월까지). Claude는 공식 수치가 없어 외부 추정치이고, 발표 사이의 달은 이어서 그린 근사치입니다.</p>
     </section>
 
     <!-- 3-1. AI가 발전하면 일자리가 사라질까 — 실제 사례 -->
     <section class="slide ask-first" data-steps="4">
-      <p class="eyebrow ask-q is-myth"><span class="ask-label">요즘 자주 듣는 말</span>"AI 때문에 <br>일자리가 <em>줄어들어요!</em>"</p>
+      <p class="eyebrow ask-q is-myth"><span class="ask-label">요즘 자주 듣는 말</span>"AI 때문에 <br>일자리가 <em>줄어들어요!</em>"<span class="ask-sub">어떻게 생각하시나요?</span></p>
       <h2 class="ask-a">AI로 회사가 커지면,<br><em>맡을 사람이 더 필요해지기도</em> 합니다</h2>
       <div class="cases ask-a">
         <div class="case f" data-f="1">
-          <span class="case-where">미국 · 메이요 클리닉 영상의학과</span>
-          <b>"AI가 영상의학 의사를 대신한다"던 예측, 9년 뒤</b>
-          <p>2016년 <span class="nb">AI 석학 제프리 힌턴이</span> 한 말입니다. 그런데 <span class="nb">AI 모델을 250개 넘게</span> 쓰는 이 병원의 <span class="nb">영상의학 의사는</span> <em>약 260명 → 400명 이상</em>으로 늘었습니다. 검사가 빨라지자 검사 자체가 많아졌습니다.</p>
+          <div class="case-mini"><span class="case-where">미국 · 메이요 클리닉 영상의학과</span><b>"AI가 영상의학 의사를 대신한다"던 예측, 9년 뒤</b></div>
+          <div class="case-full">
+            <span class="case-where">미국 · 메이요 클리닉 영상의학과</span>
+            <b>"AI가 영상의학 의사를 대신한다"던 예측, 9년 뒤</b>
+            <p>2016년 <span class="nb">AI 석학 제프리 힌턴이</span> 한 말입니다. 그런데 <span class="nb">AI 모델을 250개 넘게</span> 쓰는 이 병원의 <span class="nb">영상의학 의사는</span> <em>약 260명 → 400명 이상</em>으로 늘었습니다. 검사가 빨라지자 검사 자체가 많아졌습니다.</p>
+          </div>
         </div>
         <div class="case f" data-f="2">
-          <span class="case-where">미국 · IBM</span>
-          <b>인사 업무를 AI에 맡긴 뒤</b>
-          <p>인사팀 수백 명이 하던 일을 <span class="nb">AI가 맡았습니다.</span> 그 대신 <span class="nb">개발 · 영업 인력을</span> 더 뽑아 <em>전체 직원 수는 오히려 늘었다</em>고 <span class="nb">CEO가 밝혔습니다(2025년).</span></p>
+          <div class="case-mini"><span class="case-where">미국 · IBM</span><b>인사 업무를 AI에 맡긴 뒤</b></div>
+          <div class="case-full">
+            <span class="case-where">미국 · IBM</span>
+            <b>인사 업무를 AI에 맡긴 뒤</b>
+            <p>인사팀 수백 명이 하던 일을 <span class="nb">AI가 맡았습니다.</span> 그 대신 <span class="nb">개발 · 영업 인력을</span> 더 뽑아 <em>전체 직원 수는 오히려 늘었다</em>고 <span class="nb">CEO가 밝혔습니다(2025년).</span></p>
+          </div>
         </div>
         <div class="case f" data-f="3">
-          <span class="case-where">스웨덴 · 클라르나(결제 서비스)</span>
-          <b>상담원 700명 몫을 AI로 바꿨다가</b>
-          <p>2024년 "AI가 상담원 <span class="nb">700명 일을 한다"며</span> 채용을 멈췄습니다.<br><span class="nb">상담 품질이</span> 떨어지자 2025년 <em>다시 <span class="nb">사람 상담원을 뽑기</span></em> 시작했습니다.</p>
+          <div class="case-mini"><span class="case-where">스웨덴 · 클라르나(결제 서비스)</span><b>상담원 700명 몫을 AI로 바꿨다가</b></div>
+          <div class="case-full">
+            <span class="case-where">스웨덴 · 클라르나(결제 서비스)</span>
+            <b>상담원 700명 몫을 AI로 바꿨다가</b>
+            <p>2024년 "AI가 상담원 <span class="nb">700명 일을 한다"며</span> 채용을 멈췄습니다.<br><span class="nb">상담 품질이</span> 떨어지자 2025년 <em>다시 <span class="nb">사람 상담원을 뽑기</span></em> 시작했습니다.</p>
+          </div>
         </div>
         <div class="case f" data-f="4">
-          <span class="case-where">국내 · 현대차 · HD현대 · KT</span>
-          <b>AI를 쓸 줄 아는 사람을 찾습니다</b>
-          <p>2026년 채용에 <span class="nb">'AI 활용 능력' 평가를</span> 넣었습니다.<br>AI 능력을 요구하는 <span class="nb">신입 공고의 비율은</span> <em>1년 새 <span class="nb">약 80% 늘었습니다.</span></em></p>
+          <div class="case-mini"><span class="case-where">국내 · 현대차 · HD현대 · KT</span><b>AI를 쓸 줄 아는 사람을 찾습니다</b></div>
+          <div class="case-full">
+            <span class="case-where">국내 · 현대차 · HD현대 · KT</span>
+            <b>AI를 쓸 줄 아는 사람을 찾습니다</b>
+            <p>2026년 채용에 <span class="nb">'AI 활용 능력' 평가를</span> 넣었습니다.<br>AI 능력을 요구하는 <span class="nb">신입 공고의 비율은</span> <em>1년 새 <span class="nb">약 80% 늘었습니다.</span></em></p>
+          </div>
         </div>
       </div>
       <p class="cmp-note ask-a"><i class="fa-solid fa-circle-info"></i>뉴욕타임스 · 블룸버그 · 월스트리트저널 · 국내 언론 보도 기준(2025~2026). 모든 직종에서 사람이 늘어난 것은 아닙니다.</p>
@@ -457,7 +552,6 @@
 
     <!-- 4. 같은 질문, 다른 답 -->
     <section class="slide" data-steps="3">
-      <span class="demo-chip"><i class="fa-solid fa-display"></i> 시연</span>
       <p class="eyebrow">질문 하나로 시작해 보기</p>
       <h2>같은 질문을 두 번 하면,<br>답도 <em>똑같이</em> 나올까요?</h2>
       <div class="chat">
@@ -485,7 +579,7 @@
     <!-- 6. AI · 생성형 AI · LLM -->
     <section class="slide" data-steps="3">
       <p class="eyebrow">먼저, 이름부터 정리하기</p>
-      <h2>요즘 말하는 AI는 대부분<br><em>"만들어 내는 AI"</em>입니다</h2>
+      <h2>요즘 말하는 AI는 대부분<br><em>생성형 AI</em>입니다</h2>
       <div class="nest">
         <div class="svg-stage">
           <svg viewBox="0 0 560 420" role="img" aria-label="가장 큰 원 인공지능 안에 생성형 AI가 있고, 그 안에 글을 다루는 LLM이 있습니다.">
@@ -513,12 +607,12 @@
     <!-- 7. 다음 말 맞히기 -->
     <section class="slide" data-steps="3">
       <p class="eyebrow">LLM은 어떻게 답을 만들까</p>
-      <h2>AI는 <em>다음에 올 말</em>을<br>계속 이어 붙입니다</h2>
+      <h2>AI는 다음에 올 말을<br><em>확률</em>로 골라 이어 붙입니다</h2>
       <div class="predict">
         <p class="predict-q">이번 드라마는 공개 첫 주에 <span class="blank">&nbsp;?&nbsp;</span></p>
-        <div class="predict-row top f" data-f="1"><span class="w">큰 화제를</span><span class="track"><i style="--p:62%"></i></span><span class="p">높음</span></div>
-        <div class="predict-row f" data-f="1"><span class="w">많은 관심을</span><span class="track"><i style="--p:28%"></i></span><span class="p">중간</span></div>
-        <div class="predict-row f" data-f="1"><span class="w">조용히</span><span class="track"><i style="--p:7%"></i></span><span class="p">낮음</span></div>
+        <div class="predict-row top"><span class="w">큰 화제를</span><span class="track f" data-f="1"><i style="--p:62%"></i></span><span class="p f" data-f="1">높음</span></div>
+        <div class="predict-row"><span class="w">많은 관심을</span><span class="track f" data-f="1"><i style="--p:28%"></i></span><span class="p f" data-f="1">중간</span></div>
+        <div class="predict-row"><span class="w">조용히</span><span class="track f" data-f="1"><i style="--p:7%"></i></span><span class="p f" data-f="1">낮음</span></div>
         <p class="predict-note f" data-f="1">개념을 보여 주는 그림이며, 실제 확률 값이 아닙니다.</p>
       </div>
       <p class="caption f" data-f="2">수많은 글을 읽으며 <b>"이 말 다음엔 보통 이 말이 온다"</b>를 익혔고,<br>그렇게 익힌 대로 한 조각씩 답을 이어 갑니다.</p>
@@ -579,18 +673,25 @@
     <section class="slide" data-steps="3">
       <p class="eyebrow">할루시네이션 · 그럴듯하게 틀리기</p>
       <h2>AI는 모르는 것도<br><em>아는 것처럼</em> 말할 수 있습니다</h2>
-      <div class="chat">
-        <div class="bubble q f" data-f="1"><small>질문</small>신인 배우 한서윤의 대표작을 알려 줘.</div>
-        <div class="bubble a f" data-f="2"><small>AI의 답 (설명을 위해 만든 예시)</small>한서윤은 <span class="bad">2023년 드라마 「여름의 끝에서」</span>로 데뷔해, <span class="bad">영화 「푸른 새벽」</span>에서 주연을 맡으며 주목받았습니다.</div>
+      <div class="hallu-two">
+        <div class="chat">
+          <div class="bubble q f" data-f="1"><small>질문</small>신인 배우 한서윤의 대표작을 알려 줘.</div>
+          <div class="bubble a f" data-f="2"><small>AI의 답 (설명을 위해 만든 예시)</small>한서윤은 <span class="bad">2023년 드라마 「여름의 끝에서」</span>로 데뷔해, <span class="bad">영화 「푸른 새벽」</span>에서 주연을 맡으며 주목받았습니다.</div>
+        </div>
+        <div class="chat">
+          <div class="bubble q f" data-f="1"><small>질문</small>이순신 장군의 아내에 대해 이야기해 줘.</div>
+          <div class="bubble a f" data-f="2"><small>AI의 답 (설명을 위해 만든 예시)</small>이순신 장군의 아내는 <span class="bad">유성룡의 누이 유씨</span>입니다. <span class="bad">임진왜란 때 직접 군량을 모아</span> 한산도 대첩을 뒷바라지한 것으로 유명합니다.</div>
+        </div>
       </div>
       <p class="check-line f" data-f="3"><em>사람 이름 · 날짜 · 숫자 · 출처</em>는<br>특히 그대로 믿지 말고 확인해야 합니다</p>
-      <p class="caption f" data-f="3" style="margin-top:14px">요즘 AI는 이런 실수가 많이 줄었지만, 완전히 사라지지는 않았습니다.<br>한서윤은 설명을 위해 지어낸 가상 인물입니다.</p>
+      <p class="caption f" data-f="3" style="margin-top:14px">요즘 AI는 이런 실수가 많이 줄었지만, 완전히 사라지지는 않았습니다.<br>한서윤은 지어낸 가상 인물이고, 이순신 장군의 실제 부인은 <span class="nb">보성 군수 방진의 딸</span> 방씨입니다.</p>
     </section>
 
     <!-- 12. RAG -->
     <section class="slide" data-steps="4">
       <p class="eyebrow">RAG · 검색 증강 생성</p>
       <h2>기억으로 답하지 말고,<br><em>자료를 찾아본 뒤</em> 답하게 합니다</h2>
+      <p class="rag-abbr"><span><b>R</b>etrieval <small>검색</small></span><span><b>A</b>ugmented <small>증강된</small></span><span><b>G</b>eneration <small>생성</small></span></p>
       <div class="rag-flow">
         <div class="rag-step f" data-f="1"><i class="fa-regular fa-circle-question"></i><b>질문</b><span>이번 분기 OTT 드라마<br>흥행작 흐름 정리해 줘</span></div>
         <div class="rag-step key f" data-f="2"><i class="fa-solid fa-magnifying-glass"></i><b>자료 찾기</b><span>웹 검색 · 내가 올린<br>보고서 · 회사 문서</span></div>
@@ -616,6 +717,7 @@
             <li>기획</li>
             <li>글쓰기</li>
             <li class="star">이미지 생성</li>
+            <li>닷(dot) · PC 일까지 맡는 비서</li>
           </ul>
         </div>
         <div class="aipick f" data-f="2">
@@ -630,8 +732,7 @@
         <div class="aipick f" data-f="3">
           <div class="aipick-head"><span class="tile"><img class="logo" src="../../../img/common/logos/googlegemini.svg" alt=""></span><b>Gemini</b></div>
           <ul class="aipick-list">
-            <li>다양한 도구를 한 곳에서</li>
-            <li>Google 문서 · Drive와 바로 이어짐</li>
+            <li>Google 친화적 · 문서 · Drive · Gmail과 바로 이어짐</li>
             <li>영상 도구 Google Flow 포함</li>
             <li>무료로 써 볼 수 있는 기능이 많음</li>
           </ul>
@@ -642,7 +743,7 @@
 
     <!-- 14. 회사에서 쓸 때 볼 것 -->
     <section class="slide" data-steps="3">
-      <p class="eyebrow">대표님이 결정할 부분</p>
+      <p class="eyebrow">회사에 들일 때</p>
       <h2>회사에서 쓰려면<br><em>성능 말고도</em> 봐야 할 것이 있습니다</h2>
       <div class="trio-cards">
         <div class="card f" data-f="1"><b><i class="fa-solid fa-won-sign"></i>비용</b><p>개인 유료 요금제는 셋 다 월 $20 안팎입니다. 여러 명이 쓰면 팀 · 회사용 요금제를 따로 알아봐야 합니다.</p></div>
@@ -656,16 +757,16 @@
     <section class="slide ask-first" data-steps="4">
       <p class="eyebrow ask-q">"너는 ○○ 전문가야"는<br>아직 필요할까?</p>
       <h2 class="ask-a">역할을 주기보다,<br><em>누가 말하고 누가 듣는지</em> 알려 주는 게 더 잘 통합니다</h2>
-      <div class="compare2 ask-a">
+      <div class="compare2 role-cmp ask-a">
         <div class="card old f" data-f="2">
           <h3><i class="fa-solid fa-masks-theater"></i> 예전에 많이 쓰던 방식</h3>
           <p>AI에게 역할을 씌워야 답이 좋아진다고 알려졌습니다.</p>
-          <div class="say">"너는 10년 차 드라마 기획 전문가야. 이 작품 줄거리를 평가해 줘."</div>
+          <div class="say">"너는 10년 차 드라마 기획 전문가야.<br>이 작품 줄거리를 평가해 줘."</div>
         </div>
         <div class="card mint f" data-f="3">
           <h3><i class="fa-solid fa-people-arrows"></i> 지금 더 잘 통하는 방식</h3>
           <p>설명하는 나와, 결과를 받아 볼 사람의 입장을 알려 주는 방식입니다.</p>
-          <div class="say">"나는 드라마 제작사 대표야. 이 작품 줄거리를 투자사 임원에게 설명해야 하는데, 그분은 제작 용어를 잘 몰라."</div>
+          <div class="say">"나는 드라마 제작사 대표야. 이 작품 줄거리를 투자사 임원에게<br>설명해야 하는데, 그분은 제작 용어를 잘 몰라."</div>
         </div>
       </div>
       <p class="caption ask-a f" data-f="4">요즘 AI는 역할 한 줄이 없어도 충분히 잘 답합니다.<br>대신 <span class="hl">듣는 사람이 누구인지</span>에 따라 말투 · 깊이 · 예시가 확 달라집니다.</p>
@@ -679,9 +780,9 @@
         <article class="process-card f" data-f="1"><small>01</small><i class="fa-solid fa-bullseye"></i><h3>목적</h3><p>무엇에 쓸<br>결과인가</p><span class="ex">투자 회의 전 검토 자료</span></article>
         <article class="process-card f" data-f="2"><small>02</small><i class="fa-solid fa-user-group"></i><h3>듣는 사람</h3><p>누가 읽고<br>무엇을 아는가</p><span class="ex">제작 용어를 모르는 투자사 임원</span></article>
         <article class="process-card f" data-f="3"><small>03</small><i class="fa-solid fa-folder-open"></i><h3>자료 · 조건</h3><p>쓸 자료와<br>지킬 것</p><span class="ex">원작 줄거리 첨부, 숫자는 지어내지 않기</span></article>
-        <article class="process-card final f" data-f="4"><small>04</small><i class="fa-solid fa-table-list"></i><h3>결과 형태</h3><p>어떤 모양으로<br>받을 것인가</p><span class="ex">장점 · 위험 3개씩 표로, 한 장 분량</span></article>
+        <article class="process-card final f" data-f="4"><small>04</small><i class="fa-solid fa-table-list"></i><h3>결과 형태</h3><p>어떤 모양으로<br>받을 것인가</p><span class="ex">장점 · 위험 3개씩 표로,<br>한 장 분량</span></article>
       </div>
-      <div class="return-path f" data-f="4"><i class="fa-solid fa-arrow-rotate-left"></i> 첫 답이 마지막 답은 아닙니다. 받은 뒤에 고칠 점을 이어서 말하면 됩니다</div>
+      <div class="return-path f" data-f="4"><i class="fa-solid fa-arrow-rotate-left"></i> 첫 답에서 끝내지 말고, 고칠 점을 이어서 말하며 다듬어야 합니다</div>
     </section>
 
     <!-- 17. 생각을 보여 달라는 세 문장 -->
@@ -697,7 +798,6 @@
 
     <!-- 18. 시연 프롬프트 -->
     <section class="slide" data-steps="2">
-      <span class="demo-chip"><i class="fa-solid fa-display"></i> 시연</span>
       <p class="eyebrow">지금까지 배운 것을 한 요청에 담으면</p>
       <h2>웹소설 원작, <em>드라마로 만들어도 될까?</em></h2>
       <div class="demo f" data-f="1"><span class="t">나는 드라마 제작사 대표야. 웹소설 원작을 드라마로 만들지 검토하고 있어.</span>
@@ -711,7 +811,6 @@
 
     <!-- 19. 이어서 고치기 -->
     <section class="slide" data-steps="3">
-      <span class="demo-chip"><i class="fa-solid fa-display"></i> 시연</span>
       <p class="eyebrow">첫 답을 받은 다음</p>
       <h2>대화를 이어 가며<br><em>원하는 답에 가까이</em> 갑니다</h2>
       <div class="follow">

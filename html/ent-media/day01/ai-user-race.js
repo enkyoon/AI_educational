@@ -20,6 +20,15 @@
     { name: 'Gemini',  color: '#4f8ff7', anchors: [[0,40],[5,70],[9,90],[14,350],[16,400],[18,450],[20,650],[23,750],[29,950],[32,1000],[33,1000]] },
     { name: 'Claude',  color: '#f2784b', anchors: [[0,5],[5,10],[11,18],[17,30],[23,45],[26,80],[29,110],[33,160]] }
   ];
+  // 큰 업데이트(버전이 바뀐 시점) — [월 순번, 이름]. 2026-12-04 웹 확인 기준
+  //   ChatGPT: GPT-4o 2024.05 · o1 2024.09 · GPT-5 2025.08 · GPT-5.5 2026.04
+  //   Gemini : Gemini 2.0 2024.12 · 2.5 2025.03 · 3 2025.11 · 3.5 2026.05
+  //   Claude : Claude 3 2024.03 · 3.5 2024.06 · 4 2025.05 · 5 2026.06
+  var EVENTS = {
+    ChatGPT: [[4, 'GPT-4o'], [8, 'o1'], [19, 'GPT-5'], [27, 'GPT-5.5']],
+    Gemini:  [[11, 'Gemini 2.0'], [14, 'Gemini 2.5'], [22, 'Gemini 3'], [28, 'Gemini 3.5']],
+    Claude:  [[2, 'Claude 3'], [5, 'Claude 3.5'], [16, 'Claude 4'], [29, 'Claude 5']]
+  };
   var N = 34;               // 2024.01 ~ 2026.10 (마지막 공식 발표 시점)
   var FORECAST_FROM = N;    // 점선 구간 없음 (전부 발표 · 보도 수치)
   var MS_PER_MONTH = 762;   // 전체 약 27초 (457ms의 0.6배속)
@@ -58,7 +67,7 @@
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     if (!W || !H) return;
-    M = { t: 16, r: Math.max(240, W * 0.2), b: 40, l: 64 };
+    M = { t: 16, r: 20, b: 40, l: 168 };   // 아래 타임라인 막대와 x 위치를 맞춤 (왼쪽 20+42+18+70+18, 오른쪽 20). 이름 · 수치는 오른쪽 바깥으로 나감
     iw = W - M.l - M.r; ih = H - M.t - M.b;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     render();
@@ -117,6 +126,20 @@
       }
       var val = valAt(s, t);
       labels.push({ s: s, v: val, x: xs(t), y: ys(val) });
+    });
+
+    // 큰 업데이트 표시: 레이스가 그 달을 지나면 나타남 (막 지난 것은 크게 빛남)
+    SERIES.forEach(function (s) {
+      (EVENTS[s.name] || []).forEach(function (e, j) {
+        if (t < e[0]) return;
+        var ex = xs(e[0]), ey = ys(s.values[e[0]]);
+        var fresh = Math.max(0, 1 - (t - e[0]) / 2);
+        var below = s.name === 'Gemini';
+        var ty = below ? ey + 26 : ey - 16;
+        out += '<circle cx="' + ex + '" cy="' + ey + '" r="' + (6 + fresh * 8) + '" fill="none" stroke="' + s.color + '" stroke-width="2" opacity="' + (0.5 + fresh * 0.5) + '"/>';
+        out += '<circle cx="' + ex + '" cy="' + ey + '" r="3.5" fill="#050d0b" stroke="' + s.color + '" stroke-width="2"/>';
+        out += '<text class="race-ev" x="' + ex + '" y="' + ty + '" text-anchor="middle" fill="' + s.color + '" opacity="' + (0.7 + fresh * 0.3) + '">' + e[1] + '</text>';
+      });
     });
 
     // 끝점 + 라벨 (겹침 방지)
