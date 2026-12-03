@@ -14,6 +14,7 @@
 | `html/ai-office/` | AI 오피스실무 | `MD/skills/ai-office.md` |
 | `html/ai-content/` | AI 스마트스튜디오 | `MD/skills/ai-content.md` |
 | `html/math-academy/` | 수학학원 AI 활용 특강 | `MD/skills/math-academy.md` |
+| `html/ent-media/` | 엔터테인먼트 AI 활용 특강 | `MD/skills/ent-media.md` |
 | `html/intro/`, `index.html`, `css/`, `js/` | 공통 | 과목 파일 없음 (`MD/skill.md`만) |
 
 3. **커리큘럼을 새로 기획할 때**는 `MD/curriculum-planning.md`도 읽습니다.

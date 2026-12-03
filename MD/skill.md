@@ -39,6 +39,7 @@
 | AI 오피스실무 (내부 이름 "AI 실무활용") | `ai-office` | blue | Gemini + Google Workspace | 엑셀 대신 Google 시트. NotebookLM은 "Gemini Notebook"으로 표기. Gem은 "스킬"로 표기. 활성 day01v2~08v2(지금 수업 중). **v3(day01v3~08v3)는 홈 "테스트" 구역에서만 공개(2026-11-18)** |
 | AI 스마트스튜디오 (내부 이름 "AI 콘텐츠제작") | `ai-content` | pink | Gemini · Flow · CapCut 등 | 콘텐츠 제작만. 실무 내용 넣지 않음 |
 | 수학학원 AI 활용 특강 | `math-academy` | teal | Claude | 5회차 특강. 교시 라벨 · 휴식 구분선 쓰지 않음. 홈의 **특강** 목록 01. 지금은 진행 중인 수업이 없고 "이런 수업도 있다" 소개용으로 노출(숨기지 않음, 명단 시트는 신경 쓰지 않음) |
+| 엔터테인먼트 AI 활용 특강 | `ent-media` | 민트(발표 화면) | ChatGPT · Gemini · Claude · Flow · Higgsfield (시연) | 4회차 기업 출강 특강, **발표 화면형**(intro의 deck.css · deck.js, 로그인 · DAY 내비 없음). 홈 **특강** 목록 02. DAY 01만 제작, 02~04는 "준비 중" 카드 |
 
 - 오리엔테이션 페이지: `html/intro/index.html` (메인 헤더 링크).
 - 오리엔테이션은 다른 강사도 사용하는 공통 자료이므로 표지에 특정 강사의 사진·이름·소개 버튼을 넣지 않는다. 오리엔테이션 안의 개인 강사 소개 팝업도 두지 않는다. 메인 허브의 강사 소개와는 별개다.
@@ -61,6 +62,7 @@
 | AI 오피스실무 | `html/ai-office/` | `MD/skills/ai-office.md` |
 | AI 스마트스튜디오 | `html/ai-content/` | `MD/skills/ai-content.md` |
 | 수학학원 AI 활용 특강 | `html/math-academy/` | `MD/skills/math-academy.md` |
+| 엔터테인먼트 AI 활용 특강 | `html/ent-media/` | `MD/skills/ent-media.md` |
 
 - AI 에이전트 오리엔테이션 AI 도구별 차이(2026-11-23, 사용자 요청): 9번 도구 다음에 3장(16장). ① 연결 · 글쓰기 · 이미지 ② 파일 정리 · 사용 한도 · 비용 비교표(`.cmp`) ③ 나에게 맞는 AI 고르기(`.picks`). 칸마다 "좋아요 · 가장 깊음" 같은 평가 대신 **굵은 한 줄 특징 + 그 이유 한두 문장**으로 쓴다. 요금 · 무료 범위 · MCP 연결 조건은 자주 바뀌므로 "2026년 11월 기준 · 결제 전 공식 페이지 확인" 문구를 유지하고, 과정을 열 때마다 다시 확인한다.
 - 오리엔테이션(`html/intro/`) · 메인 허브(`index.html`)는 과목 파일 없이 이 문서만 따른다.

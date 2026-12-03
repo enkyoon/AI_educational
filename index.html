@@ -576,6 +576,10 @@
       transition: color 0.2s, transform 0.2s;
     }
     .day-link:hover .day-link__arrow { color: #fff; transform: translateX(3px); }
+    /* 아직 만들지 않은 회차 (링크 없음) */
+    .day-link.is-soon { opacity: 0.55; cursor: default; }
+    .day-link.is-soon:hover { background: rgba(255, 255, 255, 0.03); border-color: var(--line); transform: none; }
+    .day-link__soon { flex-shrink: 0; margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--fg-3); white-space: nowrap; }
     /* 모바일: 배지를 제목 위로 올려 제목이 한 줄 폭을 다 쓰게 */
     @media (max-width: 639px) {
       .day-link { flex-wrap: wrap; gap: 10px 12px; }
@@ -1547,6 +1551,56 @@
                   </span>
                   <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
                 </a></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 특강 2: 엔터테인먼트 AI 활용 특강 (발표 화면형 · 회차를 누르면 슬라이드로 열림) -->
+          <div id="box-ent-media" class="subject-box reveal">
+            <button type="button" class="subject-head" onclick="toggleSubject('ent-media')" aria-expanded="false" aria-controls="panel-ent-media">
+              <span class="subject-num">02</span>
+              <span class="subject-icon" style="--icon-bg:linear-gradient(135deg,#f43f5e,#a855f7);--icon-glow:rgba(244,63,94,.55)"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i></span>
+              <span class="subject-text">
+                <span class="subject-title">엔터테인먼트 AI 활용 특강</span>
+                <span class="subject-desc">미디어·엔터 업계를 위한 시연 중심 특강 — AI의 원리·기획·이미지·영상까지</span>
+              </span>
+              <span class="subject-meta">4개 강의</span>
+              <i class="fa-solid fa-chevron-down subject-chevron" aria-hidden="true"></i>
+            </button>
+            <div id="panel-ent-media" class="subject-panel" hidden>
+              <ol class="day-list">
+                <li><a href="html/ent-media/day01/index.html" class="day-link">
+                  <span class="day-link__day">DAY 01</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI는 어떻게 생각하고, 어디까지 할 수 있을까</span>
+                    <span class="day-link__desc">LLM의 원리 · 토큰 · 컨텍스트 윈도우 · 할루시네이션 · RAG를 짚고, 같은 요청을 세 AI에 넣어 비교하기</span>
+                  </span>
+                  <i class="fa-solid fa-arrow-right day-link__arrow" aria-hidden="true"></i>
+                </a></li>
+                <li><div class="day-link is-soon" aria-disabled="true">
+                  <span class="day-link__day">DAY 02</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI로 자료 조사하고 콘텐츠 기획하기</span>
+                    <span class="day-link__desc">출처가 붙는 조사와 트렌드 정리, 아이디어를 기획안으로 키우는 과정을 시연으로 보기</span>
+                  </span>
+                  <span class="day-link__soon">준비 중</span>
+                </div></li>
+                <li><div class="day-link is-soon" aria-disabled="true">
+                  <span class="day-link__day">DAY 03</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">AI 이미지, 어디까지 만들 수 있을까</span>
+                    <span class="day-link__desc">프롬프트 구조로 첫 이미지를 만들고, 구도·각도 키워드로 레퍼런스를 넓혀 보기</span>
+                  </span>
+                  <span class="day-link__soon">준비 중</span>
+                </div></li>
+                <li><div class="day-link is-soon" aria-disabled="true">
+                  <span class="day-link__day">DAY 04</span>
+                  <span class="day-link__body">
+                    <span class="day-link__title">이미지를 영상으로 — AI 영상 제작과 활용</span>
+                    <span class="day-link__desc">이미지에서 영상 만들기, 느낌을 설명하는 요청, 도구별 비용과 권리 문제 짚기</span>
+                  </span>
+                  <span class="day-link__soon">준비 중</span>
+                </div></li>
               </ol>
             </div>
           </div>
