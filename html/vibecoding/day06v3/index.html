@@ -103,11 +103,11 @@
     <nav class="toc">
       <p class="toc-group">PART A · 회원이 음료 주문하기</p>
       <a href="#sec-overview" class="toc-link">1. 수업 구성</a>
-      <a href="#sec-flow" class="toc-link">2. 오늘 할 일 · 결제는 왜 안 하나</a>
-      <a href="#sec-order-data" class="toc-link">3. 주문 데이터는 어떻게 생겼나</a>
+      <a href="#sec-flow" class="toc-link">2. 오늘 할 일 · 결제는 왜 하지 않을까?</a>
+      <a href="#sec-order-data" class="toc-link">3. 주문 데이터는 어떻게 생겼을까?</a>
       <a href="#sec-step-01" class="toc-link">4. STEP 01. orders 표 · 접근 규칙</a>
       <a href="#sec-step-02" class="toc-link">5. STEP 02. 장바구니</a>
-      <a href="#sec-step-03" class="toc-link">6. STEP 03. 주문하기 → 완료 화면</a>
+      <a href="#sec-step-03" class="toc-link">6. STEP 03. 주문하고 완료 화면 보기</a>
       <a href="#sec-step-04" class="toc-link">7. STEP 04. Supabase에서 확인하기</a>
       <p class="toc-group">PART B · 최종 프로젝트 시작</p>
       <a href="#sec-topic" class="toc-link">8. 범위 정하기 · 주제 고르기</a>
@@ -129,7 +129,7 @@
         <section class="doc-hero">
           <p class="doc-eyebrow"><span>DAY 06</span><span>바이브코딩 · 주문 · 최종 프로젝트</span></p>
           <h1>회원이 음료 주문하기 · 최종 프로젝트 시작</h1>
-          <p class="doc-lead">앞에서는 MELLOW BEAN에 장바구니와 주문을 붙이고, 로그인한 회원의 주문이 Supabase에 정확히 들어왔는지 확인합니다. 뒤에서는 하네스와 엔진을 이해하고, 짧은 CLAUDE.md 하나로 각자의 최종 프로젝트를 시작합니다.</p>
+          <p class="doc-lead">1교시에는 MELLOW BEAN에 장바구니와 주문 기능을 붙이고, 로그인한 회원의 주문이 Supabase에 제대로 들어왔는지 확인합니다. 2교시에는 하네스와 엔진이 무엇인지 알아본 뒤, 짧은 CLAUDE.md를 써서 각자 최종 프로젝트를 시작합니다.</p>
         </section>
 
         <!-- SECTION 1 -->
@@ -142,7 +142,7 @@
             </div>
             <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-6">
               <span class="text-xs font-semibold text-slate-400 block mb-2">수업방식</span>
-              <p class="text-slate-800 font-semibold text-base leading-relaxed">MELLOW BEAN 주문 기능 → 최종 프로젝트 주제 · CLAUDE.md · 첫 화면</p>
+              <p class="text-slate-800 font-semibold text-base leading-relaxed">1교시 MELLOW BEAN 주문 기능 / 2교시 최종 프로젝트 주제 · CLAUDE.md · 첫 화면</p>
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -159,38 +159,38 @@
 
         <!-- SECTION 2 -->
         <section id="sec-flow">
-          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>오늘 할 일 · 결제는 왜 안 하나</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>오늘 할 일 · 결제는 왜 하지 않을까?</span></h2>
 
           <h3 class="text-base font-bold text-slate-900 mb-4">오늘 만드는 주문 흐름</h3>
           <div class="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3 mb-8 text-sm font-semibold text-slate-800">
-            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">메뉴에서 [담기]</div>
-            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">장바구니에서 수량 · 합계</div>
-            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">[주문하기]</div>
-            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">주문 완료 화면</div>
-            <div class="p-4 bg-indigo-600 text-white rounded-xl text-center flex items-center justify-center min-h-[3.5rem] font-bold">Supabase orders 표에 한 줄</div>
+            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">메뉴에서 [담기] 누르기</div>
+            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">장바구니에서 수량 · 합계 확인</div>
+            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">[주문하기] 누르기</div>
+            <div class="p-4 bg-white rounded-xl border border-indigo-100 text-center flex items-center justify-center min-h-[3.5rem]">주문 완료 화면 보기</div>
+            <div class="p-4 bg-indigo-600 text-white rounded-xl text-center flex items-center justify-center min-h-[3.5rem] font-bold">Supabase orders 표에 한 줄 저장</div>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-6">
             <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-info text-amber-600" aria-hidden="true"></i> 결제는 하지 않습니다</h3>
             <p class="text-sm text-amber-950 leading-relaxed mb-2">실제 결제에는 결제 대행사(PG) 계약, 사업자 정보, 결제가 정말 됐는지 확인하는 서버가 필요합니다. 오늘의 목표는 <strong>"주문 정보가 서버에 정확히 도착했는가"</strong>까지입니다.</p>
-            <p class="text-sm text-amber-950 leading-relaxed">관심이 있다면 토스페이먼츠 같은 결제 서비스의 <strong>테스트 키</strong>로 결제 화면을 연습해 볼 수는 있습니다(혼자 해 보기). 사업자 없이 실제 결제는 받을 수 없습니다.</p>
+            <p class="text-sm text-amber-950 leading-relaxed">관심이 있다면 토스페이먼츠 같은 결제 서비스의 <strong>테스트 키</strong>로 결제 화면을 혼자 연습해 볼 수 있습니다. 다만 사업자 등록 없이 실제 결제를 받을 수는 없습니다.</p>
           </div>
-          <p class="text-sm text-slate-600"><strong>준비물</strong> — DAY 05 프로젝트(로그인이 되는 상태). 없다면 <a href="../day05v3/index.html#sec-step-02-03" class="text-indigo-600 underline underline-offset-2">DAY 05의 이메일 로그인 프롬프트</a>부터 진행하세요.</p>
+          <p class="text-sm text-slate-600"><strong>준비물</strong> — DAY 05에서 로그인까지 만든 MELLOW BEAN 폴더가 필요합니다. 없다면 <a href="../day05v3/index.html#sec-step-02-03" class="text-indigo-600 underline underline-offset-2">DAY 05의 이메일 로그인 프롬프트</a>부터 해 주세요.</p>
         </section>
 
         <!-- SECTION 3 -->
         <section id="sec-order-data">
-          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>주문 데이터는 어떻게 생겼나</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>주문 데이터는 어떻게 생겼을까?</span></h2>
 
-          <p class="text-sm text-slate-600 mb-6">카페 계산대의 종이 주문서를 떠올려 보세요. <strong>누가 · 무엇을 몇 개 · 합계 · 요청사항 · 언제 · 지금 상태</strong>가 적혀 있습니다. 이것을 표의 칸(Column)으로 옮깁니다.</p>
+          <p class="text-sm text-slate-600 mb-6">카페 계산대의 종이 주문서를 떠올려 보세요. <strong>누가 · 무엇을 몇 개 · 합계 · 요청사항 · 언제 · 지금 상태</strong>가 적혀 있습니다. 이 내용을 표의 칸(Column)으로 하나씩 옮겨 보겠습니다.</p>
 
           <div class="overflow-x-auto mb-8">
             <table class="w-full text-sm border-collapse min-w-[560px]">
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">Column</th><th class="p-3 border border-slate-200 font-bold text-slate-700">예</th><th class="p-3 border border-slate-200 font-bold text-slate-700">뜻</th></tr></thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">id</td><td class="p-3 border border-slate-200">12</td><td class="p-3 border border-slate-200">주문 번호 (자동)</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">user_id</td><td class="p-3 border border-slate-200">회원 번호</td><td class="p-3 border border-slate-200">누가 — 로그인한 회원 (DAY 05의 User UID)</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">items</td><td class="p-3 border border-slate-200"><code>[{"name":"Cream Latte","price":6500,"qty":2}]</code></td><td class="p-3 border border-slate-200">무엇을 몇 개 — 목록을 한 칸에</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">user_id</td><td class="p-3 border border-slate-200">회원 번호</td><td class="p-3 border border-slate-200">누가 주문했나 — Authentication → Users에 보이는 회원 번호(User UID)</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">items</td><td class="p-3 border border-slate-200"><code>[{"name":"Cream Latte","price":6500,"qty":2}]</code></td><td class="p-3 border border-slate-200">무엇을 몇 개 주문했나 — 여러 메뉴를 한 칸에 목록으로</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">total_price</td><td class="p-3 border border-slate-200">13000</td><td class="p-3 border border-slate-200">합계</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">request</td><td class="p-3 border border-slate-200">얼음 적게</td><td class="p-3 border border-slate-200">요청사항 (비어도 됨)</td></tr>
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">status</td><td class="p-3 border border-slate-200">접수</td><td class="p-3 border border-slate-200">상태 — 접수 → 준비 중 → 완료</td></tr>
@@ -199,7 +199,7 @@
             </table>
           </div>
 
-          <h3 class="text-base font-bold text-slate-900 mb-4">누가 무엇을 할 수 있나 — DAY 05에서 말한 권한을 오늘 만듭니다</h3>
+          <h3 class="text-base font-bold text-slate-900 mb-4">누가 무엇을 할 수 있을까? — DAY 05에서 배운 권한을 오늘 직접 만들어 봅니다</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-sm border-collapse min-w-[560px]">
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">누가</th><th class="p-3 border border-slate-200 font-bold text-slate-700">내 주문 넣기</th><th class="p-3 border border-slate-200 font-bold text-slate-700">내 주문 보기</th><th class="p-3 border border-slate-200 font-bold text-slate-700">남의 주문 보기</th><th class="p-3 border border-slate-200 font-bold text-slate-700">고치기 · 지우기</th></tr></thead>
@@ -225,15 +225,15 @@ Column : id(자동 번호), user_id(주문한 회원, Supabase 회원 번호), i
 menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규칙을 만드는지 쉽게 먼저 설명해줘.</textarea></div>
 
           <ol class="text-sm text-slate-700 leading-relaxed space-y-2 my-6 list-decimal pl-5">
-            <li>AI의 설명을 읽고, 위 권한 표와 같은지 확인합니다.</li>
-            <li>SQL을 복사해 Supabase → <b>SQL Editor</b> → <b>New query</b>에 붙여 넣고 <b>Run</b>을 누릅니다.</li>
-            <li><b>Table Editor</b>에서 빈 <code>orders</code> 표가 생겼는지 봅니다.</li>
+            <li>Claude Code의 설명을 읽고, 위 권한 표와 같은지 확인합니다.</li>
+            <li>SQL을 복사해 크롬의 Supabase → <b>SQL Editor</b> → <b>New query</b>에 붙여 넣고 <b>Run</b>을 누릅니다.</li>
+            <li><b>Table Editor</b>에서 빈 <code>orders</code> 표가 생겼는지 확인합니다.</li>
           </ol>
 
           <details class="group p-4 bg-white border border-slate-200 rounded-xl">
             <summary class="cursor-pointer text-sm font-bold text-slate-900">판단 문제 — 왜 user_id에 웹사이트가 아무 값이나 넣지 못하게 막을까? <span class="text-indigo-600 font-semibold">생각 정리 보기</span></summary>
             <div class="mt-3 text-sm text-slate-700 leading-relaxed">
-              <p>막지 않으면 누군가 다른 회원의 번호를 넣어 <strong>남의 이름으로 주문</strong>할 수 있습니다. 규칙은 "로그인한 사람의 진짜 회원 번호와 같을 때만 넣을 수 있다"로 정해야 합니다. 이 확인은 화면(브라우저)이 아니라 서버(Supabase)가 합니다.</p>
+              <p>막지 않으면 누군가 다른 회원의 번호를 넣어 <strong>남의 이름으로 주문</strong>할 수 있습니다. 그래서 "로그인한 사람의 진짜 회원 번호와 같을 때만 넣을 수 있다"는 규칙이 필요합니다. 이 확인은 Supabase 서버가 맡습니다. 브라우저에서 하는 확인은 누구나 바꿀 수 있기 때문입니다.</p>
             </div>
           </details>
         </section>
@@ -263,23 +263,23 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
           <div class="p-4 bg-white rounded-xl border border-slate-200 my-6">
             <span class="text-xs font-bold text-slate-500 block mb-2">직접 확인하기</span>
             <div class="flex flex-wrap gap-1.5 text-xs text-slate-700">
-              <span class="px-2 py-0.5 bg-slate-50 rounded">□ 담기 세 번 → 수량 · 합계를 내가 계산한 값과 비교</span>
+              <span class="px-2 py-0.5 bg-slate-50 rounded">□ [담기]를 세 번 눌렀을 때 수량 · 합계가 내가 계산한 값과 같은가?</span>
               <span class="px-2 py-0.5 bg-slate-50 rounded">□ [−]로 0이 되면 목록에서 사라지는가?</span>
-              <span class="px-2 py-0.5 bg-slate-50 rounded">□ 로그아웃 상태에서 담기 → 안내가 나오는가?</span>
+              <span class="px-2 py-0.5 bg-slate-50 rounded">□ 로그아웃한 상태에서 [담기]를 누르면 안내가 나오는가?</span>
             </div>
           </div>
 
           <details class="group p-4 bg-white border border-slate-200 rounded-xl">
-            <summary class="cursor-pointer text-sm font-bold text-slate-900">판단 문제 — DAY 03에서 그림자를 안 쓰기로 했는데, 장바구니 창에는? <span class="text-indigo-600 font-semibold">생각 정리 보기</span></summary>
+            <summary class="cursor-pointer text-sm font-bold text-slate-900">판단 문제 — DAY 03에서 그림자를 쓰지 않기로 했는데, 장바구니 창에서도 빼야 할까? <span class="text-indigo-600 font-semibold">생각 정리 보기</span></summary>
             <div class="mt-3 text-sm text-slate-700 leading-relaxed">
-              <p>다른 내용 위에 떠 있는 창은 아래 내용과 구분이 필요하므로, <strong>이유 있는 그림자 하나</strong>는 괜찮습니다. 결정은 이유가 생기면 바꿀 수 있습니다. 바꿨다면 디자인노트.md에도 한 줄 적어 두세요 — "그림자는 떠 있는 창에만".</p>
+              <p>다른 내용 위에 떠 있는 창은 아래 내용과 구분이 필요하므로, <strong>이유 있는 그림자 하나</strong>는 괜찮습니다. 결정은 이유가 생기면 바꿀 수 있습니다. 바꿨다면 디자인노트.md에도 "그림자는 떠 있는 창에만 쓴다"처럼 한 줄 적어 두세요.</p>
             </div>
           </details>
         </section>
 
         <!-- SECTION 6 -->
         <section id="sec-step-03">
-          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>STEP 03. 주문하기 → 주문 완료 화면</span></h2>
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>STEP 03. 주문하고 완료 화면 보기</span></h2>
 
           <div class="prompt-editor" data-title="프롬프트 03"><textarea id="d6p03" class="prompt-editor__input">
 장바구니 창의 [주문하기]를 누르면 orders Table에 주문을 저장해줘.
@@ -288,7 +288,7 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
 - 실패하면 이유를 한국어로 보여주고 장바구니는 그대로 둬
 - 버튼을 두 번 눌러도 주문이 두 번 들어가지 않게 해줘
 결제 기능은 넣지 마. 다른 기능은 바꾸지 마.</textarea></div>
-          <p class="text-xs text-slate-500 mt-4">"두 번 눌러도 한 번만"은 실제 주문 화면에서 자주 생기는 문제입니다. 손님이 느린 화면에서 버튼을 여러 번 누르면 같은 주문이 여러 개 들어갈 수 있습니다.</p>
+          <p class="text-xs text-slate-500 mt-4">버튼을 두 번 눌러도 주문이 한 번만 들어가게 하는 것은 실제 주문 화면에서 꼭 챙기는 부분입니다. 화면이 느릴 때 손님이 버튼을 여러 번 누르면 같은 주문이 여러 개 들어갈 수 있기 때문입니다.</p>
         </section>
 
         <!-- SECTION 7 -->
@@ -298,16 +298,21 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
           <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
             <li>메뉴 두세 개를 담아 주문합니다.</li>
             <li>Supabase → <b>Table Editor</b> → <code>orders</code>를 엽니다.</li>
-            <li>새 줄의 items · total_price가 내가 고른 내용과 같은지 봅니다.</li>
+            <li>새 줄의 items · total_price가 내가 고른 내용과 같은지 확인합니다.</li>
             <li>user_id를 <b>Authentication</b> → <b>Users</b>의 내 회원 번호와 비교합니다.</li>
-            <li>합계 하나는 직접 계산합니다 — 예: 6,500 × 2 + 7,000 = 20,000.</li>
-            <li>로그아웃하고, DAY 05에서 만든 다른 계정(이메일 ↔ 구글)으로 로그인해 한 번 더 주문합니다.</li>
+            <li>합계 하나는 직접 계산해 봅니다. 예: 6,500 × 2 + 7,000 = 20,000</li>
+            <li>로그아웃하고, 다른 계정으로 로그인해 한 번 더 주문합니다.</li>
             <li>orders 표에 <strong>user_id가 서로 다른 두 줄</strong>이 있으면 성공입니다.</li>
           </ol>
 
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 flex gap-2 mb-6">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-0.5" aria-hidden="true"></i>
+            <p><strong>두 번째 계정은 다른 이메일로 만들어 주세요</strong> — DAY 05에서 같은 Gmail로 이메일 가입과 구글 로그인을 둘 다 했다면 Supabase는 <strong>같은 회원 한 명</strong>으로 봅니다. 그러면 두 줄의 user_id가 똑같이 나옵니다. 가입 확인 메일을 꺼 두었으니 login.html에서 <code>test2@test.com</code>처럼 아무 이메일로 새로 가입해 쓰면 됩니다.</p>
+          </div>
+
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl mb-6">
             <h3 class="text-sm font-bold text-indigo-900 mb-1">알아 둘 것 — 합계는 누가 계산해야 할까?</h3>
-            <p class="text-slate-800 text-sm leading-relaxed font-medium">지금은 브라우저가 합계를 계산해서 보냅니다. 실제 가게라면 <strong>서버가 메뉴 가격으로 다시 계산</strong>해야 합니다. 브라우저에서 보내는 값은 누군가 0원으로 바꿔 보낼 수도 있기 때문입니다. 오늘의 범위는 "데이터가 잘 도착했는가"까지입니다.</p>
+            <p class="text-slate-800 text-sm leading-relaxed font-medium">지금은 브라우저가 합계를 계산해서 보냅니다. 실제 가게라면 <strong>서버가 메뉴 가격으로 다시 계산</strong>해야 합니다. 브라우저에서 보내는 값은 누군가 0원으로 바꿔 보낼 수도 있기 때문입니다. 오늘은 주문이 제대로 저장되는지까지만 확인합니다.</p>
           </div>
 
           <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700">
@@ -320,13 +325,13 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
         <section id="sec-topic">
           <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>최종 프로젝트 — 범위 정하기 · 주제 고르기</span></h2>
 
-          <p class="text-sm text-slate-600 mb-6">만드는 시간은 오늘 남은 시간과 DAY 07, DAY 08 앞부분입니다. <strong>작게 시작해서 완성</strong>하는 것이 목표입니다. 한 페이지 또는 2~3페이지, 꼭 필요한 기능 1~3개면 충분합니다.</p>
+          <p class="text-sm text-slate-600 mb-6">만드는 시간은 오늘 남은 시간과 DAY 07, DAY 08 앞부분입니다. <strong>작게 시작해서 완성</strong>하는 것이 목표입니다. 페이지는 한 장에서 세 장 정도, 기능은 꼭 필요한 것 1~3개만 넣으면 됩니다.</p>
 
           <h3 class="text-base font-bold text-slate-900 mb-4">지금까지 배운 것으로 만들 수 있는 기능</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-indigo-600 block mb-1">DAY 04</span><strong class="text-sm text-slate-900">목록 불러오기</strong><p class="text-xs text-slate-600 mt-1">메뉴 · 상품 · 수업 · 작품 목록을 Database에서</p></div>
-            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-indigo-600 block mb-1">DAY 05</span><strong class="text-sm text-slate-900">로그인</strong><p class="text-xs text-slate-600 mt-1">이메일 · 구글로 회원 구분</p></div>
-            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-indigo-600 block mb-1">DAY 06</span><strong class="text-sm text-slate-900">저장하기</strong><p class="text-xs text-slate-600 mt-1">주문 · 신청 · 예약 · 문의를 Database에</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-indigo-600 block mb-1">DAY 04</span><strong class="text-sm text-slate-900">목록 불러오기</strong><p class="text-xs text-slate-600 mt-1">메뉴 · 상품 · 수업 · 작품 목록을 Database에서 불러오기</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-indigo-600 block mb-1">DAY 05</span><strong class="text-sm text-slate-900">로그인</strong><p class="text-xs text-slate-600 mt-1">이메일 · 구글로 로그인해 회원 구분하기</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-indigo-600 block mb-1">DAY 06</span><strong class="text-sm text-slate-900">저장하기</strong><p class="text-xs text-slate-600 mt-1">주문 · 신청 · 예약 · 문의를 Database에 저장하기</p></div>
           </div>
 
           <h3 class="text-base font-bold text-slate-900 mb-4">주제 예시</h3>
@@ -341,8 +346,8 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl"><span class="text-xs font-bold text-rose-700 block mb-1">X 너무 큼</span>쇼핑몰 전체 — 결제 · 배송 · 쿠폰 · 리뷰 · 관리자 화면</div>
-            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl"><span class="text-xs font-bold text-emerald-700 block mb-1">O 완성할 수 있음</span>동네 빵집 소개 + 오늘의 빵 목록 + 예약 주문 저장</div>
+            <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl"><span class="text-xs font-bold text-rose-700 block mb-1">X 너무 큰 주제</span>쇼핑몰 전체 — 결제 · 배송 · 쿠폰 · 리뷰 · 관리자 화면</div>
+            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl"><span class="text-xs font-bold text-emerald-700 block mb-1">O 완성할 수 있는 크기</span>동네 빵집 소개 + 오늘의 빵 목록 + 예약 주문 저장</div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             <figure class="doc-figure">
@@ -350,14 +355,14 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
                 <img src="../../../img/vibecoding/day06/ref-kurly.jpg" alt="컬리 쇼핑몰 첫 화면. 검색창, 여러 카테고리 메뉴, 배너, 상품 목록이 한 화면에 가득" width="1000" height="625" loading="lazy">
                 <span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span>
               </a>
-              <figcaption><strong>X 범위 밖 — 대형 쇼핑몰</strong> 검색 · 카테고리 · 쿠폰 · 수백 개 상품. 회사 개발팀이 오래 만든 사이트입니다.</figcaption>
+              <figcaption><strong>X 범위 밖 — 대형 쇼핑몰</strong> 검색 · 카테고리 · 쿠폰에 상품이 수백 개입니다. 회사 개발팀이 오랫동안 만든 사이트입니다.</figcaption>
             </figure>
             <figure class="doc-figure">
-              <a href="../../../img/vibecoding/day05-wireframe-2.jpg" class="doc-figure__zoom" aria-label="크게 보기: O 완성할 수 있음 — 도시락 가게 한 페이지">
+              <a href="../../../img/vibecoding/day05-wireframe-2.jpg" class="doc-figure__zoom" aria-label="크게 보기: O 완성할 수 있는 크기 — 도시락 가게 한 페이지">
                 <img src="../../../img/vibecoding/day05-wireframe-2.jpg" alt="도시락 가게 한 페이지 화면 설계도. 헤더, 첫 화면, 메뉴 카테고리, 추천 메뉴, 주문/배달 안내, 매장 정보, 푸터 7개 Section" width="1400" height="1050" loading="lazy">
                 <span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span>
               </a>
-              <figcaption><strong>O 완성할 수 있음 — 도시락 가게 한 페이지</strong> Section 7개와 주문 안내 하나. 이 정도가 이틀 반에 맞는 크기입니다.</figcaption>
+              <figcaption><strong>O 완성할 수 있는 크기 — 도시락 가게 한 페이지</strong> Section 7개에 주문 안내가 하나 있습니다. 남은 수업 시간에 완성하기 알맞은 크기입니다.</figcaption>
             </figure>
           </div>
           <p class="text-xs text-slate-500 mt-4">주제를 못 정하겠다면 ② 동네 가게로 정하세요. 오늘 앞에서 만든 주문 기능을 그대로 응용할 수 있습니다.</p>
@@ -367,7 +372,7 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
         <section id="sec-harness">
           <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>하네스와 엔진 — 같은 AI인데 왜 하는 일이 다를까?</span></h2>
 
-          <p class="text-sm text-slate-600 mb-6">ChatGPT 대화창은 글로 답을 주고, Claude Code는 내 컴퓨터의 파일을 만들고 고칩니다. 둘 다 AI인데 왜 다를까요? 층으로 나눠 보면 보입니다.</p>
+          <p class="text-sm text-slate-600 mb-6">ChatGPT 대화창은 글로 답을 주고, Claude Code는 내 컴퓨터의 파일을 만들고 고칩니다. 둘 다 AI인데 왜 다를까요? 층으로 나눠 보면 이유가 보입니다.</p>
 
           <div class="overflow-x-auto mb-8">
             <table class="w-full text-sm border-separate border-spacing-y-2 min-w-[560px]">
@@ -397,7 +402,7 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
                 <text x="330" y="129" font-size="12" font-weight="700" fill="#334155">스킬</text><text x="330" y="143" font-size="11" fill="#64748b">정비 매뉴얼</text>
                 <rect x="410" y="114" width="140" height="34" rx="6" fill="#ffffff" stroke="#a5b4fc"/>
                 <text x="480" y="129" font-size="12" font-weight="700" fill="#334155">MCP</text><text x="480" y="143" font-size="11" fill="#64748b">다른 곳과 연결</text>
-                <text x="385" y="220" font-size="13" fill="#64748b">엔진만으로는 달릴 수 없고, 같은 엔진도 어떤 차에 얹느냐에 따라 할 수 있는 일이 다르다</text>
+                <text x="385" y="220" font-size="13" fill="#64748b">엔진만으로는 달릴 수 없고, 같은 엔진도 어떤 차에 얹느냐에 따라 할 수 있는 일이 달라집니다</text>
               </g>
             </svg>
           </figure>
@@ -409,7 +414,7 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
             </div>
             <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl">
               <h3 class="text-sm font-bold text-indigo-900 mb-1">하네스 = 엔진을 얹은 자동차</h3>
-              <p class="text-slate-800 text-sm leading-relaxed font-medium">엔진이 실제로 일하게 만드는 작업 환경입니다. 원래 뜻은 말에 채우는 마구. Claude Code가 하네스 — 파일 읽기 · 쓰기, 명령 실행, 규칙 파일 읽기를 합니다.</p>
+              <p class="text-slate-800 text-sm leading-relaxed font-medium">엔진이 실제로 일할 수 있게 해 주는 작업 환경입니다. 원래는 말에 채우는 마구를 뜻하는 말입니다. Claude Code가 바로 하네스로, 파일을 읽고 쓰고, 명령을 실행하고, 규칙 파일을 읽습니다.</p>
             </div>
           </div>
 
@@ -419,9 +424,9 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
               <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">이름</th><th class="p-3 border border-slate-200 font-bold text-slate-700">하는 일</th><th class="p-3 border border-slate-200 font-bold text-slate-700">비유</th><th class="p-3 border border-slate-200 font-bold text-slate-700">이 과정에서</th></tr></thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">CLAUDE.md</td><td class="p-3 border border-slate-200">대화를 시작할 때마다 자동으로 읽는 프로젝트 메모</td><td class="p-3 border border-slate-200">사내 규칙집</td><td class="p-3 border border-slate-200 font-semibold text-indigo-700">오늘 실습</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">스킬</td><td class="p-3 border border-slate-200">필요할 때만 꺼내 읽는 작업 설명서 (/이름으로 실행)</td><td class="p-3 border border-slate-200">업무 매뉴얼</td><td class="p-3 border border-slate-200">소개</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">권한 · 훅</td><td class="p-3 border border-slate-200">무엇을 묻고 할지 / 정해진 순간 자동 실행</td><td class="p-3 border border-slate-200">결재 규정 · 자동 점검표</td><td class="p-3 border border-slate-200">소개</td></tr>
-                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">MCP</td><td class="p-3 border border-slate-200">다른 서비스와 연결하는 통로</td><td class="p-3 border border-slate-200">업무용 전화선</td><td class="p-3 border border-slate-200">DAY 08 개념</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">스킬</td><td class="p-3 border border-slate-200">필요할 때만 꺼내 읽는 작업 설명서 (/이름으로 실행)</td><td class="p-3 border border-slate-200">업무 매뉴얼</td><td class="p-3 border border-slate-200">이름만 소개</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">권한 · 훅</td><td class="p-3 border border-slate-200">무엇을 묻고 할지 / 정해진 순간 자동 실행</td><td class="p-3 border border-slate-200">결재 규정 · 자동 점검표</td><td class="p-3 border border-slate-200">이름만 소개</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">MCP</td><td class="p-3 border border-slate-200">다른 서비스와 연결하는 통로</td><td class="p-3 border border-slate-200">업무용 전화선</td><td class="p-3 border border-slate-200">DAY 08에서 개념 배우기</td></tr>
               </tbody>
             </table>
           </div>
@@ -433,7 +438,7 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
               <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">웹사이트 만들기</strong>모델(엔진) + Claude Code(하네스) + CLAUDE.md(내 사이트 규칙)</div>
               <div class="p-4 bg-indigo-50/40 border border-indigo-200 rounded-xl"><strong class="block text-indigo-900 mb-1">게임 만들기</strong>게임 엔진(Phaser 등) + Claude Code + CLAUDE.md(게임 규칙 · 조작 · 점수)</div>
             </div>
-            <p class="text-sm text-slate-700">AI로 게임을 만들 때도 순서는 같습니다 — <strong>엔진을 정하고 → 게임 규칙을 CLAUDE.md에 적고 → 한 장면씩</strong>. 이 과정에서는 클릭 · 피하기 같은 작은 웹 게임 하나 정도를 최종 프로젝트로 해도 됩니다. 3D · 온라인 대전은 범위 밖입니다.</p>
+            <p class="text-sm text-slate-700">AI로 게임을 만들 때도 순서는 같습니다. <strong>엔진을 정하고, 게임 규칙을 CLAUDE.md에 적은 뒤, 한 장면씩 만들어 갑니다.</strong> 클릭 · 피하기 같은 작은 웹 게임이라면 최종 프로젝트로 해도 좋습니다. 3D 게임이나 온라인 대전 게임은 이 수업에서 다루기 어렵습니다.</p>
           </div>
 
           <div class="p-5 bg-slate-900 text-white rounded-xl text-center text-sm leading-relaxed">
@@ -446,10 +451,10 @@ menus Table은 건드리지 마. SQL을 보여 주기 전에 어떤 표와 규�
           <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>STEP 05. 새 프로젝트 · CLAUDE.md — 짧게 시작하기</span></h2>
 
           <ol class="text-sm text-slate-700 leading-relaxed space-y-2 mb-6 list-decimal pl-5">
-            <li>GitHub에서 새 Repository를 만듭니다 (Public 권장 — DAY 08 공개에 필요).</li>
+            <li>GitHub에서 새 Repository를 만듭니다. DAY 08에 공개하려면 Public으로 만드는 것이 좋습니다.</li>
             <li>VS Code에서 Clone하고 그 폴더를 엽니다 (DAY 02 방법).</li>
             <li>Claude Code 입력창에 <code>/init</code>을 입력합니다. 빈 폴더라 CLAUDE.md 초안에 내용이 거의 없는 것이 정상입니다.</li>
-            <li>아래 틀을 채워 입력합니다. <strong>길게 쓰지 않습니다.</strong> 만들면서 고칩니다.</li>
+            <li>아래 틀을 채워 입력합니다. <strong>처음부터 길게 쓸 필요는 없습니다.</strong> 만들면서 고쳐 가면 됩니다.</li>
           </ol>
 
           <div class="prompt-editor" data-title="작성 틀 ① — CLAUDE.md (8줄 안팎)"><textarea id="d6t01" class="prompt-editor__input">
@@ -485,7 +490,7 @@ CLAUDE.md를 아래 내용으로 정리해줘. 내가 적은 것 말고는 지�
 
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 flex gap-2">
             <i class="fa-solid fa-circle-info text-amber-600 mt-0.5" aria-hidden="true"></i>
-            <p><strong>한 줄 습관</strong> — 만들다가 방향이 바뀌면 그때그때 "CLAUDE.md의 꼭 필요한 기능을 ○○로 고쳐줘"라고 말하세요. 처음부터 완벽하게 쓰는 문서가 아니라 <strong>고쳐 가며 쓰는 메모</strong>입니다.</p>
+            <p><strong>한 줄 습관</strong> — 만들다가 방향이 바뀌면 그때그때 "CLAUDE.md의 꼭 필요한 기능을 ○○로 고쳐줘"라고 말하세요. CLAUDE.md는 처음부터 완벽하게 쓰기보다 <strong>고쳐 가며 쓰는 메모</strong>입니다.</p>
           </div>
         </section>
 
@@ -518,34 +523,34 @@ CLAUDE.md를 먼저 읽고 그 결정대로 첫 화면을 만들어줘. 파일�
                 <img src="../../../img/vibecoding/day06/ref-doctornow.jpg" alt="닥터나우 첫 화면. 왼쪽에 큰 제목과 설명, 오른쪽에 사진" width="1000" height="625" loading="lazy">
                 <span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span>
               </a>
-              <figcaption><strong>왼쪽 글 · 오른쪽 사진</strong> 닥터나우. MELLOW BEAN과 같은 배치. 설명할 것이 있을 때.</figcaption>
+              <figcaption><strong>왼쪽 글 · 오른쪽 사진</strong> 닥터나우. MELLOW BEAN과 같은 배치로, 설명할 내용이 많을 때 좋습니다.</figcaption>
             </figure>
             <figure class="doc-figure">
               <a href="../../../img/vibecoding/day06/ref-lucid.jpg" class="doc-figure__zoom" aria-label="크게 보기: 사진 위에 제목">
                 <img src="../../../img/vibecoding/day06/ref-lucid.jpg" alt="Lucid 자동차 첫 화면. 화면 가득한 사진 위에 제품 이름을 얹음" width="1000" height="625" loading="lazy">
                 <span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span>
               </a>
-              <figcaption><strong>사진 위에 제목</strong> Lucid. 사진 한 장으로 분위기를 보여 줄 때.</figcaption>
+              <figcaption><strong>사진 위에 제목</strong> Lucid. 사진 한 장으로 분위기를 보여 주고 싶을 때 좋습니다.</figcaption>
             </figure>
             <figure class="doc-figure">
               <a href="../../../img/vibecoding/day06/ref-bangolufsen.jpg" class="doc-figure__zoom" aria-label="크게 보기: 큰 사진 + 가운데 짧은 글">
                 <img src="../../../img/vibecoding/day06/ref-bangolufsen.jpg" alt="Bang & Olufsen 첫 화면. 큰 실내 사진 가운데에 짧은 문구와 버튼 하나" width="1000" height="625" loading="lazy">
                 <span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span>
               </a>
-              <figcaption><strong>큰 사진 + 가운데 짧은 글</strong> Bang &amp; Olufsen. 행동 버튼을 하나만 강조할 때.</figcaption>
+              <figcaption><strong>큰 사진 + 가운데 짧은 글</strong> Bang &amp; Olufsen. 버튼 하나를 눈에 띄게 하고 싶을 때 좋습니다.</figcaption>
             </figure>
           </div>
-          <p class="text-xs text-slate-500 mb-6">수업용 참고 캡처입니다. 배치만 참고하고 사진 · 로고 · 문구는 가져다 쓰지 않습니다. 작성 틀 ②의 "첫 화면" 칸에 고른 배치를 적으세요.</p>
+          <p class="text-xs text-slate-500 mb-6">수업용 참고 캡처입니다. 배치만 참고하고, 사진 · 로고 · 문구를 가져다 쓰면 안 됩니다. 마음에 드는 배치를 골라 작성 틀 ②의 "첫 화면" 칸에 적어 보세요.</p>
 
           <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl my-6">
             <h3 class="text-sm font-bold text-indigo-900 mb-1">사진 준비</h3>
-            <p class="text-slate-800 text-sm leading-relaxed font-medium">내가 찍은 사진은 DAY 03처럼 "가로 1200px로 줄이고 영어 이름으로 images에 넣어줘". 인터넷 사진은 무료 사진 사이트(Unsplash · Pexels)에서 받고, 다른 가게의 사진 · 로고는 쓰지 않습니다.</p>
+            <p class="text-slate-800 text-sm leading-relaxed font-medium">내가 찍은 사진은 DAY 03처럼 Claude Code에게 "가로 1200px로 줄이고 영어 이름으로 images에 넣어줘"라고 맡기면 됩니다. 인터넷 사진은 무료 사진 사이트(Unsplash · Pexels)에서 받아 쓰고, 다른 가게의 사진 · 로고는 쓰면 안 됩니다.</p>
           </div>
 
           <div class="flex flex-wrap gap-1.5 text-xs text-slate-700">
             <span class="px-2.5 py-1 bg-slate-100 rounded-lg">□ 5초 안에 무엇을 하는 사이트인지 보이는가?</span>
             <span class="px-2.5 py-1 bg-slate-100 rounded-lg">□ <a href="../day03v2/index.html#sec-ai-look" class="text-indigo-600 underline underline-offset-2">DAY 03 AI 티 점검표</a>에 걸리는 곳은?</span>
-            <span class="px-2.5 py-1 bg-slate-100 rounded-lg">□ 휴대폰 폭(390)에서 깨지지 않는가?</span>
+            <span class="px-2.5 py-1 bg-slate-100 rounded-lg">□ 휴대폰 화면에서도 깨지지 않는가?</span>
           </div>
         </section>
 
@@ -578,8 +583,8 @@ Header에 로그인했을 때만 "주문 내역" 링크를 추가해줘.</textar
           <div class="p-4 bg-white rounded-xl border border-slate-200 mt-6">
             <span class="text-xs font-bold text-slate-500 block mb-2">확인 · 더 해 보기</span>
             <div class="flex flex-wrap gap-1.5 text-xs text-slate-700">
-              <span class="px-2 py-0.5 bg-slate-50 rounded">□ 계정 A의 주문만 보이고 계정 B의 주문은 안 보이는가? (규칙은 STEP 01에서 이미 만듦)</span>
-              <span class="px-2 py-0.5 bg-slate-50 rounded">□ Supabase Table Editor에서 status를 '준비 중'으로 직접 바꾸고 새로고침 → 바뀌어 보이는가?</span>
+              <span class="px-2 py-0.5 bg-slate-50 rounded">□ 계정 A의 주문만 보이고 계정 B의 주문은 안 보이는가? (규칙은 STEP 01에서 이미 만들었습니다)</span>
+              <span class="px-2 py-0.5 bg-slate-50 rounded">□ Supabase Table Editor에서 status를 '준비 중'으로 직접 바꾼 뒤 새로고침하면 상태가 바뀌어 보이는가?</span>
             </div>
           </div>
         </section>
@@ -596,16 +601,16 @@ Header에 로그인했을 때만 "주문 내역" 링크를 추가해줘.</textar
 
           <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-4">오늘의 핵심 용어</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10 text-sm">
-            <div class="p-4 bg-white/10 rounded-xl"><strong>회원별 규칙</strong> — 내 회원 번호와 같은 줄만 넣고 볼 수 있게 (RLS)</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>회원별 규칙</strong> — 내 회원 번호와 같은 줄만 넣고 볼 수 있게 하는 접근 규칙(RLS)</div>
             <div class="p-4 bg-white/10 rounded-xl"><strong>모델 / 하네스</strong> — 엔진 / 엔진을 얹은 자동차 (Claude Code)</div>
-            <div class="p-4 bg-white/10 rounded-xl"><strong>CLAUDE.md</strong> — AI가 매번 자동으로 읽는 프로젝트 메모, 고쳐 가며 쓴다</div>
-            <div class="p-4 bg-white/10 rounded-xl"><strong>게임 엔진</strong> — 화면 · 충돌 · 소리를 대신 처리, 그 위에 내 규칙을 얹는다</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>CLAUDE.md</strong> — AI가 매번 자동으로 읽는 프로젝트 메모. 만들면서 계속 고쳐 씁니다</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>게임 엔진</strong> — 화면 · 충돌 · 소리를 대신 처리해 주고, 그 위에 내 게임 규칙을 얹습니다</div>
           </div>
 
           <div class="border-t border-white/10 pt-8">
             <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-4">다음 수업 예고 — DAY 07</h3>
             <p class="text-lg font-bold mb-3">꼭 필요한 기능 완성 · 직접 눌러 보며 확인 · 휴대폰 화면</p>
-            <p class="text-sm text-indigo-100/90">CLAUDE.md의 기능을 하나씩 완성하고 오류를 고칩니다. 지난 시간 이후 생각이 바뀌었다면 시작할 때 CLAUDE.md부터 고칩니다.</p>
+            <p class="text-sm text-indigo-100/90">CLAUDE.md의 기능을 하나씩 완성하고 오류를 고칩니다. 지난 시간 이후 생각이 바뀌었다면 CLAUDE.md부터 고치고 시작하세요.</p>
           </div>
         </section>
 
