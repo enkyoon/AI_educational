@@ -13,7 +13,7 @@ window.DAY_NAV = {
     { day: 4, title: "서버 개념 · Supabase 메뉴 데이터", href: "../day04/index.html" },
     { day: 5, title: "회원가입 · 로그인 (이메일 · 구글)", href: "../day05v3/index.html" },
     { day: 6, title: "회원 주문 · 최종 프로젝트 시작", href: "../day06v3/index.html" },
-    { day: 7, title: "최종 프로젝트 ② 기능 · 반응형", href: "../day07/index.html" },
+    { day: 7, title: "최종 프로젝트 ② 기능 · 공개 · 휴대폰 화면", href: "../day07v2/index.html" },
     { day: 8, title: "최종 완성 · 공개 · 주소 · 제출", href: "../day08v3/index.html" }
   ],
   "AI 프롬프트 엔지니어링 1": [

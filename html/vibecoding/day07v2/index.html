@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 07. 최종 프로젝트 ② — 기능 완성 · 공개 · 휴대폰 화면 정리</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 07. 최종 프로젝트 ② — 기능 완성 · 공개 · 휴대폰 화면 정리" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="바이브코딩" data-day="7">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">바이브코딩</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 4주(28일) 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">바이브코딩</span><span class="day-select__day">DAY 07</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">바이브코딩 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>16개 세션</span>
+    </div>
+    <nav class="toc">
+      <p class="toc-group">PART A · 만들기 전에 알아 둘 것</p>
+      <a href="#sec-overview" class="toc-link">1. 오늘의 수업</a>
+      <a href="#sec-test-fix" class="toc-link">2. 확인하고 고치는 방법</a>
+      <a href="#sec-layout-words" class="toc-link">3. 화면 배치, 이렇게 말해도 돼요</a>
+      <a href="#sec-term-responsive" class="toc-link">4. 휴대폰 화면, 이렇게 말해도 돼요</a>
+      <a href="#sec-supabase" class="toc-link">5. 내 데이터는 어디에 저장할까?</a>
+      <a href="#sec-public" class="toc-link">6. 공개한 사이트는 누구나 볼 수 있어요</a>
+      <p class="toc-group">PART B · 내 프로젝트 만들기</p>
+      <a href="#sec-step-01-02" class="toc-link">7. STEP 01~02. 진행 상태 점검 · Supabase 연결</a>
+      <a href="#sec-step-03-04" class="toc-link">8. STEP 03~04. 기능 완성하고 눌러 보기</a>
+      <a href="#sec-step-05" class="toc-link">9. STEP 05. 오류 하나씩 고치기</a>
+      <a href="#sec-step-06" class="toc-link">10. STEP 06. PC 화면 정리하기</a>
+      <a href="#sec-step-07-08" class="toc-link">11. STEP 07~08. 공개하고 휴대폰으로 열기</a>
+      <a href="#sec-step-09-10" class="toc-link">12. STEP 09~10. 휴대폰 화면 맞추기</a>
+      <a href="#sec-step-11" class="toc-link">13. STEP 11. 처음부터 다시 확인하기</a>
+      <p class="toc-group">PART C · 마무리</p>
+      <a href="#sec-step-12" class="toc-link">14. STEP 12. CLAUDE.md 정리 · 저장</a>
+      <a href="#sec-glossary" class="toc-link">15. 오늘 배운 말 한눈에 보기</a>
+      <a href="#sec-summary" class="toc-link">16. DAY 07 정리 & 다음 수업</a>
+    </nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 07</span><span>바이브코딩</span></p>
+          <h1>최종 프로젝트 ② — 기능 완성 · 공개 · 휴대폰 화면 정리</h1>
+          <p class="doc-lead">먼저 오늘 만들면서 쓸 방법을 한 번에 알아본 뒤, 각자의 최종 프로젝트를 만듭니다. 꼭 필요한 기능을 완성하고, 사이트를 공개해 내 휴대폰으로 직접 열어 보며 PC와 휴대폰 화면을 정리합니다.</p>
+        </section>
+
+        <!-- SECTION 1 -->
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>오늘의 수업</span></h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-6">
+              <span class="text-xs font-semibold text-slate-400 block mb-2">수업방식</span>
+              <p class="text-slate-800 font-semibold text-base leading-relaxed">앞에서 만드는 방법을 함께 알아보고, 뒤에서는 각자 자기 프로젝트를 만듭니다.</p>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-6">
+              <span class="text-xs font-semibold text-indigo-500 block mb-2">핵심목표</span>
+              <p class="text-indigo-900 font-bold text-base leading-relaxed">꼭 필요한 기능을 완성하고, 공개한 내 사이트가 PC와 휴대폰에서 모두 제대로 보이게 만들기</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2">먼저 — 알아 둘 것 (2~6번)</span>
+              <ul class="text-slate-600 space-y-1 list-disc pl-5">
+                <li>기능을 확인하고 오류를 고치는 방법</li>
+                <li>화면 배치 · 휴대폰 화면을 우리말로 요청하는 방법</li>
+                <li>내 데이터를 어느 Supabase에 저장할지</li>
+                <li>공개한 사이트를 누가 볼 수 있는지</li>
+              </ul>
+            </div>
+            <div class="p-5 bg-indigo-50/40 border border-indigo-200 rounded-xl text-sm">
+              <span class="font-bold text-indigo-900 block mb-2">이어서 — 내 프로젝트 만들기 (7~14번)</span>
+              <ul class="text-slate-700 space-y-1 list-disc pl-5">
+                <li>진행 상태 점검 · 남은 기능 완성 · 직접 눌러 보기 · 오류 고치기</li>
+                <li>PC 화면 정리</li>
+                <li>공개하고 내 휴대폰으로 열어 보기 · 휴대폰 화면 맞추기</li>
+                <li>처음부터 다시 확인 · CLAUDE.md 정리 · 저장</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-5 bg-amber-50 border border-amber-200 rounded-xl text-sm">
+            <span class="font-bold text-amber-800 block mb-2"><i class="fa-solid fa-person-running mr-1" aria-hidden="true"></i>DAY 06을 놓쳤거나 진도가 늦었다면 — 오늘은 여기까지만 해도 됩니다</span>
+            <ol class="space-y-1.5 text-slate-700 list-decimal pl-5">
+              <li>STEP 01 점검은 모두 똑같이 합니다. 결과에서 <strong>가장 중요한 기능 딱 하나</strong>만 고르세요.</li>
+              <li>STEP 03~05에서 그 기능 하나를 완성하고, 직접 눌러 보고, 오류를 고칩니다.</li>
+              <li>STEP 06~10의 화면 정리는 <strong>Header와 첫 화면만</strong> 해도 됩니다.</li>
+              <li>STEP 12의 CLAUDE.md 정리와 Commit은 꼭 하고 마칩니다. 못 한 일은 다음 할 일 목록에 넣어 두면 됩니다.</li>
+            </ol>
+            <p class="text-xs text-slate-500 mt-3">CLAUDE.md가 아직 없다면 <a href="../day06v3/index.html#sec-claude-md" class="text-indigo-600 underline underline-offset-2">DAY 06의 CLAUDE.md 만들기</a>부터 하고 시작하세요.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-test-fix">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>기능이 정말 작동하는지 확인하고 고치는 방법</span></h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl">
+              <h3 class="text-sm font-bold text-indigo-900 mb-1">직접 눌러 보며 확인하기</h3>
+              <p class="text-slate-800 text-sm leading-relaxed font-medium">화면에 버튼이 있다고 작동하는 것은 아닙니다. 처음 온 손님이 되어 직접 누르고, 입력하고, 결과까지 봐야 합니다. 개발자들은 이것을 Testing이라고 부릅니다.</p>
+            </div>
+            <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl">
+              <h3 class="text-sm font-bold text-indigo-900 mb-1">원인 찾아 오류 고치기</h3>
+              <p class="text-slate-800 text-sm leading-relaxed font-medium">문제가 생기면 전체를 다시 만들지 말고, 어디서 왜 생겼는지 찾아 그 부분만 고칩니다. 확인하다가 오류가 나오는 것은 자연스러운 일입니다. 개발자들은 이것을 Debugging이라고 부릅니다.</p>
+            </div>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">오류를 AI에게 알리는 방법</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="p-5 bg-rose-50 border border-rose-200 rounded-xl text-sm">
+              <span class="font-bold text-rose-700 block mb-2">X 이렇게 말하면</span>
+              <p class="text-rose-950 font-medium">"신청 버튼이 안 돼. 고쳐줘."</p>
+              <p class="text-xs text-rose-700 mt-2">어디서 무엇을 했는데 어떻게 안 되는지 AI가 알 수 없어서, 엉뚱한 곳을 고치기 쉽습니다.</p>
+            </div>
+            <div class="p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm">
+              <span class="font-bold text-emerald-700 block mb-2">O 이 다섯 가지를 함께 말하면</span>
+              <ol class="text-emerald-950 list-decimal pl-5 space-y-0.5">
+                <li>문제가 생긴 기능</li>
+                <li>내가 한 행동</li>
+                <li>원래 기대한 결과</li>
+                <li>실제로 일어난 일</li>
+                <li>고쳐도 되는 범위</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2"><i class="fa-solid fa-camera text-indigo-500 mr-1" aria-hidden="true"></i>말보다 캡처 한 장</span>
+              <p class="text-slate-600 mb-2">화면이 이상하면 <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>로 그 부분을 캡처하고, Claude Code 입력창에 <kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여 넣어 오류 요청과 함께 보내세요. "카드가 이상해요"라고 쓰는 것보다 훨씬 정확하게 알아듣습니다.</p>
+              <p class="text-xs text-slate-500">붙여 넣기가 안 되면 캡처를 프로젝트 폴더에 저장하고 "[파일 이름] 이미지를 보고 문제를 찾아줘"라고 하면 됩니다.</p>
+            </div>
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2"><i class="fa-solid fa-terminal text-indigo-500 mr-1" aria-hidden="true"></i>빨간 오류 글씨 찾는 법</span>
+              <ol class="text-slate-600 space-y-1 list-decimal pl-5">
+                <li>내 사이트를 연 크롬에서 <kbd>F12</kbd>를 누릅니다.</li>
+                <li>위쪽 탭에서 <b>Console</b>을 누릅니다.</li>
+                <li><span class="text-rose-600 font-semibold">빨간 글씨</span> 줄을 드래그해 복사합니다(캡처해도 됩니다).</li>
+                <li>오류 요청의 Console 칸에 그대로 붙여 넣습니다. 무슨 뜻인지는 AI가 풀어 줍니다.</li>
+              </ol>
+            </div>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-4">고친 뒤에는 다른 곳도 다시 확인하기</h3>
+          <p class="text-sm text-slate-600 mb-4">한 곳을 고쳤더니 잘 되던 다른 곳이 망가지는 일이 자주 있습니다. 휴대폰 메뉴바를 고쳤더니 PC 메뉴바가 깨지거나, 입력창 모양을 고쳤더니 저장이 안 되는 식입니다. 개발자들은 이것을 Regression이라고 부르지만, 우리는 <strong>"고친 뒤 다시 확인하기"</strong>만 기억하면 됩니다.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm mb-6">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">오류는 하나씩</strong>하나 고치고, 그 기능을 다시 눌러 본 뒤 다음 오류로 넘어갑니다.</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">잘 될 때 Commit</strong>기능이 제대로 돌아갈 때마다 저장해 두면 망가져도 그 지점으로 돌아올 수 있습니다.</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">세 번 안 되면 방법 바꾸기</strong>같은 오류를 세 번 고쳐도 안 되면 붙잡고 있지 말고 다른 방법을 물어보거나 되돌립니다.</div>
+          </div>
+          <div class="p-5 bg-slate-900 text-white rounded-xl text-center text-sm leading-relaxed">
+            핵심 — AI가 "고쳤습니다"라고 말해도 끝난 것이 아닙니다. <strong>내가 브라우저에서 직접 눌러 보고 확인해야</strong> 끝납니다.
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-layout-words">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>화면 배치, 이렇게 말해도 돼요</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">예전에는 화면 배치를 고치려면 개발자들이 쓰는 영어 용어부터 외워야 했습니다. AI와 함께 만들 때는 <strong>무엇이 어떻게 보이면 좋겠는지 우리말로 정확히 말하면</strong> 됩니다. AI는 두 가지 말을 모두 알아듣습니다.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2">개발자들은 이렇게 말해요</span>
+              <p class="text-slate-600 font-mono">"Portfolio Section의 Card를 Grid 3열로 바꾸고 Gap을 넓혀줘. 이미지는 Aspect Ratio를 4:3으로 맞춰줘."</p>
+            </div>
+            <div class="p-5 bg-indigo-50/40 border border-indigo-200 rounded-xl text-sm">
+              <span class="font-bold text-indigo-900 block mb-2">우리는 이렇게 말해도 돼요</span>
+              <p class="text-slate-700">"작업물 Section의 카드를 한 줄에 3개씩 놓고, 카드 사이 간격을 넓혀줘. 사진은 모두 가로 4, 세로 3 비율로 맞춰줘."</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto mb-6">
+            <table class="w-full text-sm border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-slate-100 text-left">
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">개발자들은</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">무슨 뜻인가요?</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">우리는 이렇게 말해요</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Container · Max Width</td><td class="p-3 border border-slate-200">넓은 화면에서 내용이 끝없이 퍼지지 않게 너비를 정하기</td><td class="p-3 border border-slate-200">"PC에서 내용이 너무 넓게 퍼져. 가운데로 모아서 최대 너비를 정해줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Flexbox</td><td class="p-3 border border-slate-200">요소를 가로로(또는 세로로) 나란히 놓기</td><td class="p-3 border border-slate-200">"첫 화면을 왼쪽은 글, 오른쪽은 사진으로 나란히 놓아줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Grid</td><td class="p-3 border border-slate-200">카드 여러 개를 줄과 칸에 맞춰 놓기</td><td class="p-3 border border-slate-200">"카드를 한 줄에 3개씩 줄 맞춰 놓아줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Gap</td><td class="p-3 border border-slate-200">요소와 요소 사이 간격</td><td class="p-3 border border-slate-200">"카드 사이 간격을 똑같이 맞추고 조금 넓혀줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Alignment</td><td class="p-3 border border-slate-200">왼쪽 · 가운데 · 오른쪽, 위아래 가운데에 맞추기</td><td class="p-3 border border-slate-200">"글과 사진의 높이 가운데를 맞춰줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Width · Height</td><td class="p-3 border border-slate-200">가로 크기 · 세로 크기</td><td class="p-3 border border-slate-200">"버튼이 너무 넓어. 가로를 줄여줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Aspect Ratio</td><td class="p-3 border border-slate-200">사진의 가로 : 세로 비율 (1:1, 4:3, 16:9)</td><td class="p-3 border border-slate-200">"카드 사진을 모두 같은 비율로 맞추고, 찌그러지지 않게 잘라서 보여줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Overflow</td><td class="p-3 border border-slate-200">내용이 정해진 칸이나 화면 밖으로 넘치는 것</td><td class="p-3 border border-slate-200">"휴대폰에서 화면 밖으로 넘치는 곳이 있어. 찾아서 고쳐줘."</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-sm text-slate-600">영어 용어는 외우지 않아도 됩니다. AI가 "Grid로 바꿨어요", "Gap을 넓혔어요"처럼 답하면 왼쪽 칸을 보고 "카드 줄 맞춤을 바꿨구나" 하고 알아보면 됩니다.</p>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-term-responsive">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>휴대폰 화면, 이렇게 말해도 돼요</span></h2>
+
+          <div class="bg-indigo-50/80 border-l-4 border-indigo-600 p-5 rounded-r-xl mb-6">
+            <h3 class="text-sm font-bold text-indigo-900 mb-1">화면 크기에 따라 배치가 바뀌게 하기</h3>
+            <p class="text-slate-800 text-sm leading-relaxed font-medium">휴대폰용 사이트를 따로 만드는 것이 아닙니다. 같은 사이트가 화면 크기에 맞춰 배치를 바꿔 보여 주도록 지금 화면을 손보는 것입니다.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-sm font-semibold text-slate-700 text-center">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">PC — 카드 한 줄에 3개</div>
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">태블릿 — 한 줄에 2개</div>
+            <div class="p-3 bg-indigo-600 text-white rounded-lg">휴대폰 — 한 줄에 1개</div>
+          </div>
+
+          <div class="overflow-x-auto mb-8">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead>
+                <tr class="bg-slate-100 text-left">
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">개발자들은</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">무슨 뜻인가요?</th>
+                  <th class="p-3 border border-slate-200 font-bold text-slate-700">우리는 이렇게 말해요</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Responsive (반응형)</td><td class="p-3 border border-slate-200">화면 크기에 맞춰 배치가 바뀌게 하기</td><td class="p-3 border border-slate-200">"휴대폰에서도 보기 좋게 화면을 맞춰줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Breakpoint</td><td class="p-3 border border-slate-200">배치가 바뀌는 화면 너비 기준</td><td class="p-3 border border-slate-200">"화면이 휴대폰만큼 좁아지면 카드를 한 줄에 1개씩 보여줘."</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Desktop · Mobile</td><td class="p-3 border border-slate-200">PC 화면 · 휴대폰 화면</td><td class="p-3 border border-slate-200">"PC 화면은 그대로 두고 휴대폰 화면만 고쳐줘."</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-3">휴대폰에서 자주 보이는 문제</h3>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">메뉴바가 화면 밖으로 나감</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">첫 화면 사진이 너무 큼</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">좌우 두 칸이 그대로라 글이 너무 좁음</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">글자가 잘림</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">버튼 · 입력칸이 손가락으로 누르기에 너무 작음</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">화면이 가로로 밀림</span>
+          </div>
+          <p class="text-sm text-slate-600">PC에서도 휴대폰 화면을 흉내 내 볼 수 있지만, 글씨 크기나 버튼 누르기는 <strong>실제 휴대폰으로 봐야</strong> 정확합니다. 그래서 오늘은 사이트를 먼저 공개하고 내 휴대폰으로 열어 본 뒤에 휴대폰 화면을 맞춥니다(STEP 07~10).</p>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-supabase">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>내 데이터는 어디에 저장할까? — 쓰던 Supabase를 그대로</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">이제부터 만드는 것은 MELLOW BEAN이 아니라 <strong>내 사이트</strong>입니다. 폴더도, GitHub Repository도, 공개 주소도 모두 새것입니다. 다만 데이터를 맡길 Supabase는 새로 만들지 않고, DAY 04부터 쓰던 Supabase 프로젝트에 <strong>내 사이트용 표만 새로</strong> 만듭니다.</p>
+
+          <div class="overflow-x-auto mb-6">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">무엇</th><th class="p-3 border border-slate-200 font-bold text-slate-700">MELLOW BEAN</th><th class="p-3 border border-slate-200 font-bold text-slate-700">내 최종 프로젝트</th></tr></thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">VS Code 폴더 · GitHub Repository</td><td class="p-3 border border-slate-200">MELLOW BEAN 폴더</td><td class="p-3 border border-slate-200 font-semibold text-indigo-700">DAY 06에 새로 만든 폴더</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">공개 주소</td><td class="p-3 border border-slate-200">아이디.github.io/MELLOW BEAN 저장소 이름/</td><td class="p-3 border border-slate-200 font-semibold text-indigo-700">아이디.github.io/새 저장소 이름/ (STEP 07에서 받기)</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Supabase 프로젝트</td><td colspan="2" class="p-3 border border-slate-200 text-center font-semibold">같은 프로젝트를 함께 씀</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50">Supabase 표(Table)</td><td class="p-3 border border-slate-200">menus · orders</td><td class="p-3 border border-slate-200 font-semibold text-indigo-700">내 사이트용 새 표 (예: 신청 · 예약 · 작품 목록)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-3">왜 같은 Supabase를 쓰나요?</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm mb-6">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">무료로 만들 수 있는 수가 적어요</strong>Supabase 무료 요금제는 동시에 켜 둘 수 있는 프로젝트가 2개뿐입니다.</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">로그인 설정을 다시 하지 않아요</strong>DAY 05에 한 구글 로그인 설정이 그대로 살아 있습니다. 새 프로젝트를 만들면 그 과정을 처음부터 다시 해야 합니다.</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">회원 명부도 함께 써요</strong>MELLOW BEAN에서 만든 계정으로 내 사이트에도 그대로 로그인됩니다. 같은 회원 명부를 쓰기 때문입니다.</div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6">
+            <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i> 함께 쓰는 만큼 지켜야 할 것</h3>
+            <ul class="text-sm text-amber-950 leading-relaxed list-disc pl-5 space-y-1">
+              <li>내 사이트용 표는 <strong>새 이름</strong>으로 만들어야 합니다. menus · orders 표와 그 접근 규칙은 건드리지 마세요.</li>
+              <li>Supabase 프로젝트 이름이 mellow-bean이어도 괜찮습니다. 이름은 표시용일 뿐이라 내 사이트에는 보이지 않습니다.</li>
+              <li>새 폴더에는 아직 Supabase 연결 정보가 없습니다. STEP 02에서 Project URL과 Publishable Key를 다시 복사해 넣습니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-public">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>공개한 사이트는 누구나 볼 수 있어요</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">오늘은 STEP 07에서 내 사이트를 GitHub Pages로 공개합니다. 공개하기 전에 누가 무엇을 볼 수 있는지 먼저 알아 두어야 합니다.</p>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-6">
+            <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i> GitHub Pages는 사이트도, 코드도 공개됩니다</h3>
+            <p class="text-sm text-amber-950 leading-relaxed mb-2">주소만 알면 누구나 내 사이트를 열 수 있습니다. 그리고 무료 계정의 GitHub Pages는 <strong>Public Repository에서만</strong> 쓸 수 있어서, github.com에 들어가면 내 코드와 CLAUDE.md, 메모 파일까지 누구나 볼 수 있습니다.</p>
+            <p class="text-sm text-amber-950 leading-relaxed">그래서 개인정보, 회사 자료, Secret Key는 절대 넣으면 안 됩니다. Publishable Key는 공개용 키라서 올라가도 괜찮습니다.</p>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-3">내 코드를 지키고 싶거나, 배포를 더 쉽게 하고 싶다면</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2">GitHub Pages (오늘 수업)</span>
+              <ul class="text-slate-600 space-y-1 list-disc pl-5">
+                <li>무료</li>
+                <li>Repository를 Public으로 공개해야 함</li>
+                <li>고친 내용은 Commit · Push로 올림</li>
+              </ul>
+            </div>
+            <div class="p-5 bg-indigo-50/40 border border-indigo-200 rounded-xl text-sm">
+              <span class="font-bold text-indigo-900 block mb-2">카페24 AI SPACE 같은 호스팅</span>
+              <ul class="text-slate-700 space-y-1 list-disc pl-5">
+                <li>유료 (요금은 <a href="../day04/index.html#sec-hosting" class="text-indigo-600 underline underline-offset-2">DAY 04 8번</a>에서 본 요금표 참고)</li>
+                <li>Repository를 공개하지 않아도 올릴 수 있음</li>
+                <li>Claude Code에게 "배포해줘"라고 말해 올릴 수도 있음</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">내 코드를 남에게 보여 주고 싶지 않거나, 매번 Push하고 기다리는 과정이 번거롭다면 AI SPACE 같은 호스팅에 올리는 방법이 있습니다. 다만 브라우저가 받아 가는 화면 파일(HTML · CSS · JavaScript)은 어디에 올려도 누구나 볼 수 있습니다. 그래서 어떤 호스팅을 쓰든 Secret Key를 화면 코드에 넣으면 안 됩니다.</p>
+
+          <div class="flex items-start gap-3 p-4 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-comment-dots text-indigo-600 mt-1" aria-hidden="true"></i>
+            <p class="text-slate-700 leading-relaxed"><strong>결제를 생각하고 있다면</strong> — 결제하기 전에 강사에게 먼저 말해 주세요. 수강생이 받을 수 있는 혜택을 안내해 드립니다.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec-step-01-02">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>STEP 01~02. 진행 상태 점검하고 Supabase 연결하기</span></h2>
+
+          <h3 class="text-lg mt-10 mb-4 font-bold">STEP 01. 지금 어디까지 했는지 점검하기 <span class="text-sm font-medium text-slate-500">— 내 프로젝트 폴더의 Claude Code에서</span></h3>
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code의 Claude Code 창</span>
+            <p class="text-slate-700 leading-relaxed">VS Code에서 <b>File</b> → <b>Open Folder</b>로 <b>DAY 06에 새로 만든 내 프로젝트 폴더</b>를 엽니다(MELLOW BEAN 폴더가 아닙니다). 오른쪽 위 주황색 별 모양 아이콘을 눌러 Claude Code 창을 엽니다.</p></div>
+          </div>
+
+          <div class="prompt-editor" data-title="프롬프트 01 — 진행 상태 점검"><textarea id="d7p01" class="prompt-editor__input">
+CLAUDE.md와 지금 프로젝트를 비교해서 진행 상태를 점검해줘.
+다음 네 가지로 나눠줘.
+1. 제대로 만들어진 꼭 필요한 기능
+2. 아직 만들지 않은 꼭 필요한 기능
+3. 만들었지만 직접 확인이 필요한 기능
+4. 오류가 날 수 있는 기능
+새로운 기능이나 디자인은 제안하지 마.
+남은 작업을 오늘 할 순서대로 정리해줘.</textarea></div>
+
+          <div class="p-4 bg-white rounded-xl border border-slate-200 my-6 text-sm text-slate-700">
+            <span class="text-xs font-bold text-slate-500 block mb-2">오늘 일하는 순서 — 디자인보다 기능이 먼저입니다</span>
+            <p>아직 없는 꼭 필요한 기능 → 오류가 있는 기능 → 확인이 필요한 기능 → PC 화면 → 휴대폰 화면</p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 flex gap-2">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-0.5" aria-hidden="true"></i>
+            <p><strong>지난 시간 이후 생각이 바뀌었다면</strong> 기능을 줄이거나 바꾼 내용을 지금 CLAUDE.md에 고쳐 두세요. "CLAUDE.md의 꼭 필요한 기능을 [바뀐 내용]으로 고쳐줘. 다른 내용은 그대로 둬"라고 한 줄만 보내면 됩니다. 그러면 앞으로 모든 대화가 바뀐 방향을 기준으로 일합니다.</p>
+          </div>
+
+          <h3 class="text-lg mt-12 pt-10 mb-4 border-t border-dashed border-slate-200 font-bold">STEP 02. 내 프로젝트를 Supabase에 연결하기 <span class="text-sm font-medium text-slate-500">— Database나 로그인을 쓰는 사람만</span></h3>
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 크롬의 Supabase에서 복사하고, VS Code의 Claude Code 창에 붙여 넣기</span>
+            <p class="text-slate-700 leading-relaxed">크롬에서 <code>supabase.com</code>에 로그인하고 <b>DAY 04부터 쓰던 프로젝트</b>를 엽니다. 위쪽 <b>Connect</b> 버튼이나 <b>Project Settings</b> → <b>API Keys</b>에서 Project URL과 Publishable Key를 복사합니다. 메뉴 이름은 Supabase 업데이트에 따라 조금 다를 수 있습니다.</p></div>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Database도 로그인도 쓰지 않는 사이트라면 STEP 02는 건너뛰어도 됩니다.</p>
+
+          <div class="prompt-editor" data-title="작성 틀 ① — Supabase 연결"><textarea id="d7t01" class="prompt-editor__input">
+이 프로젝트를 Supabase와 연결해줘.
+Project URL: [Project URL]
+Publishable Key: [Publishable Key]
+Publishable Key는 공개용이라 화면 코드에 넣어도 되는 키야. Secret Key는 어디에도 쓰지 마.
+이 Supabase 프로젝트에는 다른 사이트가 쓰는 menus, orders Table이 이미 있어. 그 Table과 접근 규칙은 건드리지 마.
+연결이 끝나면 제대로 연결됐는지 어떻게 확인하면 되는지 알려줘.</textarea></div>
+          <p class="text-xs text-slate-500 mt-3">로그인을 쓰는 사이트라면 구글 로그인 설정은 다시 하지 않아도 됩니다. 로그인 버튼을 만들 때 "Supabase 구글 로그인은 이미 설정되어 있어"라고 알려 주면 됩니다.</p>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section id="sec-step-03-04">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>STEP 03~04. 남은 기능 완성하고 직접 눌러 보기</span></h2>
+
+          <h3 class="text-lg mt-10 mb-4 font-bold">STEP 03. 남은 꼭 필요한 기능 하나씩 만들기 <span class="text-sm font-medium text-slate-500">— 같은 Claude Code 창에서</span></h3>
+          <p class="text-sm text-slate-600 mb-4">기능은 사람마다 다릅니다. 작품 상세 보기, 클래스 신청, 예약, 문의 저장, 목록 불러오기처럼 STEP 01에서 나온 순서대로 <strong>하나씩</strong> 만듭니다. Database가 필요한 기능은 DAY 04(목록 불러오기) · DAY 05(로그인) · DAY 06(저장하고 내 것만 보기)에서 해 본 방식을 그대로 씁니다.</p>
+
+          <div class="prompt-editor" data-title="작성 틀 ② — 기능 하나 만들기"><textarea id="d7t02" class="prompt-editor__input">
+CLAUDE.md의 꼭 필요한 기능 중 아래 기능을 만들어줘.
+■ 기능 이름: [기능 이름]
+■ 사용자가 하는 행동: [사용자가 하는 행동]
+■ 그러면 일어나야 하는 일: [일어나야 하는 일]
+■ 로그인이 필요한가: [필요한지, 누가 무엇을 볼 수 있는지]
+Database가 필요하면 이 사이트용 Table을 새 이름으로 만들고, SQL은 실행하기 전에 무슨 일을 하는지 먼저 설명해줘.
+작동하는 다른 기능과 디자인은 바꾸지 마. 이 기능에 필요한 파일만 고쳐줘.
+끝나면 내가 어떻게 직접 확인하면 되는지 알려줘.</textarea></div>
+          <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기 — 꽃꽂이 공방 사이트로 쓴 예">CLAUDE.md의 꼭 필요한 기능 중 아래 기능을 만들어줘.
+■ 기능 이름: 원데이 클래스 신청
+■ 사용자가 하는 행동: 클래스 날짜와 인원을 고르고 [신청하기]를 누름
+■ 그러면 일어나야 하는 일: Supabase에 신청 내용이 저장되고 "신청되었습니다 · 12월 20일 2명"처럼 확인 문구가 보임
+■ 로그인이 필요한가: 필요. 로그인한 회원만 신청할 수 있고, 자기 신청만 볼 수 있어야 함
+Database가 필요하면 이 사이트용 Table을 새 이름으로 만들고, SQL은 실행하기 전에 무슨 일을 하는지 먼저 설명해줘.
+작동하는 다른 기능과 디자인은 바꾸지 마. 이 기능에 필요한 파일만 고쳐줘.
+끝나면 내가 어떻게 직접 확인하면 되는지 알려줘.</div>
+
+          <div class="flex items-start gap-3 p-4 my-6 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700">
+            <i class="fa-solid fa-floppy-disk text-indigo-500 mt-1" aria-hidden="true"></i>
+            <p><strong>기능 하나가 되면 바로 Commit</strong> — 기능 하나 만들기 → 직접 확인 → Stage → Commit(메시지 예: "클래스 신청 기능") 순서로 하고 다음 기능으로 넘어가세요. Push는 STEP 07에서 한 번에 해도 됩니다. <span class="text-slate-500">방법은 <a href="../day03v2/index.html#sec-git-save" class="text-indigo-600 underline underline-offset-2">DAY 03의 Git 저장 과정</a>을 참고하세요.</span></p>
+          </div>
+
+          <h3 class="text-lg mt-12 pt-10 mb-4 border-t border-dashed border-slate-200 font-bold">STEP 04. 확인 목록 받아서 직접 눌러 보기 <span class="text-sm font-medium text-slate-500">— Claude Code 창과 크롬을 오가며</span></h3>
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — Claude Code 창에서 목록을 받고, 크롬에서 눌러 보기</span>
+            <p class="text-slate-700 leading-relaxed">VS Code에서 index.html을 오른쪽 클릭 → <b>Open with Live Server</b>로 내 사이트를 엽니다. 저장 기능은 크롬의 Supabase 탭 → <b>Table Editor</b>에서 실제로 들어왔는지까지 봅니다.</p></div>
+          </div>
+
+          <div class="prompt-editor" data-title="프롬프트 02 — 확인 목록 만들기"><textarea id="d7p02" class="prompt-editor__input">
+CLAUDE.md의 꼭 필요한 기능을 확인할 목록을 만들어줘.
+기능마다 1. 무엇을 누르거나 입력하는지 2. 정상이라면 무엇이 보여야 하는지를 한 줄씩 적어줘.
+새로운 기능은 제안하지 말고, 지금 있는 기능만 넣어줘.</textarea></div>
+
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mt-6 text-sm">
+            <span class="font-bold text-slate-900 block mb-3"><i class="fa-solid fa-magnifying-glass text-indigo-500 mr-1" aria-hidden="true"></i>직접 눌러 보며 확인하기</span>
+            <ul class="space-y-1.5 text-slate-700">
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>메뉴를 누르면 맞는 Section으로 가나?</li>
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>버튼을 누르면 원하는 일이 일어나나?</li>
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>입력하고 보내면 확인 문구가 나오나?</li>
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>Supabase Table Editor에 새 줄이 생겼나?</li>
+            </ul>
+            <p class="text-xs text-slate-500 mt-3">안 되는 것이 있으면 바로 STEP 05로 가서 하나씩 고칩니다.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 9 -->
+        <section id="sec-step-05">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>STEP 05. 오류 하나씩 고치기</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">2번에서 본 다섯 가지를 칸에 맞춰 채웁니다. 빨간 오류 글씨가 있으면 Console 칸에 그대로 붙여 넣고, 이상한 화면은 캡처를 함께 붙여 넣으세요.</p>
+
+          <div class="prompt-editor" data-title="작성 틀 ③ — 오류 알리기"><textarea id="d7t03" class="prompt-editor__input">
+[문제가 생긴 기능]에서 문제가 있어.
+■ 내가 한 행동: [내가 한 행동]
+■ 원래 기대한 결과: [기대한 결과]
+■ 실제로 일어난 일: [실제로 일어난 일]
+■ Console 오류: [빨간 글씨가 있으면 붙여 넣기]
+먼저 원인을 설명하고, 원인과 관련된 부분만 고쳐줘.
+작동하는 다른 기능과 디자인은 바꾸지 마.</textarea></div>
+          <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기 — 꽃꽂이 공방 사이트로 쓴 예">클래스 신청에서 문제가 있어.
+■ 내가 한 행동: 로그인한 뒤 12월 20일, 2명을 고르고 [신청하기]를 누름
+■ 원래 기대한 결과: Supabase에 저장되고 "신청되었습니다" 문구가 보여야 함
+■ 실제로 일어난 일: 버튼을 눌러도 아무 반응이 없고, Table Editor에도 새 줄이 없음
+■ Console 오류: new row violates row-level security policy for table "class_requests"
+먼저 원인을 설명하고, 원인과 관련된 부분만 고쳐줘.
+작동하는 다른 기능과 디자인은 바꾸지 마.</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 mb-3">같은 오류가 세 번 넘게 안 고쳐지면</h3>
+              <div class="prompt-editor" data-title="프롬프트 03 — 다른 방법 묻기"><textarea id="d7p03" class="prompt-editor__input">
+같은 문제가 계속 고쳐지지 않아.
+지금까지 시도한 방법을 정리하고, 다른 방법을 두 가지 제안해줘.
+아직 고치지는 마.</textarea></div>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 mb-3">고치다가 더 망가졌으면 — 마지막 Commit으로 돌아가기</h3>
+              <div class="prompt-editor" data-title="작성 틀 ④ — 되돌리기"><textarea id="d7t04" class="prompt-editor__input">
+마지막 Commit 이후에 [망가진 부분]이 제대로 작동하지 않아.
+마지막 Commit 이후에 바뀐 파일과 내용을 먼저 쉽게 설명해줘.
+그다음 마지막 Commit 상태로 되돌리려고 해. 되돌리기 전에 꼭 나에게 확인받아줘.</textarea></div>
+            </div>
+          </div>
+
+          <div class="mt-8 p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm">
+            <span class="font-bold text-emerald-800 block mb-2"><i class="fa-solid fa-floppy-disk mr-1" aria-hidden="true"></i>세이브 포인트 ① — 화면을 고치기 전에 Commit</span>
+            <p class="text-slate-700">이제부터 화면 배치를 여러 곳 고칩니다. 기능이 제대로 돌아가는 <strong>지금</strong> Stage → Commit(메시지 예: "꼭 필요한 기능 완성")을 해 두면, 화면을 고치다 망가져도 여기로 돌아올 수 있습니다.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 10 -->
+        <section id="sec-step-06">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>STEP 06. PC 화면 정리하기</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">한꺼번에 고쳐 달라고 하지 말고, <strong>문제 목록을 먼저 받은 뒤 내가 고른 것만</strong> 고칩니다. 그래야 마음에 드는 부분까지 바뀌지 않습니다.</p>
+
+          <div class="prompt-editor" data-title="프롬프트 04 — PC 화면 점검"><textarea id="d7p04" class="prompt-editor__input">
+PC 화면(가로 1400px)에서 화면 배치를 점검해줘.
+내용이 좌우로 너무 퍼진 곳, 간격이 제각각인 곳, 나란히 놓인 것의 높이가 어긋난 곳, 사진 비율이 서로 다른 곳을 찾아서 번호를 붙여 목록으로 보여줘.
+내가 고른 것만 고칠 거야. 아직 고치지 마.</textarea></div>
+
+          <div class="p-4 bg-white rounded-xl border border-slate-200 my-6 text-sm text-slate-700">
+            <span class="text-xs font-bold text-slate-500 block mb-2">목록을 받은 뒤에는 이렇게 고르기</span>
+            <p class="mb-2">"1번과 3번만 고쳐줘. 내용과 색은 그대로 둬."</p>
+            <p class="text-xs text-slate-500">고칠 때는 3번 표의 "우리는 이렇게 말해요" 칸처럼 원하는 모습을 우리말로 덧붙이면 더 정확합니다.</p>
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-3">카드나 사진 목록이 있다면</h3>
+          <div class="prompt-editor" data-title="작성 틀 ⑤ — 카드 줄 맞추기"><textarea id="d7t05" class="prompt-editor__input">
+[Section 이름]의 카드 배치만 정리해줘.
+PC에서는 카드가 한 줄에 한 줄에 [카드 개수]개씩 줄을 맞춰 보이게 해줘.
+카드 사이 간격을 똑같이 맞춰줘.
+사진이 있으면 모든 카드 사진을 같은 비율로 맞추고, 찌그러지지 않게 잘라서 보여줘.
+카드 내용과 전체 디자인은 바꾸지 마.</textarea></div>
+        </section>
+
+        <!-- SECTION 11 -->
+        <section id="sec-step-07-08">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>STEP 07~08. 내 사이트 공개하고 휴대폰으로 열어 보기</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">DAY 04에 MELLOW BEAN을 공개한 순서 그대로, 이번에는 <strong>내 최종 프로젝트 Repository</strong>를 공개합니다. 공개해 두면 내 휴대폰으로 진짜 화면을 볼 수 있습니다. 공개하기 전에 6번의 "누구나 볼 수 있다"를 한 번 더 떠올려 보세요.</p>
+
+          <h3 class="text-lg mt-10 mb-4 font-bold">STEP 07. 공개 전 점검하고 GitHub Pages로 공개하기 <span class="text-sm font-medium text-slate-500">— Claude Code 창에서 점검, 크롬의 GitHub에서 공개</span></h3>
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — VS Code의 Claude Code 창, 그다음 크롬의 GitHub</span>
+            <p class="text-slate-700 leading-relaxed">먼저 Claude Code 창에서 점검 프롬프트를 보냅니다. 그다음 크롬에서 <code>github.com</code>에 로그인하고 <b>DAY 06에 만든 새 Repository</b>를 엽니다. MELLOW BEAN Repository와 헷갈리지 않게 이름을 꼭 확인하세요.</p></div>
+          </div>
+
+          <div class="prompt-editor" data-title="프롬프트 05 — 공개 전 점검"><textarea id="d7p05" class="prompt-editor__input">
+이 프로젝트를 GitHub Pages로 공개하려고 해. 공개 전에 점검해줘.
+1. Secret Key, 비밀번호, 개인정보가 든 파일이 있는지
+2. 첫 페이지가 맨 위 폴더의 index.html인지
+3. 사진 · CSS · JS 경로 중 /로 시작하는 것이 있는지 (/images/a.jpg가 아니라 images/a.jpg여야 해)
+4. 코드에 적힌 파일 이름과 실제 파일 이름의 대소문자가 다른 곳이 있는지
+문제가 있으면 무엇을 고칠지 먼저 알려주고, 내가 허락하면 고쳐줘.</textarea></div>
+
+          <ol class="text-sm text-slate-700 leading-relaxed space-y-2 my-6 list-decimal pl-5">
+            <li>VS Code에서 Stage → Commit("공개 전 점검") → <b>Push</b>합니다.</li>
+            <li>크롬의 GitHub 탭에서 내 새 Repository를 열고 <b>Settings</b>를 누릅니다.</li>
+            <li>왼쪽 메뉴에서 <b>Pages</b>를 누릅니다.</li>
+            <li><b>Source</b>는 <b>Deploy from a branch</b>를 고릅니다.</li>
+            <li><b>Branch</b>는 <b>main</b>과 <b>/ (root)</b>를 고르고 <b>Save</b>를 누릅니다.</li>
+            <li>1~3분 뒤 새로고침하면 위쪽에 주소와 <b>Visit site</b>가 나타납니다.</li>
+          </ol>
+          <p class="text-xs text-slate-500 mb-6">Pages 메뉴에서 설정이 막혀 있다면 Repository가 Private인 경우입니다. 무료 계정은 Public Repository만 GitHub Pages를 쓸 수 있으니 <b>Settings</b> → <b>General</b> 맨 아래 <b>Danger Zone</b> → <b>Change visibility</b> → <b>Public</b>으로 바꾸세요. 메뉴 이름은 GitHub 업데이트에 따라 다를 수 있습니다.</p>
+
+          <div class="p-5 bg-indigo-50/60 border border-indigo-200 rounded-xl mb-6 text-sm">
+            <span class="font-bold text-indigo-900 block mb-2">내 최종 프로젝트 공개 주소</span>
+            <code class="block mb-3">https://내GitHub아이디.github.io/새저장소이름/</code>
+            <p class="text-slate-700">DAY 08 제출 때 이 주소를 씁니다. 메모장이나 즐겨찾기에 저장해 두세요.</p>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 mb-6">
+            <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center gap-2"><i class="fa-solid fa-right-to-bracket text-amber-600" aria-hidden="true"></i> 로그인을 쓰는 사이트라면 — 새 주소 한 줄 추가하기</h3>
+            <p class="text-sm text-amber-950 leading-relaxed mb-3">공개 주소가 새로 생겼으니, 로그인한 뒤 이 주소로 돌아올 수 있게 Supabase에 알려 줘야 합니다.</p>
+            <ol class="text-sm text-amber-950 leading-relaxed space-y-1.5 list-decimal pl-5">
+              <li>크롬의 Supabase 탭으로 바꿔 <b>Authentication</b> → <b>URL Configuration</b>으로 갑니다.</li>
+              <li><b>Redirect URLs</b>의 <b>Add URL</b>을 누릅니다.</li>
+              <li><code>https://아이디.github.io/새저장소이름/**</code>를 넣고 저장합니다.</li>
+            </ol>
+            <p class="text-xs text-amber-900/80 mt-3">구글의 승인된 JavaScript 원본은 DAY 05에 넣은 <code>https://아이디.github.io</code>가 그대로 쓰이니 건드리지 않아도 됩니다. 이 칸은 저장소 이름 없이 사이트 이름까지만 보기 때문입니다.</p>
+          </div>
+
+          <h3 class="text-lg mt-12 pt-10 mb-4 border-t border-dashed border-slate-200 font-bold">STEP 08. 내 휴대폰으로 열어 보고 문제 찾기 <span class="text-sm font-medium text-slate-500">— 내 휴대폰과 크롬 개발자 도구에서</span></h3>
+          <div class="flex items-start gap-3 p-4 mb-6 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-1" aria-hidden="true"></i>
+            <div><span class="font-bold text-indigo-900 block mb-1">어디서 하나요? — 내 휴대폰의 인터넷 앱</span>
+            <p class="text-slate-700 leading-relaxed">공개 주소를 휴대폰으로 옮기는 가장 쉬운 방법은 카카오톡 <b>나와의 채팅</b>입니다. PC 카카오톡에서 주소를 보내고, 휴대폰 카카오톡에서 그 주소를 누르면 열립니다.</p></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2"><i class="fa-solid fa-mobile-screen-button text-indigo-500 mr-1" aria-hidden="true"></i>실제 휴대폰으로 보기</span>
+              <ol class="text-slate-600 space-y-1 list-decimal pl-5">
+                <li>공개 주소를 복사합니다.</li>
+                <li>PC 카카오톡의 나와의 채팅에 붙여 넣어 보냅니다.</li>
+                <li>휴대폰 카카오톡에서 주소를 눌러 엽니다.</li>
+                <li>위에서 아래까지 천천히 내려 보며 4번의 "자주 보이는 문제"를 찾습니다. 보이면 휴대폰으로 캡처해 두세요.</li>
+              </ol>
+            </div>
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2"><i class="fa-solid fa-display text-indigo-500 mr-1" aria-hidden="true"></i>PC에서 휴대폰 화면 흉내 내기</span>
+              <ol class="text-slate-600 space-y-1 list-decimal pl-5">
+                <li>Live Server로 연 내 사이트에서 <kbd>F12</kbd>를 누릅니다.</li>
+                <li>왼쪽 위의 휴대폰 · 태블릿 모양 아이콘을 누릅니다(<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>).</li>
+                <li>위쪽 기종 목록에서 iPhone 같은 휴대폰을 하나 고릅니다.</li>
+                <li>다 봤으면 같은 아이콘을 다시 눌러 PC 화면으로 돌아옵니다.</li>
+              </ol>
+              <p class="text-xs text-slate-500 mt-2">고치는 동안에는 이 방법으로 바로바로 보고, 마지막에 실제 휴대폰으로 확인합니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 12 -->
+        <section id="sec-step-09-10">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>STEP 09~10. 휴대폰 화면 맞추고 넘치는 곳 고치기</span></h2>
+
+          <div class="p-4 mb-6 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-700">
+            <span class="font-bold text-emerald-800"><i class="fa-solid fa-floppy-disk mr-1" aria-hidden="true"></i>세이브 포인트 ② — 보내기 전에 Commit</span> · 휴대폰 화면 맞추기는 여러 파일을 한꺼번에 고치는 작업이라 다른 곳이 망가지기 쉽습니다. 보내기 전에 한 번 더 Commit하세요(메시지 예: "PC 화면 배치 정리").
+          </div>
+
+          <h3 class="text-lg mt-10 mb-4 font-bold">STEP 09. 휴대폰 화면 맞추기 <span class="text-sm font-medium text-slate-500">— Claude Code 창에서, Plan 모드로</span></h3>
+          <p class="text-sm text-slate-600 mb-4">바꿀 곳이 많은 요청이라 DAY 02에서 배운 <strong>Plan 모드</strong>로 보내면 좋습니다. 고치기 전에 계획을 먼저 보여 주니, 읽어 보고 괜찮을 때 진행하세요. STEP 08에서 찍은 캡처가 있으면 함께 붙여 넣으세요.</p>
+          <div class="prompt-editor" data-title="프롬프트 06 — 휴대폰 화면 맞추기"><textarea id="d7p06" class="prompt-editor__input">
+PC 화면 배치는 그대로 두고, 휴대폰에서도 보기 좋게 화면을 맞춰줘.
+먼저 지금 구조를 확인하고 휴대폰에서 깨질 수 있는 부분을 알려줘. 그다음 필요한 부분만 고쳐줘.
+특히 이 부분을 확인해줘.
+1. Header와 메뉴바 2. 첫 화면 배치 3. 카드 줄 맞춤 4. 사진 크기 5. 입력칸 6. 버튼 크기 7. 화면 밖으로 넘치는 곳
+버튼과 입력칸은 손가락으로 누르기 편한 크기로 해줘.</textarea></div>
+
+          <h3 class="text-lg mt-12 pt-10 mb-4 border-t border-dashed border-slate-200 font-bold">STEP 10. 가로로 밀리는 곳 고치기 <span class="text-sm font-medium text-slate-500">— 같은 Claude Code 창에서</span></h3>
+          <div class="prompt-editor" data-title="프롬프트 07 — 넘치는 곳 찾기"><textarea id="d7p07" class="prompt-editor__input">
+휴대폰 화면에서 가로로 밀리거나 화면 밖으로 넘치는 곳이 있는지 확인해줘.
+있다면 어떤 요소가 화면보다 넓은지 먼저 찾아줘.
+원인을 설명한 다음 그 요소만 고쳐줘.
+전체에 overflow: hidden을 걸어서 숨기지 말고, 넘치는 원인을 찾아서 고쳐줘.</textarea></div>
+          <p class="text-xs text-slate-500 mt-3">넘치는 부분을 숨기면 당장은 깔끔해 보여도, 잘린 버튼이나 글자는 그대로 남습니다. 원인이 된 요소를 찾아 고쳐야 합니다.</p>
+
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mt-8 text-sm">
+            <span class="font-bold text-slate-900 block mb-3"><i class="fa-solid fa-magnifying-glass text-indigo-500 mr-1" aria-hidden="true"></i>고친 뒤 휴대폰에서 다시 확인하기</span>
+            <ol class="text-slate-700 space-y-1.5 list-decimal pl-5">
+              <li>개발자 도구의 휴대폰 화면으로 먼저 봅니다.</li>
+              <li>괜찮으면 Stage → Commit("휴대폰 화면 정리") → Push합니다.</li>
+              <li>1~2분 뒤 휴대폰에서 공개 주소를 새로고침합니다. 예전 화면이 보이면 조금 더 기다렸다가 다시 새로고침하세요.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 13 -->
+        <section id="sec-step-11">
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>STEP 11. 처음부터 다시 확인하기</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">화면을 많이 고친 날은 잘 되던 기능이 망가지기 쉽습니다. STEP 04에서 받은 확인 목록을 PC와 휴대폰에서 <strong>처음부터 다시</strong> 눌러 보세요. AI에게도 한 번 점검을 맡깁니다.</p>
+
+          <div class="prompt-editor" data-title="프롬프트 08 — 전체 다시 점검"><textarea id="d7p08" class="prompt-editor__input">
+지금 프로젝트의 꼭 필요한 기능을 처음부터 다시 점검해줘.
+새로운 기능이나 디자인은 추가하지 마.
+다음 항목을 중심으로 확인해줘.
+1. 메뉴바 2. 행동 버튼 3. 주요 Section 4. 입력칸 5. Database 기능 6. 사진 7. PC 화면 배치 8. 휴대폰 화면
+잘 작동하는 부분은 고치지 말고, 실제로 문제가 있는 부분만 알려줘.
+문제가 있으면 먼저 설명한 다음 필요한 부분만 고쳐줘.</textarea></div>
+
+          <p class="text-sm text-indigo-700 font-semibold text-center mt-6">핵심 — "고쳤다"에서 끝내지 말고, 다른 곳이 망가지지 않았는지까지 직접 눌러 보고 확인해야 합니다.</p>
+        </section>
+
+        <!-- SECTION 14 -->
+        <section id="sec-step-12">
+          <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>STEP 12. CLAUDE.md 정리하고 오늘 작업 저장하기</span></h2>
+
+          <p class="text-sm text-slate-600 mb-6">오늘 끝낸 일과 새로 정한 것, 남은 일을 CLAUDE.md에 적어 두면 다음 시간에 새 대화를 열어도 AI가 바로 이어서 일합니다.</p>
+
+          <div class="prompt-editor" data-title="프롬프트 09 — CLAUDE.md 정리"><textarea id="d7p09" class="prompt-editor__input">
+오늘 작업을 바탕으로 CLAUDE.md를 정리해줘.
+- 꼭 필요한 기능 중 끝난 것에 (완료) 표시
+- 오늘 새로 정한 디자인 결정이 있으면 디자인 결정에 추가
+- 맨 아래에 "다음에 할 일"을 만들고, 아직 남은 오류 · 다듬을 곳 · 제출 전에 다시 확인할 기능을 중요한 순서대로 적기
+- 공개 주소도 한 줄 적어 두기
+새 기능은 추가하지 마.</textarea></div>
+
+          <div class="flex items-start gap-3 p-4 my-6 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700">
+            <i class="fa-solid fa-floppy-disk text-indigo-500 mt-1" aria-hidden="true"></i>
+            <p><strong>세이브 포인트 ③ — 오늘 작업 저장하기</strong> — □ Stage → Commit(메시지 예: "기능 완성 · 휴대폰 화면 정리") → Push까지 했나요? Push하고 1~2분 뒤 휴대폰에서 공개 주소를 마지막으로 한 번 열어 보세요.</p>
+          </div>
+
+          <div class="p-5 bg-white border border-slate-200 rounded-xl text-sm">
+            <span class="font-bold text-slate-900 block mb-3"><i class="fa-solid fa-magnifying-glass text-indigo-500 mr-1" aria-hidden="true"></i>오늘 여기까지 왔는지 확인하기</span>
+            <ul class="space-y-1.5 text-slate-700">
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>꼭 필요한 기능이 대부분 작동하나?</li>
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>공개 주소가 내 휴대폰에서 열리나?</li>
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>PC와 휴대폰 모두에서 가로로 밀리지 않나?</li>
+              <li><i class="fa-regular fa-square text-slate-400 mr-2" aria-hidden="true"></i>CLAUDE.md에 다음에 할 일이 적혀 있나?</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 15 -->
+        <section id="sec-glossary">
+          <h2 class="doc-h2"><span class="doc-h2__num">15.</span><span>오늘 배운 말 한눈에 보기</span></h2>
+          <p class="text-sm text-slate-600 mb-5">왼쪽은 개발자들이 쓰는 말, 오른쪽은 우리가 AI에게 쓰면 되는 말입니다. 왼쪽은 AI 답에 나오면 알아보는 정도면 됩니다.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse min-w-[520px]">
+              <thead><tr class="bg-slate-100 text-left"><th class="p-3 border border-slate-200 font-bold text-slate-700">개발자들은</th><th class="p-3 border border-slate-200 font-bold text-slate-700">우리는 이렇게 말해요</th></tr></thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Testing</td><td class="p-3 border border-slate-200">직접 눌러 보며 확인하기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Debugging</td><td class="p-3 border border-slate-200">원인 찾아 오류 고치기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Regression</td><td class="p-3 border border-slate-200">고친 뒤 다시 확인하기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Container · Max Width</td><td class="p-3 border border-slate-200">가운데로 모으고 최대 너비 정하기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Flexbox · Grid</td><td class="p-3 border border-slate-200">나란히 놓기 · 줄 맞춰 놓기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Gap · Alignment</td><td class="p-3 border border-slate-200">사이 간격 · 가운데 맞추기</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Aspect Ratio · Overflow</td><td class="p-3 border border-slate-200">사진 비율 · 화면 밖으로 넘침</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 border border-slate-200 font-bold bg-slate-50/50 text-slate-500">Responsive · Breakpoint</td><td class="p-3 border border-slate-200">휴대폰 화면 맞추기 · 배치가 바뀌는 너비</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 16 -->
+        <section id="sec-summary" class="bg-slate-900 rounded-2xl p-8 sm:p-12 text-white">
+          <h2 class="doc-h2"><span class="doc-h2__num">16.</span><span>DAY 07 정리 & 다음 수업</span></h2>
+
+          <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-4">오늘의 결과물</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10 text-sm">
+            <div class="p-4 bg-white/10 rounded-xl"><strong>내 최종 프로젝트</strong> — 꼭 필요한 기능 완성, 오류 수정, PC · 휴대폰 화면 정리</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>공개 주소</strong> — 아이디.github.io/새저장소이름/ (내 휴대폰에서 확인)</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>Supabase</strong> — 쓰던 프로젝트에 내 사이트용 새 표</div>
+            <div class="p-4 bg-white/10 rounded-xl"><strong>CLAUDE.md</strong> — 완료 표시 · 다음에 할 일 · 공개 주소</div>
+          </div>
+
+          <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-4">오늘 기억할 것</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10 text-sm">
+            <div class="p-4 bg-white/10 rounded-xl">화면에 있다고 작동하는 것은 아닙니다. 직접 눌러 보고 확인해야 합니다.</div>
+            <div class="p-4 bg-white/10 rounded-xl">오류는 다섯 가지를 함께 말하고, 하나씩 고칩니다.</div>
+            <div class="p-4 bg-white/10 rounded-xl">화면 배치는 영어 용어 대신 원하는 모습을 우리말로 말하면 됩니다.</div>
+            <div class="p-4 bg-white/10 rounded-xl">GitHub Pages는 사이트도 코드도 공개됩니다. 비밀 정보는 넣지 않아야 합니다.</div>
+          </div>
+
+          <div class="border-t border-white/10 pt-8">
+            <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-4">다음 수업 예고 — DAY 08</h3>
+            <p class="text-lg font-bold mb-3">최종 프로젝트 완성 — 다듬기 · 최종 점검 · 제출</p>
+            <p class="text-sm text-indigo-100/90">새 기능 추가를 멈추고 디자인을 다듬은 뒤, 공개 주소에서 마지막으로 점검하고 제출합니다. 파일 경로와 주소, 내 도메인 연결, MCP도 알아봅니다. 시작할 때 CLAUDE.md의 "다음에 할 일"부터 열어 보세요.</p>
+          </div>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
