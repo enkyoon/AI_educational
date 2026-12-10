@@ -66,7 +66,7 @@ window.DAY_NAV = {
     { day: 5, title: "CapCut 편집 · AI 배경음악 · 썸네일 · 이미지 릴스", href: "../day05/index.html" },
     { day: 6, title: "Flow 캐릭터로 짧은 애니메이션 만들기", href: "../day06v2/index.html" },
     { day: 7, title: "AI 목소리(TTS)로 만드는 내 캐릭터 인터뷰 영상", href: "../day07v2/index.html" },
-    { day: 8, title: "내 캐릭터 뮤직비디오 만들기 · 이모티콘 세트", href: "../day08v2/index.html" }
+    { day: 8, title: "영상 꿀팁 · 내 캐릭터 뮤직비디오 · 이모티콘 세트", href: "../day08v2/index.html" }
   ],
   "수학학원 AI 활용 특강": [
     { day: 1, title: "AI 활용 기초와 학원 자료 분석", href: "../day01/index.html" },
