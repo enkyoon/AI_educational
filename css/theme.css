@@ -48,6 +48,18 @@ body {
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
 }
+/* 줄바꿈: 마지막 줄에 한 단어만 남지 않게, 제목은 줄 길이를 고르게 */
+p, li, td, th, dd, figcaption, summary, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+/* 넓은 간격(.roomy를 main에 붙인 페이지): 글줄 사이와 상자 안쪽 여백을 넓게 */
+#mainContent.roomy p, #mainContent.roomy li, #mainContent.roomy td, #mainContent.roomy th,
+#mainContent.roomy summary, #mainContent.roomy figcaption { line-height: 1.85; }
+#mainContent.roomy .p-4 { padding: 1.25rem 1.5rem; }
+#mainContent.roomy .p-5 { padding: 1.5rem 1.75rem; }
+#mainContent.roomy .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.6rem; }
+#mainContent.roomy .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+#mainContent.roomy .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.85rem; }
 
 /* 키보드 사용자를 위한 포커스 표시 */
 :focus-visible {
