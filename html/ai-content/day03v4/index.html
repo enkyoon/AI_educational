@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 03. 흰 배경 제품 사진 한 장으로 광고 만들기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 03. 흰 배경 제품 사진 한 장으로 광고 만들기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 콘텐츠제작" data-day="3">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 스마트스튜디오</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 4주(28일) 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 스마트스튜디오</span><span class="day-select__day">DAY 03</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 스마트스튜디오 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>16개 세션</span>
+    </div>
+    <nav class="toc">
+      <p class="toc-group">PART A · 흰 배경 제품 사진 한 장</p>
+      <a href="#sec-overview" class="toc-link">1. 오늘의 수업</a>
+      <a href="#sec-flow" class="toc-link">2. 오늘 배우는 내용 & 전체 흐름</a>
+      <a href="#sec-product" class="toc-link">3. 실습: 흰 배경 제품 사진 만들기</a>
+      <a href="#sec-cutout" class="toc-link">4. 실습: 제품만 남기고 배경 지우기</a>
+      <p class="toc-group">PART B · 글자는 왜 따로 넣을까</p>
+      <a href="#sec-draft" class="toc-link">5. 실습: 글자까지 넣은 광고를 AI에게 맡겨 보기</a>
+      <a href="#sec-fail" class="toc-link">6. 실습: 글자만 옮겨 달라고 해 보기</a>
+      <a href="#sec-layer" class="toc-link">7. 글자를 따로 넣어야 고칠 수 있습니다</a>
+      <p class="toc-group">PART C · Canva로 완성하기</p>
+      <a href="#sec-canva" class="toc-link">8. Canva 처음 열어 보기</a>
+      <a href="#sec-tools" class="toc-link">9. 실습: Canva 기본 도구 익히기</a>
+      <a href="#sec-layout" class="toc-link">10. 보기 좋은 광고는 자리부터 정합니다</a>
+      <a href="#sec-make" class="toc-link">11. 실습: 시안을 보고 Canva에서 따라 만들기</a>
+      <a href="#sec-edit" class="toc-link">12. 실습: 가격이 바뀌었을 때 고쳐 보기</a>
+      <p class="toc-group">PART D · 마무리</p>
+      <a href="#sec-story" class="toc-link">13. 실습: 세로 9:16 버전 만들기</a>
+      <a href="#sec-stuck" class="toc-link">14. 막혔을 때 이렇게 하세요</a>
+      <a href="#sec-outcome" class="toc-link">15. 오늘의 결과물</a>
+      <a href="#sec-summary" class="toc-link">16. 오늘의 핵심 & 다음 수업</a>
+    </nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content roomy" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 03</span><span>AI 스마트스튜디오</span></p>
+          <h1>흰 배경 제품 사진 한 장으로 광고 만들기</h1>
+          <p class="doc-lead">오늘은 새 제품 사진 한 장을 Gemini로 만들고, 그 사진으로 Canva에서 광고 이미지를 완성합니다. AI가 만든 광고는 시안으로 보고, 글자는 Canva에서 직접 넣어 언제든 고칠 수 있게 만듭니다.</p>
+        </section>
+
+        <!-- SECTION 1: 오늘의 수업 -->
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>오늘의 수업</span></h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-6">
+              <span class="text-xs font-semibold text-slate-400 block mb-2">수업 난이도</span>
+              <p class="text-slate-800 font-semibold text-base leading-relaxed">Gemini로 제품 사진을 바꿔 본 초보자</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-6">
+              <span class="text-xs font-semibold text-slate-400 block mb-2">수업방식</span>
+              <p class="text-slate-800 font-semibold text-base leading-relaxed">Gemini로 사진과 시안을 만들고, Canva에서 직접 따라 만드는 실습</p>
+            </div>
+          </div>
+          <div class="bg-pink-50/70 border border-pink-100 rounded-xl p-6 mb-16">
+            <span class="text-xs font-semibold text-pink-500 block mb-2">핵심목표</span>
+            <p class="text-pink-900 font-bold text-base leading-relaxed">사진은 AI로 만들고, 글자는 Canva에서 따로 넣어 고칠 수 있는 광고 이미지 완성하기</p>
+          </div>
+
+          <div class="p-5 bg-white border border-slate-200 rounded-xl">
+            <span class="text-xs font-bold text-pink-700 block mb-2"><i class="fa-solid fa-store mr-1" aria-hidden="true"></i> 실제 쇼핑몰에서는 이렇게 합니다</span>
+            <p class="text-sm text-slate-700 leading-relaxed mb-2">쇼핑몰은 제품마다 <strong>흰 배경 제품 사진</strong>을 먼저 준비합니다. 그리고 그 사진 한 장으로 배경을 바꾸고 문구를 얹어 광고를 여러 개 만듭니다. 할인 행사가 바뀌면 사진은 그대로 두고 글자만 고칩니다.</p>
+            <p class="text-sm text-slate-700 leading-relaxed">오늘 우리도 같은 순서로 해 봅니다. 사진은 찍지 않고, Gemini로 제품 한 장을 만드는 데서 시작합니다.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 흐름 -->
+        <section id="sec-flow">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>오늘 배우는 내용 & 전체 흐름</span></h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 bg-pink-50/50 border border-pink-200 rounded-2xl">
+              <span class="text-xs font-bold text-pink-700 block mb-8">Gemini에서 하는 일</span>
+              <div class="space-y-1 text-center text-sm font-semibold text-slate-800">
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">흰 배경 제품 사진 만들기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">배경 지우기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-pink-600 text-white rounded-lg">글자 넣은 광고 시안 받기</div>
+              </div>
+            </div>
+            <div class="p-6 bg-pink-50/50 border border-pink-200 rounded-2xl">
+              <span class="text-xs font-bold text-pink-700 block mb-8">Canva에서 하는 일</span>
+              <div class="space-y-1 text-center text-sm font-semibold text-slate-800">
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">기본 도구 익히기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-white rounded-lg border border-pink-100">시안 보고 따라 만들기 · 글자 고치기</div>
+                <div class="flex justify-center text-pink-500"><i class="fa-solid fa-arrow-down text-xs"></i></div>
+                <div class="p-2.5 bg-pink-600 text-white rounded-lg">정사각형 · 세로 광고 완성</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: 흰 배경 제품 -->
+        <section id="sec-product">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>실습: 흰 배경 제품 사진 만들기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-6">실습 SET 01</p>
+          <p class="text-sm text-slate-600 mb-8">오늘은 텀블러 말고 <strong>새 제품</strong>으로 합니다. 향초, 비누, 무선 이어폰, 휴대폰 케이스처럼 팔고 싶은 물건을 하나 정하세요. 색과 재질, 모양까지 정해 두면 좋습니다.</p>
+          <p class="text-sm text-slate-600 mb-12">배경은 <strong>아무것도 없는 흰색</strong>으로 요청합니다. 흰 배경 사진은 쇼핑몰 목록에 바로 쓸 수 있고, 나중에 배경을 지우거나 바꾸기도 쉽습니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 새 채팅에서 제품 사진 요청하기</h3>
+          <div class="prompt-editor" data-title="작성 틀 ① — 흰 배경 제품 사진"><textarea id="tpl01" class="prompt-editor__input">
+[제품 설명] 제품 사진을 만들어줘.
+배경은 [배경].
+[제품 위치와 그림자]
+[넣지 말 것]
+비율은 [비율]로 해줘.</textarea></div>
+<div class="prompt-example" data-summary="막히면 예시 보기 — 다른 제품(선크림)으로 쓴 예">하늘색 무광 튜브에 흰 뚜껑이 달린 선크림 제품 사진을 만들어줘.
+배경은 아무것도 없는 흰색으로 해줘.
+제품은 가운데에 세워 두고, 바닥에 그림자만 살짝 넣어줘.
+로고나 글자는 넣지 말아줘.
+비율은 정사각형 1:1로 해줘.</div>
+          <p class="text-sm text-slate-500 mt-4 mb-8">예시는 <strong>선크림</strong>입니다. 그대로 복사하지 말고 <strong>내가 고른 제품</strong>으로 바꿔 쓰세요.</p>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 확인하고 저장하기</h3>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-8">
+            <p class="text-sm font-bold text-slate-900 mb-6 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 확인하기</p>
+            <ul class="space-y-4 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>배경이 정말 흰색인가? (회색 벽이나 책상이 생기지 않았나)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제품에 이상한 글자나 로고가 그려지지 않았나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제품 모양이 어색하지 않나? (뚜껑이 두 개라든가, 손잡이가 끊겼다든가)</span></li>
+            </ul>
+          </div>
+          <div class="flex items-start gap-5 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-1"></i>
+            <p>마음에 드는 사진을 <strong>"제품 사진"</strong>으로 정하고 꼭 저장하세요. 오늘 만드는 광고는 모두 이 사진에서 시작합니다. 마음에 안 들면 DAY 02에서 배운 대로 한 가지씩 고쳐 다시 요청하세요.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 4: 배경 지우기 -->
+        <section id="sec-cutout">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>실습: 제품만 남기고 배경 지우기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-6">실습 SET 02</p>
+          <p class="text-sm text-slate-600 mb-8">광고를 만들다 보면 분홍 배경에도, 남색 배경에도 같은 제품을 올리고 싶어집니다. 그럴 때 제품만 오려 낸 사진이 있으면 편합니다. 배경을 지운 사진을 <strong>투명 배경 사진</strong>이라고 부르고, 보통 <strong>PNG</strong> 파일로 저장합니다.</p>
+          <p class="text-sm text-slate-600 mb-12">Canva에도 배경 지우기 버튼이 있지만 <strong>유료(Pro) 기능</strong>입니다. 그래서 배경은 Gemini에서 지워 갑니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 제품 사진을 첨부하고 배경 지우기</h3>
+          <div class="prompt-editor" data-title="작성 틀 ② — 배경 지우기"><textarea id="tpl02" class="prompt-editor__input">
+첨부한 이미지의 [제품]은 그대로 두고
+[지울 것]
+[저장 형식]</textarea></div>
+<div class="prompt-example" data-summary="막히면 예시 보기 — 선크림으로 쓴 예">첨부한 이미지의 선크림은 그대로 두고
+배경과 그림자만 모두 지워줘.
+배경이 투명한 PNG 파일로 만들어줘.</div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 정말 투명한지 확인하기</h3>
+          <p class="text-sm text-slate-600 mb-8">투명한 부분은 흔히 <strong>회색·흰색 바둑판 무늬</strong>로 보입니다. 그런데 AI가 이 바둑판 무늬를 <strong>그림으로 그려 버리는</strong> 경우가 있습니다. 다음 Canva 실습에서 올려 보면 바로 알 수 있습니다.</p>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-8">
+            <p class="text-sm font-bold text-slate-900 mb-6 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 확인하기</p>
+            <ul class="space-y-4 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제품이 처음 사진과 같은가? (색 · 모양 · 크기)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>내려받은 파일 이름이 <strong>.png</strong>로 끝나는가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제품 테두리가 깔끔하게 잘렸나? (하얀 테두리가 남지 않았나)</span></li>
+            </ul>
+          </div>
+          <div class="flex items-start gap-5 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-1"></i>
+            <p>여러 번 해도 투명하게 안 되면 괜찮습니다. 이렇게 바꿔 요청하세요. <strong>"첨부한 이미지의 ○○는 그대로 두고, 배경만 [광고에 쓸 색] 단색으로 바꿔줘."</strong> 광고 배경과 같은 색으로 받아 두면 Canva에서 오려 낸 것처럼 쓸 수 있습니다.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 5: 시안 -->
+        <section id="sec-draft">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>실습: 글자까지 넣은 광고를 AI에게 맡겨 보기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-6">실습 SET 03</p>
+          <p class="text-sm text-slate-600 mb-12">이번에는 Gemini에게 광고 이미지를 통째로 맡겨 봅니다. 제목과 가격까지 넣어 달라고 하세요. 요즘 AI는 글자도 꽤 잘 씁니다. 결과가 그럴듯하게 나올 겁니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 제품 사진을 첨부하고 광고 요청하기</h3>
+          <p class="text-sm text-slate-600 mb-8">3번에서 저장한 <strong>흰 배경 제품 사진</strong>을 첨부하세요. 문구는 짧게 정합니다. 제목 한 줄, 가격 한 줄이면 충분합니다.</p>
+          <div class="prompt-editor" data-title="작성 틀 ③ — 글자 넣은 광고 시안"><textarea id="tpl03" class="prompt-editor__input">
+첨부한 이미지의 [제품]은 그대로 두고
+인스타그램 광고 이미지로 만들어줘.
+[배경]
+[제목 문구]
+[가격 · 작은 문구]
+비율은 [비율]로 새로 만들어줘.</textarea></div>
+<div class="prompt-example" data-summary="막히면 예시 보기 — 선크림으로 쓴 예">첨부한 이미지의 선크림은 그대로 두고
+인스타그램 광고 이미지로 만들어줘.
+배경은 연한 하늘색 단색으로 해줘.
+위쪽에 "여름엔 가볍게"라고 크게 넣어줘.
+아래쪽에 "50ml · 23,000원"이라고 작게 넣어줘.
+비율은 정사각형 1:1로 새로 만들어줘.</div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 시안으로 저장하기</h3>
+          <p class="text-sm text-slate-600 mb-8">글자가 틀리지 않았는지 한 글자씩 확인하고 저장하세요. 이 이미지는 완성본이 아니라 <strong>시안</strong>입니다. 시안은 "이런 느낌으로 만들면 어떨까" 하고 미리 보는 그림입니다. 조금 뒤 Canva에서 이 시안을 보고 따라 만듭니다.</p>
+          <div class="p-4 bg-pink-50 border border-pink-200 rounded-xl text-sm text-pink-950"><i class="fa-solid fa-lightbulb text-pink-600 mr-1" aria-hidden="true"></i>마음에 드는 시안이 안 나오면 배경색이나 글자 위치를 바꿔 두세 번 더 받아 보세요. 디자이너도 시안을 여러 개 그려 보고 하나를 고릅니다.</div>
+        </section>
+
+        <!-- SECTION 6: 직접 겪기 -->
+        <section id="sec-fail">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>실습: 글자만 옮겨 달라고 해 보기</span></h2>
+          <p class="text-sm text-slate-600 mb-12">시안이 마음에 들었다고 해 봅시다. 그런데 제목을 조금 아래로 내리고, 색만 바꾸고 싶어졌습니다. Gemini에게 그대로 부탁해 보세요.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 같은 채팅에서 이어서 요청하기</h3>
+          <div class="prompt-editor" data-title="작성 틀 ④ — 글자만 고쳐 달라고 하기"><textarea id="tpl04" class="prompt-editor__input">
+다른 건 모두 그대로 두고
+제목 글자만 [옮길 위치]로 옮겨줘.
+글자 색은 [바꿀 색]으로 바꿔줘.</textarea></div>
+<div class="prompt-example" data-summary="막히면 예시 보기">다른 건 모두 그대로 두고
+제목 글자만 화면 가운데로 옮겨줘.
+글자 색은 진한 남색으로 바꿔줘.</div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 무엇이 달라졌는지 찾아보기</h3>
+          <p class="text-sm text-slate-600 mb-8">채팅창을 위로 올려 앞의 시안과 새 이미지를 번갈아 보세요. 글자만 바뀌었나요?</p>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-12">
+            <p class="text-sm font-bold text-slate-900 mb-6 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 확인하기</p>
+            <ul class="space-y-4 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제품 모양이나 크기가 조금 달라지지 않았나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글꼴이 바뀌거나 글자 한두 개가 틀리지 않았나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>말하지 않은 곳(가격 위치, 배경 색)이 바뀌지 않았나?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>"조금만 더 아래로"처럼 원하는 만큼 정확히 옮겨지나?</span></li>
+            </ul>
+          </div>
+          <p class="text-sm text-slate-700">잘 되는 경우도 있습니다. 하지만 대부분은 글자만 움직이는 게 아니라 <strong>그림 전체를 새로 그립니다.</strong> 그래서 고칠 때마다 다른 곳도 조금씩 바뀝니다. 왜 그런지 다음 장에서 봅시다.</p>
+        </section>
+
+        <!-- SECTION 7: 레이어 -->
+        <section id="sec-layer">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>글자를 따로 넣어야 고칠 수 있습니다</span></h2>
+          <p class="text-sm text-slate-600 mb-12">AI가 만든 광고 이미지는 글자까지 한 장에 <strong>찍혀 나온 사진</strong>입니다. 겉으로는 글자처럼 보여도, 컴퓨터에게는 그냥 색이 칠해진 점들입니다. 그러니 글자만 집어서 옮길 수가 없습니다.</p>
+
+          <figure class="mb-12 p-5 bg-white border border-slate-200 rounded-2xl">
+            <svg viewBox="0 0 640 260" class="w-full h-auto" role="img" aria-label="왼쪽은 글자까지 한 장에 인쇄된 종이, 오른쪽은 배경, 제품, 글자가 따로 떨어진 세 장">
+              <!-- 왼쪽: 인쇄 -->
+              <text x="150" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">AI가 만든 광고</text>
+              <rect x="60" y="44" width="180" height="180" rx="10" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="128" y="96" width="44" height="88" rx="10" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
+              <rect x="134" y="84" width="32" height="16" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+              <text x="150" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">여름엔 가볍게</text>
+              <text x="150" y="208" text-anchor="middle" font-size="12" fill="#334155">23,000원</text>
+              <text x="150" y="250" text-anchor="middle" font-size="13" fill="#64748b">한 장에 인쇄된 종이</text>
+              <!-- 가운데 -->
+              <text x="320" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#db2777">vs</text>
+              <!-- 오른쪽: 스티커 -->
+              <text x="490" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">Canva에서 만든 광고</text>
+              <rect x="430" y="84" width="150" height="130" rx="10" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2"/>
+              <text x="590" y="206" font-size="12" fill="#64748b">배경</text>
+              <g transform="translate(-18,-22)">
+                <rect x="470" y="96" width="38" height="76" rx="9" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
+                <rect x="475" y="86" width="28" height="14" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                <text x="516" y="150" font-size="12" fill="#64748b">제품</text>
+              </g>
+              <g>
+                <rect x="400" y="40" width="140" height="30" rx="6" fill="#ffffff" stroke="#db2777" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="470" y="61" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">여름엔 가볍게</text>
+                <text x="548" y="60" font-size="12" fill="#db2777">글자</text>
+              </g>
+              <text x="490" y="250" text-anchor="middle" font-size="13" fill="#64748b">따로 붙인 스티커 여러 장</text>
+            </svg>
+          </figure>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl"><span class="text-xs font-bold text-slate-500 block mb-2">한 장에 인쇄된 종이</span><p class="text-sm text-slate-700">글자를 옮기려면 종이를 <strong>새로 인쇄</strong>해야 합니다. 새로 인쇄하면 그림도 조금씩 달라집니다.</p></div>
+            <div class="p-5 bg-pink-50/60 border-2 border-pink-200 rounded-xl"><span class="text-xs font-bold text-pink-700 block mb-2">따로 붙인 스티커</span><p class="text-sm text-slate-700">글자 스티커만 <strong>떼서 옮기거나 바꾸면</strong> 됩니다. 제품과 배경은 손대지 않습니다.</p></div>
+          </div>
+
+          <div class="p-5 bg-pink-50 border-l-4 border-pink-500 rounded-r-xl mb-12">
+            <p class="text-sm font-bold text-pink-900 mb-2">레이어 <span class="text-xs font-medium text-pink-700">(layer, 층)</span></p>
+            <p class="text-sm text-slate-700">이렇게 따로 떨어져 겹쳐 있는 한 장 한 장을 <strong>레이어</strong>라고 부릅니다. 배경 한 장, 제품 한 장, 글자 한 장이 위아래로 쌓여 있는 셈입니다. Canva와 포토샵은 이 레이어를 나눠서 다루는 프로그램입니다.</p>
+          </div>
+
+          <div class="p-6 bg-pink-600 text-white rounded-2xl mb-12">
+            <p class="text-base font-bold mb-6">글자가 들어간 AI 이미지는 완성본이 아니라 시안입니다</p>
+            <p class="text-sm leading-relaxed text-pink-50">가격은 바뀌고, 행사 날짜도 바뀌고, 오타도 생깁니다. 그때마다 AI에게 다시 그려 달라고 하면 제품까지 달라집니다. 그래서 실제 광고를 만들 때는 <strong class="text-white">사진은 AI로, 글자는 Canva나 포토샵에서 따로</strong> 넣습니다. AI가 만든 시안은 "이런 배치로 하자"는 참고 그림으로 쓰고, Canva에서 그대로 따라 만듭니다.</p>
+          </div>
+          <p class="text-xs text-slate-500 mb-16">최근 Gemini에도 이미지를 부분별로 나눠 고치는 기능이 나오고 있습니다. 그래도 한글 글꼴을 고르고 글자 크기와 간격을 내 마음대로 맞추려면 Canva가 가장 확실합니다.</p>
+
+          <details class="group border border-dashed border-slate-300 rounded-xl bg-slate-50">
+            <summary class="cursor-pointer p-4 text-sm font-semibold text-slate-700 flex items-center gap-2">
+              <i class="fa-solid fa-circle-question text-pink-500" aria-hidden="true"></i> 생각해 보기 — 이럴 땐 Gemini일까요, Canva일까요?
+              <span class="ml-auto text-xs font-semibold px-2.5 py-1 rounded-md bg-pink-600 text-white"><span class="group-open:hidden">클릭해서 펼치기 ▾</span><span class="hidden group-open:inline">접기 ▴</span></span>
+            </summary>
+            <div class="px-4 pb-5 text-sm text-slate-700">
+              <ul class="space-y-4">
+                <li class="p-3 bg-white border border-slate-200 rounded-lg">① 가격을 23,000원에서 19,900원으로 바꾸기 <span class="block mt-1 text-pink-700 font-semibold">Canva — 글자만 고치면 됩니다.</span></li>
+                <li class="p-3 bg-white border border-slate-200 rounded-lg">② 배경을 바닷가 모래사장으로 바꾸기 <span class="block mt-1 text-pink-700 font-semibold">Gemini — 새 그림이 필요합니다.</span></li>
+                <li class="p-3 bg-white border border-slate-200 rounded-lg">③ 제목 글꼴을 더 굵은 것으로 바꾸기 <span class="block mt-1 text-pink-700 font-semibold">Canva — 글꼴은 Canva에서 고릅니다.</span></li>
+                <li class="p-3 bg-white border border-slate-200 rounded-lg">④ 제품 옆에 조개껍데기 소품 더하기 <span class="block mt-1 text-pink-700 font-semibold">Gemini — 사진 속 물건은 Gemini에서 만듭니다.</span></li>
+              </ul>
+              <p class="mt-6 text-slate-600">글자 일은 Canva, 그림 일은 Gemini. 이렇게 나눠 생각하면 됩니다.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- SECTION 8: Canva 처음 -->
+        <section id="sec-canva">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>Canva 처음 열어 보기</span></h2>
+          <p class="text-sm text-slate-600 mb-12"><strong>Canva(캔바)</strong>는 인터넷 창에서 바로 쓰는 디자인 프로그램입니다. 설치할 필요가 없고, 무료로도 오늘 할 일은 모두 할 수 있습니다. 광고, 카드뉴스, 썸네일을 만드는 사람들이 많이 씁니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 가입하고 새 디자인 열기</h3>
+          <div class="space-y-5 mb-12">
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">1</span><p class="text-sm text-slate-700">인터넷 창에 <strong>canva.com</strong>을 입력해 들어가세요.</p></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">2</span><p class="text-sm text-slate-700"><strong>Google로 계속하기</strong>를 눌러 Gemini에 쓰는 Google 계정으로 가입하세요. 유료 체험을 권하는 창이 뜨면 닫거나 <strong>나중에</strong>를 누르세요.</p></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">3</span><p class="text-sm text-slate-700">왼쪽 위 <strong>만들기</strong> 버튼을 누르고 검색칸에 <strong>인스타그램 게시물</strong>을 입력해 고르세요. 정사각형(1080×1080) 빈 화면이 열립니다.</p></div>
+          </div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 화면 구성 알아보기</h3>
+          <p class="text-sm text-slate-600 mb-8">처음 보면 버튼이 많아 보이지만, 오늘 쓰는 곳은 세 군데뿐입니다.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-pink-700 block mb-2">왼쪽 메뉴</span><p class="text-sm text-slate-700"><strong>디자인</strong>(템플릿), <strong>요소</strong>, <strong>텍스트</strong>, <strong>업로드</strong>가 있습니다. 화면에 넣을 것을 여기서 꺼냅니다.</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-pink-700 block mb-2">가운데 작업 화면</span><p class="text-sm text-slate-700">광고가 만들어지는 곳입니다. 넣은 것을 눌러 고르고, 끌어서 옮기고, 모서리를 잡아 크기를 바꿉니다.</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><span class="text-xs font-bold text-pink-700 block mb-2">위쪽 도구 막대</span><p class="text-sm text-slate-700">무언가를 고르면 그에 맞는 도구가 나타납니다. 글자를 고르면 글꼴 · 크기 · 색 버튼이 나옵니다.</p></div>
+          </div>
+          <p class="text-xs text-slate-500">Canva는 화면이 자주 바뀝니다. 메뉴 이름이나 위치가 여기와 조금 다를 수 있습니다. 비슷한 이름을 찾아 누르면 됩니다.</p>
+        </section>
+
+        <!-- SECTION 9: 기본 도구 -->
+        <section id="sec-tools">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>실습: Canva 기본 도구 익히기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-6">실습 SET 04</p>
+          <p class="text-sm text-slate-600 mb-12">광고를 만들기 전에 손부터 풀어 봅니다. 아래 순서대로 한 번씩 눌러 보세요. 여기서 만든 화면은 연습용이라 엉망이 되어도 괜찮습니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 사진 올리기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-12">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>왼쪽 <strong>업로드</strong>를 누르고 <strong>파일 업로드</strong>로 4번에서 만든 <strong>배경 지운 제품 사진</strong>을 올리세요. 내 컴퓨터 폴더에서 Canva 화면으로 끌어다 놓아도 됩니다.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>올라간 사진을 눌러 작업 화면에 넣으세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>사진 모서리의 동그란 점을 끌어 크기를 바꾸고, 사진 가운데를 끌어 옮겨 보세요.</span></li>
+          </ul>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 배경색 바꾸기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>작업 화면의 <strong>빈 곳</strong>을 누르세요. 위쪽 도구 막대 왼쪽에 색 칸이 생깁니다.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>색 칸을 눌러 배경색을 두세 가지로 바꿔 보세요.</span></li>
+          </ul>
+          <p class="text-sm text-slate-600 mb-8">배경을 바꿔도 제품 둘레가 하얗게 남지 않는다면 4번에서 배경이 제대로 지워진 것입니다. 하얀 네모나 바둑판 무늬가 보이면 14번 "막혔을 때"를 보세요.</p>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 03 글자 넣고 꾸미기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>왼쪽 <strong>텍스트</strong>를 누르고 <strong>제목 추가</strong>를 눌러 아무 문구나 써 보세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글자를 고른 채 위쪽 도구 막대에서 <strong>글꼴</strong>, <strong>크기</strong>, <strong>색</strong>을 바꿔 보세요. 글꼴 칸에 "고딕"이나 "명조"를 검색하면 한글 글꼴이 나옵니다.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>도구 막대의 <strong>간격</strong> 버튼을 눌러 <strong>글자 간격</strong>과 <strong>줄 간격</strong> 막대를 움직여 보세요. 글자가 어떻게 달라지는지 보세요.</span></li>
+          </ul>
+          <p class="text-xs text-slate-500 mb-8">글꼴 옆에 왕관 표시가 있으면 유료 글꼴입니다. 왕관이 없는 글꼴을 고르세요.</p>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 04 줄 맞추기와 순서 바꾸기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글자를 천천히 끌어 보세요. 화면 가운데나 다른 글자와 줄이 맞으면 <strong>분홍색이나 보라색 선</strong>이 잠깐 나타납니다. 이 선이 보일 때 손을 놓으면 줄이 딱 맞습니다.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글자를 제품 사진 위로 겹쳐 놓아 보세요. 글자가 사진 뒤로 숨으면 글자를 고르고 위쪽 <strong>위치</strong> 버튼에서 <strong>앞으로</strong>를 누르세요. 7번에서 본 레이어의 순서를 바꾸는 것입니다.</span></li>
+          </ul>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 05 내려받기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>오른쪽 위 <strong>공유</strong>를 누르고 <strong>다운로드</strong>를 고르세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>파일 형식이 <strong>PNG</strong>인지 확인하고 <strong>다운로드</strong>를 누르세요.</span></li>
+          </ul>
+          <div class="p-4 bg-pink-50 border border-pink-200 rounded-xl text-sm text-pink-950"><i class="fa-solid fa-lightbulb text-pink-600 mr-1" aria-hidden="true"></i>Canva는 작업하는 동안 저절로 저장됩니다. 창을 닫아도 첫 화면 <strong>최근 디자인</strong>에서 다시 열어 이어서 고칠 수 있습니다. 내려받은 PNG는 다시 고칠 수 없으니, 고칠 때는 꼭 Canva에서 여세요.</div>
+        </section>
+
+        <!-- SECTION 10: 레이아웃 -->
+        <section id="sec-layout">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>보기 좋은 광고는 자리부터 정합니다</span></h2>
+          <p class="text-sm text-slate-600 mb-12">디자이너가 광고를 만들 때 제일 먼저 하는 일은 예쁜 글꼴 고르기가 아닙니다. <strong>무엇을, 어디에, 얼마나 크게</strong> 둘지부터 정합니다. 이것을 <strong>레이아웃</strong>이라고 합니다. 오늘은 딱 네 가지만 기억하세요.</p>
+
+          <figure class="mb-16 p-5 bg-white border border-slate-200 rounded-2xl">
+            <svg viewBox="0 0 640 300" class="w-full h-auto" role="img" aria-label="아쉬운 예: 글자가 가장자리에 붙고 크기가 모두 비슷하며 줄이 맞지 않음. 나은 예: 여백이 있고 제목 하나만 크며 왼쪽 줄이 맞음">
+              <text x="160" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#64748b">아쉬운 예</text>
+              <rect x="40" y="36" width="240" height="240" rx="8" fill="#fdf2f8" stroke="#cbd5e1" stroke-width="2"/>
+              <text x="44" y="58" font-size="20" font-weight="800" fill="#0f172a">여름엔 가볍게</text>
+              <text x="150" y="86" font-size="19" font-weight="800" fill="#0f172a">신제품 출시</text>
+              <rect x="70" y="110" width="48" height="96" rx="10" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+              <text x="140" y="230" font-size="18" font-weight="800" fill="#0f172a">23,000원</text>
+              <text x="276" y="268" text-anchor="end" font-size="17" font-weight="800" fill="#0f172a">무료배송</text>
+              <text x="480" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#db2777">나은 예</text>
+              <rect x="360" y="36" width="240" height="240" rx="8" fill="#fdf2f8" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="384" y1="50" x2="384" y2="262" stroke="#db2777" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="384" y="84" font-size="24" font-weight="800" fill="#0f172a">여름엔 가볍게</text>
+              <text x="384" y="108" font-size="12" fill="#475569">신제품 출시 · 무료배송</text>
+              <rect x="500" y="128" width="54" height="108" rx="11" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+              <text x="384" y="236" font-size="15" font-weight="700" fill="#be185d">23,000원</text>
+            </svg>
+            <figcaption class="text-xs text-slate-500 mt-6 text-center">같은 문구, 같은 제품입니다. 자리만 다시 정했습니다.</figcaption>
+          </figure>
+
+          <div class="space-y-6 mb-16">
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <p class="text-sm font-bold text-slate-900 mb-2"><span class="text-pink-600 mr-1">1</span> 크게 보일 것은 하나만 정하세요</p>
+              <p class="text-sm text-slate-700">모든 글자가 크면 아무것도 눈에 안 들어옵니다. 제목이든 제품이든 <strong>가장 먼저 보일 것 하나</strong>를 크게 하고, 가격, 작은 문구 순서로 점점 작게 만드세요.</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <p class="text-sm font-bold text-slate-900 mb-2"><span class="text-pink-600 mr-1">2</span> 가장자리는 비워 두세요 <span class="text-xs font-medium text-slate-500">— 여백</span></p>
+              <p class="text-sm text-slate-700">글자가 화면 끝에 붙어 있으면 답답하고 잘려 보입니다. 위 · 아래 · 양옆에 <strong>손가락 한 마디쯤</strong> 비워 두세요. 빈 곳이 있어야 중요한 것이 눈에 띕니다.</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <p class="text-sm font-bold text-slate-900 mb-2"><span class="text-pink-600 mr-1">3</span> 줄을 맞추세요 <span class="text-xs font-medium text-slate-500">— 정렬</span></p>
+              <p class="text-sm text-slate-700">글자들의 <strong>왼쪽 끝을 맞추거나, 모두 가운데에 맞추세요.</strong> 한 화면에서 왼쪽 맞춤과 가운데 맞춤을 섞으면 어수선해집니다. Canva에서 끌 때 나타나는 선이 줄을 맞춰 줍니다.</p>
+            </div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl">
+              <p class="text-sm font-bold text-slate-900 mb-2"><span class="text-pink-600 mr-1">4</span> 글자 사이와 줄 사이를 살짝 고치세요 <span class="text-xs font-medium text-slate-500">— 자간 · 행간</span></p>
+              <p class="text-sm text-slate-700 mb-6"><strong>자간</strong>은 글자와 글자 사이, <strong>행간</strong>은 줄과 줄 사이의 간격입니다. Canva에서는 <strong>간격</strong> 버튼의 <strong>글자 간격</strong>과 <strong>줄 간격</strong>입니다.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+                <div class="p-3 bg-slate-50 rounded-lg"><span class="block text-xs font-bold text-slate-500 mb-1">큰 제목</span>글자 사이가 벌어져 보이면 <strong>글자 간격을 조금 줄이세요.</strong> 단단해 보입니다.</div>
+                <div class="p-3 bg-slate-50 rounded-lg"><span class="block text-xs font-bold text-slate-500 mb-1">두 줄 이상 문장</span>줄끼리 붙어 보이면 <strong>줄 간격을 조금 넓히세요.</strong> 읽기 편해집니다.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl mb-8">
+            <p class="text-sm font-bold text-slate-900 mb-2">조금 더 알아 두기 — 황금비</p>
+            <div class="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-5 items-center">
+              <svg viewBox="0 0 160 160" class="w-40 h-40 mx-auto" role="img" aria-label="정사각형 화면을 위 6, 아래 4 정도로 나눈 그림">
+                <rect x="4" y="4" width="152" height="152" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="4" y="4" width="152" height="94" rx="6" fill="#fce7f3"/>
+                <line x1="4" y1="98" x2="156" y2="98" stroke="#db2777" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="80" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#be185d">사진 6</text>
+                <text x="80" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">글자 4</text>
+              </svg>
+              <p class="text-sm text-slate-700">디자이너들이 자주 말하는 <strong>황금비</strong>는 약 <strong>1 : 1.6</strong>입니다. 사람들이 보기 편하다고 느끼는 비율입니다. 자로 잴 필요는 없습니다. 화면을 <strong>딱 반으로 나누지 말고, 대략 6 대 4로</strong> 나눠 보세요. 사진을 6, 글자를 4만큼 주는 식입니다. 반반으로 나눈 것보다 훨씬 자연스러워 보입니다.</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600">이 네 가지만 지켜도 "어디서 만든 것 같은" 광고가 됩니다. 나머지는 많이 만들어 보면서 늘어납니다.</p>
+        </section>
+
+        <!-- SECTION 11: 따라 만들기 -->
+        <section id="sec-make">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>실습: 시안을 보고 Canva에서 따라 만들기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-6">실습 SET 05</p>
+          <p class="text-sm text-slate-600 mb-12">이제 5번에서 받은 <strong>AI 시안</strong>을 보고 Canva에서 똑같이 만들어 봅니다. 실제 디자인 일도 이렇게 합니다. 시안으로 방향을 정하고, 글자와 배치는 디자인 프로그램에서 직접 만듭니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 새 디자인을 열고 시안 띄워 두기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>9번 연습 화면은 그대로 두고, <strong>만들기</strong>에서 <strong>인스타그램 게시물</strong>로 새 화면을 여세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>시안 이미지는 Gemini 탭에 띄워 두세요. Gemini 탭과 Canva 탭을 오가며 보고 따라 합니다.</span></li>
+          </ul>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 뒤에서부터 차례로 쌓기</h3>
+          <p class="text-sm text-slate-600 mb-8">레이어는 맨 아래부터 쌓으면 헷갈리지 않습니다.</p>
+          <div class="space-y-5 mb-12">
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">1</span><div><p class="text-sm font-bold text-slate-900 mb-1">배경</p><p class="text-sm text-slate-700">빈 곳을 누르고 시안과 비슷한 배경색을 고르세요.</p></div></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">2</span><div><p class="text-sm font-bold text-slate-900 mb-1">제품</p><p class="text-sm text-slate-700">업로드에서 배경 지운 제품 사진을 넣고, 시안과 비슷한 자리와 크기로 맞추세요.</p></div></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">3</span><div><p class="text-sm font-bold text-slate-900 mb-1">제목</p><p class="text-sm text-slate-700"><strong>텍스트</strong>에서 <strong>제목 추가</strong>를 눌러 시안의 제목을 그대로 쓰세요. 시안과 비슷한 굵기의 글꼴을 고르세요.</p></div></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">4</span><div><p class="text-sm font-bold text-slate-900 mb-1">가격과 작은 문구</p><p class="text-sm text-slate-700"><strong>텍스트</strong>에서 <strong>본문 추가</strong>를 눌러 넣으세요. 제목보다 확실히 작게 합니다.</p></div></div>
+          </div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 03 10번의 네 가지로 다듬기</h3>
+          <div class="p-5 bg-white border border-slate-200 rounded-xl mb-8">
+            <p class="text-sm font-bold text-slate-900 mb-6 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-pink-500"></i> 확인하기</p>
+            <ul class="space-y-4 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>가장 크게 보이는 것이 <strong>하나</strong>인가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글자가 화면 가장자리에 붙어 있지 않은가?</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글자들의 줄이 맞는가? (왼쪽 맞춤이나 가운데 맞춤 하나로)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제목의 글자 간격, 문장의 줄 간격을 한 번씩 만져 봤는가?</span></li>
+            </ul>
+          </div>
+          <p class="text-sm text-slate-600 mb-8">시안과 똑같지 않아도 됩니다. 따라 만들다가 "여기는 이렇게 하는 게 낫겠다" 싶은 곳은 내 마음대로 바꾸세요. 시안은 출발점일 뿐입니다.</p>
+          <p class="text-sm text-slate-600">다 만들었으면 <strong>공유</strong>에서 <strong>다운로드</strong>를 눌러 PNG로 내려받으세요.</p>
+        </section>
+
+        <!-- SECTION 12: 고치기 -->
+        <section id="sec-edit">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>실습: 가격이 바뀌었을 때 고쳐 보기</span></h2>
+          <p class="text-sm text-slate-600 mb-12">광고를 올리고 하루 만에 이런 연락이 왔다고 해 봅시다. "이번 주만 할인해요. 가격을 바꾸고, 할인 문구도 하나 넣어 주세요." 6번에서 Gemini로 글자를 옮길 때와 비교해 보세요.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 글자만 고치기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-12">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>가격 글자를 두 번 눌러 새 가격으로 고치세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>"이번 주만 20% 할인"처럼 할인 문구를 하나 넣고, 눈에 띄는 색으로 바꾸세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>제목을 조금 아래로 옮기거나 색을 바꿔 보세요. 6번에서 Gemini에게 부탁했던 바로 그 일입니다.</span></li>
+          </ul>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl"><span class="text-xs font-bold text-slate-500 block mb-2">Gemini에서 글자를 고쳤을 때</span><p class="text-sm text-slate-700">그림 전체를 새로 그립니다. 제품이나 배경이 함께 달라질 수 있습니다.</p></div>
+            <div class="p-5 bg-pink-50/60 border-2 border-pink-200 rounded-xl"><span class="text-xs font-bold text-pink-700 block mb-2">Canva에서 글자를 고쳤을 때</span><p class="text-sm text-slate-700">고친 글자만 바뀝니다. 제품과 배경은 그대로입니다.</p></div>
+          </div>
+          <p class="text-sm text-slate-700 mt-12">이것이 글자를 따로 넣는 이유입니다. 고친 광고는 파일 이름을 바꿔 따로 내려받아 두세요. (예: 광고_할인.png)</p>
+        </section>
+
+        <!-- SECTION 13: 9:16 -->
+        <section id="sec-story">
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>실습: 세로 9:16 버전 만들기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-6">실습 SET 06</p>
+          <p class="text-sm text-slate-600 mb-8">인스타그램 스토리나 릴스는 휴대폰 화면을 꽉 채우는 <strong>세로 9:16</strong>입니다. 다음 수업에서 만들 영상도 이 비율입니다. 방금 만든 정사각형 광고를 세로로 다시 배치해 봅니다.</p>
+          <p class="text-sm text-slate-600 mb-12">Canva에는 크기를 한 번에 바꿔 주는 <strong>크기 조정</strong> 기능이 있지만 유료(Pro)입니다. 무료로는 복사해서 붙여 넣는 방법을 씁니다.</p>
+
+          <div class="flex items-center gap-5 mt-12 mb-8"><span class="px-3 py-1 bg-pink-600 text-white text-xs font-bold rounded-full"><i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>실습</span><span class="flex-1 border-t-2 border-pink-200"></span></div>
+          <h3 class="text-lg mt-0 mb-8 font-bold text-slate-900">STEP 01 복사해서 세로 화면에 붙여 넣기</h3>
+          <div class="space-y-5 mb-12">
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">1</span><p class="text-sm text-slate-700"><strong>만들기</strong>에서 <strong>인스타그램 스토리</strong>를 검색해 새 화면을 여세요. 세로 1080×1920 화면이 열립니다.</p></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">2</span><p class="text-sm text-slate-700">정사각형 광고 탭으로 돌아가 작업 화면을 누르고 <strong>Ctrl + A</strong>(모두 고르기), <strong>Ctrl + C</strong>(복사)를 누르세요.</p></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">3</span><p class="text-sm text-slate-700">스토리 탭에서 작업 화면을 누르고 <strong>Ctrl + V</strong>(붙여 넣기)를 누르세요. 배경색은 따로 다시 골라 주세요.</p></div>
+            <div class="flex items-start gap-6 p-5 bg-white border border-slate-200 rounded-xl"><span class="w-8 h-8 shrink-0 rounded-full bg-pink-100 text-pink-600 text-sm font-bold flex items-center justify-center">4</span><p class="text-sm text-slate-700">세로 화면에 맞게 다시 배치하세요. 보통 <strong>위에 제목, 가운데 제품, 아래에 가격</strong>으로 세로로 쌓으면 자연스럽습니다.</p></div>
+          </div>
+          <div class="flex items-start gap-5 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950 mb-12">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-1"></i>
+            <p>스토리 화면은 위아래 끝에 프로필 사진과 답장 칸이 겹쳐 보입니다. 중요한 글자는 <strong>위아래 끝에서 조금 안쪽</strong>에 두세요.</p>
+          </div>
+
+          <h3 class="text-lg mt-16 pt-12 mb-8 border-t border-dashed border-slate-200 font-bold text-slate-900">STEP 02 두 가지로 내려받기</h3>
+          <ul class="space-y-4 text-sm text-slate-700 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span><strong>글자 있는 세로 광고</strong>를 PNG로 내려받으세요.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>글자들을 잠깐 지우거나 화면 밖으로 빼고, <strong>글자 없는 세로 이미지</strong>도 하나 내려받으세요. 내려받은 뒤에는 <strong>Ctrl + Z</strong>(되돌리기)로 글자를 되살리세요.</span></li>
+          </ul>
+          <p class="text-sm text-slate-600">글자 없는 세로 이미지는 다음 수업에서 영상의 <strong>첫 장면</strong>으로 씁니다. 영상 AI도 글자를 잘 망가뜨리기 때문에, 글자는 영상을 다 만든 뒤에 넣습니다. 오늘 배운 것과 같은 이유입니다.</p>
+        </section>
+
+        <!-- SECTION 14: 막혔을 때 -->
+        <section id="sec-stuck">
+          <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>막혔을 때 이렇게 하세요</span></h2>
+          <div class="space-y-5">
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-slate-900 mb-1">Canva에 올린 제품 둘레에 하얀 네모나 바둑판 무늬가 보여요</p><p class="text-sm text-slate-700">배경이 지워진 게 아니라 무늬가 그려진 사진입니다. Gemini에서 <strong>새 채팅</strong>을 열고 흰 배경 사진을 첨부해 다시 요청하세요. 그래도 안 되면 배경을 광고 배경색과 같은 <strong>단색</strong>으로 바꿔 달라고 하세요.</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-slate-900 mb-1">글자를 누르면 자꾸 사진이 골라져요</p><p class="text-sm text-slate-700">글자가 사진 뒤에 있을 때 생깁니다. 글자 위치를 조금 옮겨 고른 뒤 <strong>위치</strong>에서 <strong>앞으로</strong>를 누르세요.</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-slate-900 mb-1">한글이 네모(□)나 이상한 글자로 보여요</p><p class="text-sm text-slate-700">한글을 지원하지 않는 영어 글꼴입니다. 글꼴 칸에서 "고딕", "명조"처럼 한글 이름으로 검색해 바꾸세요.</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-slate-900 mb-1">내려받으려는데 결제하라고 나와요</p><p class="text-sm text-slate-700">왕관 표시가 있는 유료 글꼴이나 요소를 쓴 경우입니다. 그것만 무료로 바꾸면 내려받을 수 있습니다.</p></div>
+            <div class="p-5 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-slate-900 mb-1">실수로 지웠어요</p><p class="text-sm text-slate-700"><strong>Ctrl + Z</strong>를 누르면 한 단계씩 되돌아갑니다.</p></div>
+          </div>
+        </section>
+
+        <!-- SECTION 15: 결과물 -->
+        <section id="sec-outcome">
+          <h2 class="doc-h2"><span class="doc-h2__num">15.</span><span>오늘의 결과물</span></h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-16">
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">1</span>흰 배경 제품 사진 · 배경 지운 제품 사진</div>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">2</span>Gemini로 받은 광고 시안</div>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-pink-100 text-pink-600 text-xs font-bold flex items-center justify-center">3</span>Canva로 만든 정사각형 광고와 할인 버전</div>
+            <div class="p-4 bg-pink-600 text-white rounded-xl text-sm font-bold flex items-center gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-white text-pink-600 text-xs font-bold flex items-center justify-center">4</span>세로 9:16 광고 · 글자 없는 세로 이미지</div>
+          </div>
+
+          <div class="p-5 bg-white border border-dashed border-pink-300 rounded-xl">
+            <span class="text-xs font-bold text-pink-700 block mb-2"><i class="fa-solid fa-house mr-1" aria-hidden="true"></i> 집에서 해 보기 — 내가 찍은 사진으로</span>
+            <p class="text-sm text-slate-700 mb-6">DAY 01에서 내가 찍은 사진은 참고 이미지로 써도 된다고 했습니다. 오늘 배운 방법을 내 사진에 그대로 써 보세요.</p>
+            <ul class="space-y-4 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>집에 있는 물건이나 내가 파는 제품을 휴대폰으로 찍으세요.</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>Gemini에 첨부하고 "첨부한 사진의 ○○는 그대로 두고, 배경만 흰색으로 바꿔줘"라고 요청하세요. 다른 사람이 함께 찍혔다면 "사람은 지워줘"도 함께 쓰세요.</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-regular fa-square text-pink-500 mt-1"></i><span>배경을 지운 PNG를 받아 Canva에서 광고를 하나 만들어 보세요.</span></li>
+            </ul>
+            <p class="text-xs text-slate-500 mt-6">AI가 고친 사진은 실제 제품과 조금 달라질 수 있습니다. 판매용으로 쓸 때는 실물과 다른 곳이 없는지 꼭 확인하세요.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 16: 핵심 & 다음 -->
+        <section id="sec-summary">
+          <h2 class="doc-h2"><span class="doc-h2__num">16.</span><span>오늘의 핵심 & 다음 수업</span></h2>
+
+          <div class="mb-20 p-6 sm:p-8 bg-pink-50/50 border border-pink-200 rounded-2xl">
+            <h3 class="text-base font-bold text-pink-950 mb-12 text-center">그림은 AI로, 글자는 Canva로</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+              <div class="p-4 bg-white rounded-xl border border-pink-100 text-center text-sm"><span class="block text-xs font-bold text-slate-500 mb-1">Gemini</span><strong class="text-slate-900">제품 사진 · 배경 지우기 · 시안</strong></div>
+              <div class="p-4 bg-white rounded-xl border border-pink-100 text-center text-sm"><span class="block text-xs font-bold text-pink-600 mb-1">Canva</span><strong class="text-slate-900">글자 · 배치 · 고치기 · 크기별 버전</strong></div>
+            </div>
+            <p class="text-sm text-pink-700 font-semibold text-center">AI가 글자까지 넣어 준 이미지는 시안으로 쓰세요. 언제든 고칠 수 있게 글자는 따로 넣어야 합니다. 그리고 자리를 정할 때는 큰 것 하나, 여백, 줄 맞추기, 간격을 떠올리세요.</p>
+          </div>
+
+          <div class="p-8 bg-gradient-to-br from-pink-50 to-purple-50 border border-pink-200 rounded-2xl">
+            <div class="flex items-center gap-2 mb-8">
+              <span class="px-2.5 py-0.5 bg-pink-600 text-white font-bold text-xs rounded-md">다음 수업</span>
+              <h3 class="text-base font-bold text-pink-950">DAY 04 — Google Flow로 30초 광고 컷 만들기 · AI 광고 음악</h3>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">오늘 만든 글자 없는 세로 이미지를 첫 장면으로 삼아, 움직이는 광고 컷을 만듭니다. 광고에 어울리는 음악도 AI로 만들어 봅니다.</p>
+          </div>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

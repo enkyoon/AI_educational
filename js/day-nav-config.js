@@ -61,7 +61,7 @@ window.DAY_NAV = {
   "AI 콘텐츠제작": [
     { day: 1, title: "오리엔테이션 · Gemini로 첫 이미지 만들기", href: "../day01/index.html" },
     { day: 2, title: "여러 구도 · 여러 콘셉트로 바꾸기", href: "../day02/index.html" },
-    { day: 3, title: "AI 광고 이미지 제작 · 기획부터 수정까지", href: "../day03v3/index.html" },
+    { day: 3, title: "흰 배경 제품 사진 한 장으로 광고 만들기 · Canva", href: "../day03v4/index.html" },
     { day: 4, title: "Google Flow로 30초 광고 컷 만들기 · AI 광고 음악", href: "../day04v2/index.html" },
     { day: 5, title: "CapCut 편집 · AI 배경음악 · 썸네일 · 이미지 릴스", href: "../day05/index.html" },
     { day: 6, title: "Flow 캐릭터로 짧은 애니메이션 만들기", href: "../day06v2/index.html" },
