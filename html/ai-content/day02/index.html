@@ -104,8 +104,8 @@
       <p class="toc-group">PART A · 구도와 빛</p>
       <a href="#sec-overview" class="toc-link">1. 오늘의 수업</a>
       <a href="#sec-flow" class="toc-link">2. 오늘 배우는 내용 & 전체 흐름</a>
-      <a href="#sec-why" class="toc-link">3. 구도가 바뀌면 이야기가 바뀐다</a>
-      <a href="#sec-base" class="toc-link">4. 실습: 기본 제품 사진 만들기</a>
+      <a href="#sec-base" class="toc-link">3. 실습: 기본 제품 사진 만들기</a>
+      <a href="#sec-why" class="toc-link">4. 구도가 바뀌면 이야기가 바뀐다</a>
       <a href="#sec-angles" class="toc-link">5. 실습: 같은 제품 6가지 구도</a>
       <a href="#sec-light" class="toc-link">6. 실습: 같은 구도, 빛만 바꾸기</a>
       <p class="toc-group">PART B · 콘셉트 바꾸기</p>
@@ -187,10 +187,32 @@
           </div>
         </section>
 
-        <!-- SECTION 3: 구도가 바뀌면 -->
+        <!-- SECTION 3: 기본 제품 사진 -->
+        <section id="sec-base">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>실습: 기본 제품 사진 만들기</span></h2>
+          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 01</p>
+          <p class="text-sm text-slate-600 mb-4">우선 텀블러 사진부터 한 장 만들어 봅시다. Gemini에서 <strong>새 채팅</strong>을 열고, 아주 짧게 요청합니다. 오늘 텀블러 사진은 모두 이 기본 사진에서 출발합니다.</p>
+
+          <div class="prompt-editor" data-title="작성 틀 ① — 기본 제품 사진"><textarea id="tpl01" class="prompt-editor__input">
+[텀블러의 색 · 재질] 텀블러 제품 사진을 만들어줘.
+비율은 [비율]로 해줘.
+로고나 글자는 넣지 말아줘.</textarea></div>
+<div class="prompt-example" data-summary="막히면 예시 보기 — 다른 제품(핸드크림)으로 쓴 예">연한 베이지색 무광 튜브에 흰 뚜껑이 달린 핸드크림 제품 사진을 만들어줘.
+비율은 정사각형 1:1로 해줘.
+로고나 글자는 넣지 말아줘.</div>
+          <p class="text-sm text-slate-500 mt-2 mb-4">예시는 <strong>핸드크림</strong>입니다. 그대로 복사하지 말고 <strong>내 텀블러</strong>로 바꿔 쓰세요. 텀블러 색과 재질은 직접 정합니다.</p>
+          <p class="text-sm text-slate-600 mb-4">배경 · 구도 · 빛은 일부러 쓰지 않았습니다. AI가 알아서 정한 사진이 나옵니다. 다음 실습부터 이 사진을 <strong>하나씩 바꿔 가며</strong> 원하는 모습으로 만들어 갑니다.</p>
+
+          <div class="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-1"></i>
+            <p>마음에 드는 결과 하나를 <strong>"기본 사진"</strong>으로 정하고 저장하세요. 앞으로 <strong>이 채팅에서 계속 이어서</strong> 요청합니다. 같은 채팅이어야 제품 모양이 유지되기 쉽습니다.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 4: 구도가 바뀌면 -->
         <section id="sec-why">
-          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>구도가 바뀌면 이야기가 바뀐다</span></h2>
-          <p class="text-sm text-slate-600 mb-6">사진작가는 같은 제품도 여러 각도에서 찍습니다. 같은 텀블러라도 어떻게 보여 주느냐에 따라 전하는 말이 달라집니다.</p>
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>구도가 바뀌면 이야기가 바뀐다</span></h2>
+          <p class="text-sm text-slate-600 mb-6">방금 만든 사진은 AI가 고른 구도 하나일 뿐입니다. 사진작가는 같은 제품도 여러 각도에서 찍습니다. 같은 텀블러라도 어떻게 보여 주느냐에 따라 전하는 말이 달라집니다.</p>
 
           <div class="overflow-x-auto rounded-xl border border-slate-200 mb-6">
             <table class="w-full text-sm text-left min-w-[420px]">
@@ -206,34 +228,7 @@
               </tbody>
             </table>
           </div>
-          <p class="text-sm text-slate-600">구도를 정한다는 건 <strong>무엇을 보여 줄지</strong> 고르는 일입니다. 어떤 사진을 어디에 쓸지는 5장 실습에서 직접 골라 봅니다.</p>
-        </section>
-
-        <!-- SECTION 4: 기본 제품 사진 -->
-        <section id="sec-base">
-          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>실습: 기본 제품 사진 만들기</span></h2>
-          <p class="text-xs font-bold text-slate-400 mb-3">실습 SET 01</p>
-          <p class="text-sm text-slate-600 mb-4">Gemini에서 <strong>새 채팅</strong>을 열고 시작합니다. 오늘 텀블러 사진은 모두 이 기본 사진에서 출발합니다.</p>
-
-          <div class="prompt-editor" data-title="작성 틀 ① — 기본 제품 사진"><textarea id="tpl01" class="prompt-editor__input">
-[무엇을 — 텀블러의 색 · 재질 · 뚜껑] 제품 사진을 만들어줘.
-배경: [어디서 — 어떤 바탕 위에]
-구도: [어떻게 — 어느 방향에서, 화면 어디에]
-빛: [빛·색 — 어떤 조명]
-[용도 — 어디에 올릴 사진]으로 쓸 수 있게 [느낌]하게, [비율]로 만들어줘.
-로고나 글자는 넣지 말아줘.</textarea></div>
-<div class="prompt-example" data-summary="막히면 예시 보기 — 다른 제품(핸드크림)으로 쓴 예">연한 베이지색 무광 튜브에 흰 뚜껑이 달린 핸드크림 제품 사진을 만들어줘.
-배경: 연한 분홍색 단색 배경
-구도: 45도 비스듬히, 제품이 가운데
-빛: 창가에서 들어오는 부드러운 자연광
-상세 페이지 첫 사진으로 쓸 수 있게 포근하게, 세로 3:4로 만들어줘.
-로고나 글자는 넣지 말아줘.</div>
-          <p class="text-sm text-slate-500 mt-2 mb-4">예시는 <strong>핸드크림</strong>입니다. 그대로 복사하지 말고, 줄마다 무엇을 썼는지만 보고 <strong>내 텀블러</strong>로 바꿔 쓰세요. 텀블러 색과 재질은 직접 정합니다.</p>
-
-          <div class="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950">
-            <i class="fa-solid fa-circle-info text-amber-600 mt-1"></i>
-            <p>마음에 드는 결과 하나를 <strong>"기본 사진"</strong>으로 정하고 저장하세요. 앞으로 <strong>이 채팅에서 계속 이어서</strong> 요청합니다. 같은 채팅이어야 제품 모양이 유지되기 쉽습니다.</p>
-          </div>
+          <p class="text-sm text-slate-600">구도를 정한다는 건 <strong>무엇을 보여 줄지</strong> 고르는 일입니다. 어떤 사진을 어디에 쓸지는 바로 다음 실습에서 직접 골라 봅니다.</p>
         </section>
 
         <!-- SECTION 5: 6가지 구도 -->
