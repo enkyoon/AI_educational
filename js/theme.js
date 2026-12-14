@@ -435,8 +435,14 @@ function buildPromptEditors() {
     } else if (!ta.value.trim()) {
       // 빈 칸(프롬프트 역설계 등): 처음부터 직접 쓰는 칸
       hint.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i> 칸 안을 눌러 직접 써 보세요. 다 쓰면 <strong>복사하기</strong>를 누르세요.';
-    } else if (/\[[^\]\n]*\]/.test(ta.value.replace(/\[확인 필요\]/g, ''))) {
+    } else if (/\[[^\]\n]*\]/.test(ta.value.replace(/\[(?:확인 필요|연습)\]/g, ''))) {
       hint.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i> 칸 안을 눌러 [ ] 부분을 바로 고쳐 쓰세요. 다 쓰면 <strong>복사하기</strong>를 누르세요.';
+    } else if (/^(?:[^\n]*:[ \t]*(?:\n|$))+$/.test(ta.value.trim())) {
+      // 칸 이름만 있는 작성 틀: 이름 뒤에 직접 쓴다
+      hint.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i> 칸 이름 뒤에 내용을 써 보세요. 다 쓰면 <strong>복사하기</strong>를 누르세요.';
+    } else if (/…[ \t]*$/m.test(ta.value)) {
+      // "나는 …"처럼 문장 앞부분만 있는 칸: 뒤를 이어서 쓴다
+      hint.innerHTML = '<i class="fa-solid fa-pen" aria-hidden="true"></i> … 자리를 지우고 문장을 이어서 쓰세요. 다 쓰면 <strong>복사하기</strong>를 누르세요.';
     } else {
       // 고칠 [ ] 칸이 없는 프롬프트: 그대로 따라 입력
       hint.innerHTML = '<i class="fa-solid fa-copy" aria-hidden="true"></i> 그대로 <strong>복사하기</strong>를 눌러 입력하세요. 필요하면 칸 안을 눌러 고쳐 써도 됩니다.';

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 02. 메일, 답장, 회의록 쓰기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 02. 메일, 답장, 회의록 쓰기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 실무활용" data-day="2">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 오피스실무</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 4주(28일) 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 오피스실무</span><span class="day-select__day">DAY 02</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 오피스실무 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>15개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A · 곤란한 답장 쓰기</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. 화난 손님에게 먼저 답해 보기</a><a class="toc-link" href="#sec-2">2. AI가 지어내지 않게 부탁하기</a><a class="toc-link" href="#sec-3">3. 손님 메시지를 셋으로 나눠 읽기</a><a class="toc-link" href="#sec-4">4. 같은 답장을 세 가지로 받아 비교하기</a><a class="toc-link" href="#sec-5">5. 아직 정하지 못한 일을 정중하게 알리기</a><a class="toc-link" href="#sec-6">6. AI가 쓴 글을 내 말투로 바꾸기</a><p class="toc-group">PART B · 업무 메일과 회의록 쓰기</p><a class="toc-link" href="#sec-7">7. 요청을 더 잘 듣게 하는 방법 3가지</a><a class="toc-link" href="#sec-8">8. 같은 내용을 세 사람에게 다르게 쓰기</a><a class="toc-link" href="#sec-9">9. 메모나 녹음으로 회의록 만들기</a><p class="toc-group">PART C · 대화를 연습하고, 직접 써 보기</p><a class="toc-link" href="#sec-10">10. 어려운 대화를 미리 연습하기</a><a class="toc-link" href="#sec-11">11. 프롬프트 연습 · 형식이 있는 결과 보고 쓰기</a><p class="toc-group">PART D · 더 해 보기와 마무리</p><a class="toc-link" href="#sec-more">12. 더 해 보기</a><a class="toc-link" href="#sec-end">13. 오늘의 마무리</a><a class="toc-link" href="#sec-files">14. 준비 자료</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 02</span><span>AI 오피스실무</span></p>
+          <h1>메일, 답장, 회의록 쓰기</h1>
+          <p class="doc-lead">쓰기 어려운 글부터 시작합니다. 화난 손님에게 보낼 답장을 먼저 써 보고, 업무 메일과 회의록까지 AI와 함께 써 봅니다.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-7 mb-8"><span class="text-sm font-semibold text-blue-600 block mb-3">핵심 목표</span><p class="text-blue-950 font-bold text-lg leading-relaxed">받은 글에서 사실을 골라내고, 받는 사람에게 맞는 글을 쓸 수 있습니다.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8"><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-blue-700 mb-3">오늘 쓰는 것</p><p class="text-base text-slate-700 leading-relaxed mb-3">Gemini(<a href="https://gemini.google.com" target="_blank" rel="noopener" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300">gemini.google.com</a>)</p><p class="text-base text-slate-700 leading-relaxed">Google 계정</p></div><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-amber-700 mb-3">오늘 조심할 것</p><p class="text-base text-slate-700 leading-relaxed">AI가 받은 글에 없는 약속을 써 넣을 수 있습니다.</p></div></div><details class="group mb-8 bg-white border border-slate-200 rounded-xl"><summary class="p-5 cursor-pointer font-bold text-slate-900 flex items-center justify-between gap-3"><span>처음 오셨거나 지난 수업에 빠지셨다면</span><i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true"></i></summary><div class="px-5 pb-1"><ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span><a href="https://gemini.google.com" target="_blank" rel="noopener" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300">gemini.google.com</a> 을 열고 내 Google 계정으로 로그인하세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>주제가 바뀌면 "새 채팅"을 누르세요. 사진과 파일은 + 버튼으로 넣습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>요청을 쓸 때는 다섯 가지를 떠올리세요.<br>나는 누구인가 / 무엇을 해결하고 싶은가 / 누가 보는가 / 지킬 것과 하면 안 되는 것은 / 어떤 모양으로 받고 싶은가</span></li></ol><p class="text-base text-slate-700 leading-relaxed mb-8">지난 수업에서 만든 자료는 필요하지 않습니다.</p></div></details><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘 하는 일</h3><ol class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 mb-10"><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-blue-100 text-blue-700">1</span><span>화난 손님에게 직접 답해 보기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-blue-100 text-blue-700">2</span><span>AI가 지어내지 않게 부탁하기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-blue-100 text-blue-700">3</span><span>사실과 감정을 나누고 답장 고르기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-blue-100 text-blue-700">4</span><span>고른 답장을 내 말투로 바꾸기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-blue-100 text-blue-700">5</span><span>업무 메일과 회의록 쓰기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-blue-100 text-blue-700">6</span><span>어려운 대화 연습하기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-blue-600 border-blue-600 text-white"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-white text-blue-700">7</span><span>결과를 보고 프롬프트 쓰기</span></li></ol>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>화난 손님에게 먼저 답해 보기</span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">상황</p><p class="text-base leading-relaxed">나는 인터넷에서 의자를 파는 작은 가게의 사장입니다. 금요일 밤 11시에 이런 메시지가 왔습니다.</p></div><figure class="doc-figure max-w-xl mx-auto mb-8"><a class="doc-figure__zoom" href="files/customer-message.png"><img src="files/customer-message.png" alt="손님 메시지. 3일에 접이식 의자 두 개를 주문해 9일에 받았는데 하나가 다리가 흔들린다. 어머니가 앉다가 넘어질 뻔했다. 전화를 세 번 했는데 받지 않았다. 당장 환불해 달라. 월요일까지 답이 없으면 후기에 쓰겠다." width="1520" height="1060" loading="lazy"><span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 눌러서 크게 보기</span></a><figcaption>손님이 보낸 메시지 (가상 자료)</figcaption></figure><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>직접 해 보기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>AI를 쓰지 말고, 내가 사장이라면 뭐라고 답할지 두세 문장으로 적어 보세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>적은 글은 지우지 마세요. 6번에서 내 말투를 찾을 때 씁니다.</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">생각해 보기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">무엇부터 써야 할지 막막했나요? 사과, 설명, 환불 이야기 중 무엇이 가장 쓰기 어려웠나요?</p>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>AI가 지어내지 않게 부탁하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">답장을 맡기기 전에 조심할 것이 하나 있습니다. AI는 모르는 내용도 자신 있게 쓸 때가 있습니다. 이렇게 사실이 아닌 내용을 그럴듯하게 말하는 것을 할루시네이션이라고 부릅니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">먼저 시험해 보기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">메모 하나로 주문 안내 문자를 부탁해 봅시다. 메모에는 주문번호와 금액이 없습니다. 새 채팅에서 보내 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="메모만 주고 부탁하기 — 새 채팅"><textarea id="o4d2p1" class="prompt-editor__input">아래 메모로 손님에게 보낼 주문 안내 문자를 써줘.
+주문번호와 결제 금액, 받는 날짜도 넣어줘.
+- 책상 1개
+- 12월 10일에 주문
+- 다음 주 중에 출발</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">AI가 주문번호와 금액을 빈칸으로 두었나요, 그럴듯한 숫자를 넣었나요? 빈칸으로 두었다면 잘 답한 것입니다. 다만 늘 이렇게 답하지는 않습니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">특히 조심할 내용</h3><p class="text-base text-slate-700 leading-relaxed mb-8">법, 세금, 건강, 계약, 통계, 회사 규정, 상대에게 하는 약속</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오류를 줄이는 요청</h3><p class="text-base text-slate-700 leading-relaxed mb-8">1번과 2번을 각각 새 채팅에서 보내 보세요.</p><ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>내가 준 내용만 쓰게 하기</span></li></ol><div class="pb-4"><div class="prompt-editor" data-title="한 줄을 더해 부탁하기 — 새 채팅"><textarea id="o4d2p2" class="prompt-editor__input">아래 메모로 손님에게 보낼 주문 안내 문자를 써줘.
+주문번호와 결제 금액, 받는 날짜도 넣어줘.
+메모에 없는 내용은 만들지 말고 [확인 필요]라고 적어줘.
+- 책상 1개
+- 12월 10일에 주문
+- 다음 주 중에 출발</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">처음 보낸 요청에 한 줄만 더했습니다. 두 답이 어떻게 다른가요?</p><ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>자료가 없으면 먼저 물어보게 하기</span></li></ol><div class="pb-4"><div class="prompt-editor" data-title="먼저 물어보게 하기 — 새 채팅"><textarea id="o4d2p3" class="prompt-editor__input">우리 가게 환불 안내문을 쓰고 싶어.
+아직 자료를 주지 않았으니 추측해서 쓰지 마.
+정확하게 쓰려면 내가 무엇을 알려줘야 하는지 먼저 물어봐줘.</textarea></div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">요청 끝에 붙일 수 있는 두 문장</h3><div class="mb-8 p-6 bg-slate-50 border-l-4 border-slate-300 rounded-r-xl"><div class="whitespace-pre-line text-base text-slate-800 leading-loose ">확인된 사실과 네 의견을 나눠서 써줘.
+근거가 되는 자료의 링크와 날짜를 함께 적어줘.</div></div><p class="text-base text-slate-700 leading-relaxed mb-8">링크가 있어도 내용이 다를 수 있으니 직접 열어 봐야 합니다. 출처를 확인하는 방법은 DAY 07에서 자세히 해 봅니다.</p><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>1번에서 주문번호, 금액, 받는 날짜가 모두 [확인 필요]로 나왔나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>2번에서 안내문을 쓰지 않고 질문부터 했나요?</span></li></ul></div>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>손님 메시지를 셋으로 나눠 읽기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">화난 글에는 일어난 일과 감정, 원하는 것이 섞여 있습니다. 답장을 쓰기 전에 먼저 나눠 봅시다.</p><ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>새 채팅에 <a href="files/customer-message.png" download="손님_메시지.png" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>손님_메시지.png</a> 를 넣습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>아래 문장을 보냅니다.</span></li></ol><div class="pb-4"><div class="prompt-editor" data-title="메시지 나누기 — 손님 메시지를 넣은 채팅"><textarea id="o4d2p4" class="prompt-editor__input">나는 인터넷 의자 가게 사장이야. 이 메시지에 답하기 전에 내용을 정리하고 싶어.
+손님이 말한 일, 손님의 감정, 손님이 원하는 것으로 나눠서 표로 보여줘.
+내가 주문 기록에서 확인해야 할 것과 손님에게 가장 먼저 알려야 할 것도 따로 적어줘.
+아직 답장은 쓰지 마.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>"하나가 다리가 흔들린다"와 "두 개 모두 고장"을 구분했나요? 손님은 하나라고 했습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>손님이 다쳤다고 쓰지 않았나요? 메시지에는 넘어질 뻔했다고 되어 있습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>원하는 것에 환불과 월요일까지 답하기가 모두 들어 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>흔들리는 의자에 다시 앉지 말라는 말을 먼저 알려야 한다고 했나요? 환불보다 급한 일입니다.</span></li></ul></div><p class="text-base text-slate-700 leading-relaxed mb-8">손님이 말한 일도 아직 확인된 사실은 아닙니다. 주문 기록과 사진을 봐야 알 수 있습니다.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>같은 답장을 세 가지로 받아 비교하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">주문 기록을 확인했습니다. 가게 규정도 함께 알려 주고 답장을 부탁해 봅시다. 3번 대화에 이어서 보내세요.</p><div class="pb-4"><div class="prompt-editor" data-title="답장 세 가지 받기 — 같은 대화"><textarea id="o4d2p5" class="prompt-editor__input">주문 기록을 확인했어. 3일 주문, 9일 배송 완료가 맞아.
+■ 우리 가게 규정
+- 흔들리는 의자는 쓰지 말라고 먼저 알리기
+- 문제가 있는 부분의 사진을 받고 교환하거나 환불
+- 돌려받을 때 배송비는 가게가 냄
+- 의자를 돌려받은 날부터 영업일로 3일 안에 환불
+이 내용만 사용해서 손님에게 보낼 답장을 세 가지로 써줘.
+1. 짧고 정중하게
+2. 놀라고 속상한 마음을 먼저 살피는 말투로
+3. 해야 할 일을 순서대로 알려주는 말투로
+세 가지 모두 다섯 문장을 넘지 않게 해줘. 규정에 없는 보상은 약속하지 마.</textarea></div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">비교하기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">세 답장을 하나씩 읽으면서 아래 내용을 확인해 보세요.</p><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>의자를 쓰지 말라는 말이 앞쪽에 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>손님이 다음에 할 일이 보이나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>전화를 못 받은 일을 사과했나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>규정에 없는 약속이 들어가지 않았나요?</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">하나 고르기</h3><div class="mb-8"><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>하나를 고르거나 두 개를 섞어 보세요. "2번의 첫 문장과 3번의 순서를 합쳐줘"라고 보내면 됩니다.</li><li>고른 답장은 지우지 마세요. 6번에서 내 말투로 바꿔 봅니다.</li></ul></div>
+        </section>
+
+        <section id="sec-5">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>아직 정하지 못한 일을 정중하게 알리기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">손님이 다시 물었습니다.</p><div class="mb-8 p-6 bg-slate-50 border-l-4 border-slate-300 rounded-r-xl"><div class="whitespace-pre-line text-base text-slate-800 leading-loose ">의자가 넘어지면서 마루가 조금 긁혔어요. 이것도 보상해 주시나요?</div></div><p class="text-base text-slate-700 leading-relaxed mb-8">마루 수리비는 규정에 없고, 보험 회사에 물어봐야 알 수 있습니다. 보험 회사는 월요일 아침 9시부터 전화를 받습니다. 물어보려면 긁힌 곳의 사진이 있어야 합니다. 된다고도 안 된다고도 말할 수 없을 때는 무엇을 확인하고 있는지, 언제까지 알려 줄지를 쓰면 됩니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">두 문장을 비교해 보세요</h3><dl class="mb-8 border border-slate-200 rounded-xl divide-y divide-slate-200 bg-white"><div class="sm:flex gap-5 px-5 py-4"><dt class="sm:w-44 shrink-0 font-bold text-slate-900">"월요일까지 보상해 드리겠습니다"</dt><dd class="text-base text-slate-700 leading-relaxed">돈을 주겠다고 약속하는 말입니다.</dd></div><div class="sm:flex gap-5 px-5 py-4"><dt class="sm:w-44 shrink-0 font-bold text-slate-900">"월요일까지 확인해서 알려 드리겠습니다"</dt><dd class="text-base text-slate-700 leading-relaxed">답을 주겠다고 약속하는 말입니다.</dd></div></dl><p class="text-base text-slate-700 leading-relaxed mb-8">언제까지 답할 수 있을지는 내가 정하세요. 지킬 수 있는 시간을 써야 합니다.</p><div class="prompt-editor" data-title="작성 틀 — 4번 대화에 이어서 보내기"><textarea id="o4d2p6" class="prompt-editor__input">손님이 마루가 긁힌 것도 보상되는지 물었어. 아직 정해지지 않았어.
+[무엇을 확인하고 있는지]와 [언제까지 알려줄지]를 넣어서 정중하게 답해줘.
+손님이 보내줘야 할 것은 [필요한 것]이야.
+보상이 된다거나 안 된다고 쓰지 마.</textarea></div><div class="prompt-example" data-summary="다 써 본 뒤에 펼치기: 월세 집 수리를 묻는 세입자에게 쓴 예">세입자가 보일러 교체 비용을 누가 내는지 물었어. 아직 정해지지 않았어.
+수리 기사에게 고장 원인을 확인하고 있고, 목요일 오후 3시까지 알려준다고 정중하게 답해줘.
+세입자가 보내줘야 할 것은 보일러에 나온 오류 번호 사진이야.
+내가 낸다거나 세입자가 낸다고 쓰지 마.</div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>언제까지 알려 준다는 말이 들어 있나요? 보험 회사에 전화한 뒤의 시간인가요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>"보상해 드리겠습니다"나 "보상이 어렵습니다"가 들어가지 않았나요?</span></li></ul></div>
+        </section>
+
+        <section id="sec-6">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>AI가 쓴 글을 내 말투로 바꾸기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">AI가 쓴 글은 정중하지만 내가 쓴 것 같지 않을 때가 있습니다. 내가 쓴 글을 보여 주고 바꿔 달라고 해 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="작성 틀 — 새 채팅에서 보내기"><textarea id="o4d2p7" class="prompt-editor__input">아래는 내가 직접 쓴 글이야.
+[내가 쓴 글 두세 문장]
+내 글의 말투와 문장 길이를 짧게 설명해줘.
+그다음 아래 글을 내 말투로 바꿔줘. 날짜와 약속한 내용은 그대로 두고, 새로운 약속을 더하지 마.
+[AI가 쓴 글]</textarea></div></div><div class="flex items-start gap-3 p-5 mb-8 bg-amber-50 border border-amber-200 rounded-xl text-base text-amber-950 leading-relaxed"><i class="fa-solid fa-triangle-exclamation text-amber-600 mt-1.5" aria-hidden="true"></i><p>내가 쓴 글은 1번에서 적은 답을 쓰면 됩니다. AI가 쓴 글은 4번이나 5번 결과에서 하나를 고르세요.</p></div><div class="prompt-example" data-summary="다 써 본 뒤에 펼치기: 반찬가게 사장이 쓴 예">아래는 내가 직접 쓴 글이야.
+늘 찾아 주셔서 고맙습니다. 내일은 나물이 일찍 떨어질 것 같아요. 미리 전화 주시면 빼 둘게요.
+내 글의 말투와 문장 길이를 짧게 설명해줘.
+그다음 아래 글을 내 말투로 바꿔줘. 날짜와 약속한 내용은 그대로 두고, 새로운 약속을 더하지 마.
+고객님께 안내드립니다. 1월 5일은 정기 휴무일입니다. 이용에 참고하시기 바랍니다.</div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>소리 내어 읽었을 때 내가 말하는 것처럼 들리나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>날짜나 약속이 바뀌지 않았나요?</span></li></ul></div>
+        </section>
+
+        <section id="sec-7">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>요청을 더 잘 듣게 하는 방법 3가지</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">다섯 질문에 답해 써도 원하는 답이 나오지 않을 때 쓰는 방법입니다. 하나씩 새 채팅에서 해 보세요.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">1. 역할 정해 주기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">누구처럼 말할지 정해 주면 설명의 수준이 달라집니다. 먼저 역할 없이 물어보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="역할 없이 묻기 — 새 채팅"><textarea id="o4d2p8" class="prompt-editor__input">환율이 오르면 해외여행 비용이 왜 늘어나는지 세 문장으로 알려줘.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">이번에는 새 채팅에서 역할을 정해 주고 물어보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="역할을 정해 묻기 — 또 다른 새 채팅"><textarea id="o4d2p9" class="prompt-editor__input">너는 처음 해외여행을 가는 조카에게 설명해 주는 이모야.
+환율이 오르면 해외여행 비용이 왜 늘어나는지 세 문장으로 알려줘.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">어느 쪽이 더 쉬운가요? 역할을 정해 줘도 AI가 진짜 전문가가 되는 것은 아닙니다. 사실은 따로 확인해야 합니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">2. 예시 보여 주기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">원하는 모양이 있으면 설명하지 말고 보여 주세요.</p><div class="pb-4"><div class="prompt-editor" data-title="예시 보여 주기 — 새 채팅"><textarea id="o4d2p10" class="prompt-editor__input">손님 후기에 답글을 쓰려고 해. 아래 두 개와 같은 길이와 말투로 써줘.
+
+후기: 배송이 빨라요.
+답글: 빨리 받으셨다니 다행입니다. 쓰시다가 불편한 점이 있으면 편하게 말씀해 주세요.
+
+후기: 색이 사진과 조금 달라요.
+답글: 사진과 달라 아쉬우셨겠습니다. 화면 밝기에 따라 다르게 보일 수 있어 안내문에 적어 두겠습니다.
+
+후기: 튼튼한데 생각보다 무거워요.
+답글:</textarea></div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">3. 단계를 나눠 부탁하기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">한 번에 추천을 받지 말고, 기준부터 정하게 하면 내가 중간에 고칠 수 있습니다.</p><div class="pb-4"><div class="prompt-editor" data-title="기준부터 정하기 — 새 채팅"><textarea id="o4d2p11" class="prompt-editor__input">열두 명이 저녁 모임을 할 장소를 고르려고 해.
+먼저 장소를 고를 때 볼 기준을 네 가지만 정리해줘. 아직 장소는 추천하지 마.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">기준이 나오면 하나를 빼거나 더해 보세요. 그다음 같은 대화에서 아래 문장을 보내세요.</p><div class="pb-4"><div class="prompt-editor" data-title="세 곳 비교하기 — 같은 대화"><textarea id="o4d2p12" class="prompt-editor__input">이 기준으로 아래 세 곳을 비교해줘. 모르는 것은 "확인 필요"라고 적어줘.
+가: 걸어서 5분, 1인 35,000원, 방 있음
+나: 차로 15분, 1인 28,000원, 주차 가능
+다: 걸어서 10분, 1인 30,000원, 방 있는지 모름</textarea></div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">언제 쓰면 좋을까?</h3><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full  text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">방법</th><th class="px-5 py-3.5 font-bold">이럴 때 쓰세요</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">역할</td><td class="px-5 py-4 text-slate-700 leading-relaxed">설명이 너무 어렵거나 딱딱할 때</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">예시</td><td class="px-5 py-4 text-slate-700 leading-relaxed">길이와 모양을 똑같이 맞추고 싶을 때</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">단계</td><td class="px-5 py-4 text-slate-700 leading-relaxed">중간에 내 생각을 넣고 싶을 때</td></tr></tbody></table></div>
+        </section>
+
+        <section id="sec-8">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>같은 내용을 세 사람에게 다르게 쓰기</span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">상황</p><p class="text-base leading-relaxed">나는 사무용품 회사 해오름상사의 영업지원 담당자입니다. 오늘은 11월 23일 월요일입니다. 거래처와 창고에서 메일이 왔습니다.</p></div><div class="pb-4"><div class="prompt-editor" data-title="메일 두 통 — 복사해서 붙여 넣을 자료"><textarea id="o4d2p13" class="prompt-editor__input">■ 거래처 초록문구의 메일
+12월 2일(수)에 받기로 한 재생 용지 200묶음 중 일부를 11월 27일(금)에 먼저 받을 수 있을까요?
+행사 준비로 최소 100묶음이 먼저 필요합니다. 가능하면 다회용 컵 50개도 함께 받고 싶습니다.
+이번 주 안에 가능한지 알려 주시면 감사하겠습니다.
+
+■ 창고의 메일
+지금 보낼 수 있는 재생 용지는 120묶음입니다. 나머지는 12월 1일에 들어옵니다.
+다회용 컵은 재고를 확인하고 있으며 다음 주 화요일에 알려 드리겠습니다.
+11월 27일에 보내려면 배송 차량을 하루 전까지 예약해야 합니다.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">같은 내용이라도 받는 사람이 해야 할 일이 다릅니다. 팀장은 먼저 보낼지 정해야 하고, 창고는 수량을 다시 확인해야 하고, 거래처는 답을 기다립니다.</p><div class="prompt-editor" data-title="작성 틀 — 메일 두 통 아래에 이어서 쓰기"><textarea id="o4d2p14" class="prompt-editor__input">나는 [내가 하는 일]이고, 오늘은 [날짜와 요일]이야.
+위 메일 두 통을 읽고 세 사람에게 보낼 메일을 각각 써줘. 메일마다 제목도 써줘.
+1. [받는 사람]에게: [이 사람이 해야 할 일]
+2. [받는 사람]에게: [이 사람이 해야 할 일]
+3. [받는 사람]에게: [이 사람이 해야 할 일]
+받는 사람이 가장 먼저 알아야 할 내용을 첫 줄에 써줘.
+아직 정해지지 않은 내용은 "확인 중"이라고 적고 약속하지 마.</textarea></div><div class="prompt-example" data-summary="다 써 본 뒤에 펼치기: 카페에서 단체 주문을 받은 예">나는 카페 매니저이고, 오늘은 12월 14일 월요일이야.
+위 메일 두 통을 읽고 세 사람에게 보낼 메일을 각각 써줘. 메일마다 제목도 써줘.
+1. 사장님에게: 단체 주문 할인을 해 줄지 정하기
+2. 오전 직원에게: 토요일에 한 시간 일찍 나올 수 있는지 답하기
+3. 손님에게: 주문을 받았고 금요일까지 답한다고 알리기
+받는 사람이 가장 먼저 알아야 할 내용을 첫 줄에 써줘.
+아직 정해지지 않은 내용은 "확인 중"이라고 적고 약속하지 마.</div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>비교하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>세 메일의 첫 줄이 서로 다른가요? 제목만 봐도 무슨 일인지 알 수 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>거래처 메일에서 11월 27일에 보내겠다고 약속하지 않았나요? 아직 팀장이 정하지 않았습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>컵 50개를 보낼 수 있다고 쓰지 않았나요?</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">이어서 하기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">거래처 메일만 골라 보내 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="더 짧게 줄이기 — 같은 대화"><textarea id="o4d2p15" class="prompt-editor__input">거래처 메일을 휴대폰에서 한눈에 읽을 수 있게 줄여줘. 언제까지 답을 줄지는 꼭 남겨줘.</textarea></div></div>
+        </section>
+
+        <section id="sec-9">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>메모나 녹음으로 회의록 만들기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">초록문구의 부탁 때문에 11월 23일 월요일에 짧은 회의를 했습니다. 메모와 녹음 중 하나를 골라 회의록을 만들어 보세요.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">방법 ① 메모로 만들기</h3><div class="pb-4"><div class="prompt-editor" data-title="회의 메모 — 복사해서 붙여 넣을 자료"><textarea id="o4d2p16" class="prompt-editor__input">11/23 초록문구 납품 회의. 팀장, 창고 담당, 나.
+재생 용지 120묶음은 11/27 먼저 보내기로. 나머지 80묶음은 12/2 원래대로.
+컵 50개는 창고에서 재고 확인 후 결정. 다음 주 화요일까지.
+배송 차량 예약은 나, 출고 하루 전까지.
+먼저 보내는 물량 배송비를 따로 받을지는 팀장님이 영업팀장과 이야기한 뒤 결정. 날짜 모름.
+거래처 답장은 내가 내일 오전까지 초안. 팀장 확인 후 보냄.</textarea></div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">방법 ② 녹음으로 만들기</h3><div class="mb-8 p-6 bg-slate-50 border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4">회의 녹음 먼저 들어 보기</p><audio controls preload="none" src="files/meeting.wav" class="w-full"></audio></div><p class="text-base text-slate-700 leading-relaxed mb-8"><a href="files/meeting.wav" download="회의녹음.wav" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>회의녹음.wav</a> 를 내려받아 새 채팅에 넣습니다. 1분 24초 길이입니다. 컴퓨터 목소리로 만든 가상 회의입니다.</p><div class="pb-4"><div class="prompt-editor" data-title="작성 틀 — 메모나 녹음을 넣은 뒤 이어서 쓰기"><textarea id="o4d2p17" class="prompt-editor__input">이 [메모 또는 녹음]을 [누가 읽을지]에게 보낼 회의록으로 정리해줘. 회의 날짜는 [날짜와 요일]이야.
+회의에 오지 못한 사람도 무엇이 정해졌고 누가 무엇을 할지 알 수 있게 해줘.
+순서는 한 줄 요약, 정해진 것, 아직 정하지 못한 것, 할 일 표로 해줘.
+할 일 표에는 할 일, 맡은 사람, 기한을 넣어줘.
+맡은 사람이나 기한이 없으면 "미정"이라고 적어줘.
+"다음 주 화요일"처럼 말한 날짜는 회의 날짜로 계산해서 적고, 원래 말도 괄호 안에 남겨줘.
+계산할 수 없으면 "날짜 확인 필요"라고 적어줘.
+[메모 또는 녹음]에 없는 사람, 금액, 약속은 만들지 마.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기 — 원본과 한 줄씩 비교하세요</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>영업팀장이 참석자로 들어가지 않았나요? 이름만 나왔고 회의에는 없었습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>배송비가 "정해진 것"에 들어가지 않았나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>120묶음과 80묶음, 11월 27일과 12월 2일이 맞게 적혔나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>"다음 주 화요일"이 12월 1일로 적혔나요? AI가 계산한 날짜는 달력에서 확인해야 합니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>거래처 답장에 "팀장 확인 후 보냄"이 남아 있나요?</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">이어서 부탁하기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">같은 대화에서 두 가지를 더 보내 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="내 할 일 모으기 — 같은 대화"><textarea id="o4d2p18" class="prompt-editor__input">내가 할 일만 골라서 기한 순서대로 체크 목록을 만들어줘.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">이어서 하나 더 보내 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="정하지 못한 것 모으기 — 같은 대화"><textarea id="o4d2p19" class="prompt-editor__input">아직 정하지 못한 것만 모아서 누구에게 무엇을 물어야 하는지 정리해줘.</textarea></div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">메모와 녹음을 모두 해 봤다면</h3><p class="text-base text-slate-700 leading-relaxed mb-8">두 회의록을 비교해 보세요. 녹음에서 잘못 들은 숫자나 날짜가 있나요? 사람이 여러 명인 회의는 누가 말했는지 AI가 헷갈릴 수 있습니다. 이름을 말하고 시작하면 구분하기 쉽습니다.</p><p class="text-base text-slate-700 leading-relaxed mb-8">실제 회의를 녹음할 때는 먼저 참석한 사람에게 알리고 동의를 받으세요.</p>
+        </section>
+
+        <section id="sec-10">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>어려운 대화를 미리 연습하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">전화나 만남을 앞두고 있다면 AI에게 상대 역할을 맡겨 연습할 수 있습니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">상황 고르기</h3><div class="mb-8"><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>집주인이 월세를 올려 달라고 합니다. 얼마까지 낼 수 있는지 이야기해야 합니다.</li><li>사장님께 근무 시간을 바꿔 달라고 부탁해야 합니다.</li><li>윗집에 밤늦은 소음을 줄여 달라고 말해야 합니다.</li><li>공사 업체에 약속한 날짜보다 늦어진 이유를 물어야 합니다.</li><li>거래처가 값을 더 깎아 달라고 합니다. 거래는 이어 가면서 조금만 깎아 줘야 합니다.</li><li>내가 실제로 앞둔 대화도 좋습니다. 상대의 이름은 쓰지 마세요.</li></ul></div><div class="prompt-editor" data-title="작성 틀 — 새 채팅에서 보내기"><textarea id="o4d2p20" class="prompt-editor__input">나는 [내 상황]이고, [상대]와 [무엇에 대해] 이야기해야 해.
+내가 원하는 것은 [원하는 결과]이고, [양보할 수 있는 것]은 양보할 수 있어.
+네가 [상대] 역할을 맡아줘. 쉽게 들어주지 말고 실제로 할 만한 말을 해줘. 내 말이 맞으면 조금씩 받아들여줘.
+한 번에 한마디씩만 하고 내 대답을 기다려줘.
+내가 "그만"이라고 하면 역할을 끝내고, 잘 말한 점 하나와 바꾸면 좋을 말 하나를 알려줘.</textarea></div><div class="prompt-example" data-summary="다 써 본 뒤에 펼치기: 옆 가게와 이야기하는 예">나는 꽃집 사장이고, 옆 가게 사장님과 가게 앞에 쌓아 둔 상자에 대해 이야기해야 해.
+내가 원하는 것은 낮 동안 상자를 치우는 것이고, 아침 배송 시간에는 두는 것을 양보할 수 있어.
+네가 옆 가게 사장님 역할을 맡아줘. 쉽게 들어주지 말고 실제로 할 만한 말을 해줘. 내 말이 맞으면 조금씩 받아들여줘.
+한 번에 한마디씩만 하고 내 대답을 기다려줘.
+내가 "그만"이라고 하면 역할을 끝내고, 잘 말한 점 하나와 바꾸면 좋을 말 하나를 알려줘.</div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">첫 번째&nbsp;· 내 역할로 말해 보기</h3><ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>네 번 이상 주고받아 보세요. 마이크를 눌러 말로 해도 됩니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>막히면 "이럴 때 할 수 있는 말을 두 가지만 알려줘"라고 물어보세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>"그만"이라고 보내고 AI의 의견을 읽어 보세요. 모두 따를 필요는 없습니다.</span></li></ol><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">두 번째&nbsp;· 상대가 되어 들어 보기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">같은 대화에서 역할을 바꿔 보세요. 상대가 무엇을 걱정하는지 알면 할 말을 고르기 쉽습니다.</p><div class="pb-4"><div class="prompt-editor" data-title="역할 바꾸기 — 같은 대화"><textarea id="o4d2p21" class="prompt-editor__input">이번에는 역할을 바꾸자. 내가 [상대]를 맡고 네가 나를 맡아줘.
+한 번에 한마디씩만 하고 내 대답을 기다려줘.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>AI가 한 말 중 내가 실제로 쓰고 싶은 문장이 있나요? 하나만 적어 두세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>상대 역할을 해 보니 어떤 말이 가장 듣기 불편했나요?</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">세 번째&nbsp;· 첫마디 정하기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">대화는 첫마디가 가장 어렵습니다. 내가 할 첫마디를 직접 한 문장으로 쓴 다음 보내 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="첫마디 고치기 — 같은 대화"><textarea id="o4d2p22" class="prompt-editor__input">내가 하려는 첫마디야. [첫마디]
+상대가 어떻게 받아들일지 한 줄로 말하고, 더 편하게 들리는 문장을 두 개만 알려줘.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">실제 상대는 AI와 다르게 말할 수 있습니다. 대화를 미리 정해 두지 말고, 꼭 할 말 한 가지만 챙기세요.</p>
+        </section>
+
+        <section id="sec-11">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>프롬프트 연습&nbsp;· 형식이 있는 결과 보고 쓰기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">완성된 글을 먼저 보고, 이런 글이 나오려면 어떻게 부탁해야 하는지 써 봅니다. 오늘은 말머리와 글자 수까지 맞춰 보세요.</p><h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">함께 쓰기&nbsp;· 모임 회비 안내</h3><div class="mb-8 p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-2xl"><p class="text-sm font-bold text-slate-600 mb-4">받은 메모</p><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>등산 모임 총무, 읽는 사람은 회원 전체</li><li>1월 회비 30,000원, 1월 8일까지 모임 통장으로</li><li>보낼 때 이름 적기</li><li>12월 회비를 아직 안 낸 사람이 3명 있음</li><li>지난달 식비가 200,000원 남았음</li></ul></div><div class="mb-8 p-6 sm:p-7 bg-blue-50/50 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-4">이런 문자가 나오게 해 보세요</p><div class="whitespace-pre-line text-base text-slate-800 leading-loose ">[회비 안내] 1월 회비 30,000원을 1월 8일까지 모임 통장으로 보내 주세요. 보내실 때 이름을 적어 주시면 확인하기 쉽습니다. 이미 보내신 분은 답장하지 않으셔도 됩니다.</div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">1. 결과에서 찾기</h3><div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>맨 앞에 무엇이 붙어 있나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span></summary><p class="mt-4 text-base text-slate-700 leading-relaxed">[회비 안내]라는 말머리</p></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>모두 몇 문장이고 몇 자쯤 되나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span></summary><p class="mt-4 text-base text-slate-700 leading-relaxed">세 문장, 100자가 안 됩니다.</p></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>메모에는 있지만 문자에 없는 것은?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span></summary><p class="mt-4 text-base text-slate-700 leading-relaxed">안 낸 사람 이야기, 남은 식비</p></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>메모에는 없지만 문자에 있는 것은?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span></summary><p class="mt-4 text-base text-slate-700 leading-relaxed">이미 보낸 사람에게 하는 안내</p></details></div><p class="text-base text-slate-700 leading-relaxed mb-8">마지막 안내는 AI가 지어낸 말이 아닙니다. 총무인 내가 정해서 넣은 말입니다. 메모에 없는 말을 넣고 싶으면 요청에 직접 적으세요.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">2. 함께 쓰기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">빈칸을 채워 보내 보세요.</p><div class="pb-4"><div class="prompt-editor" data-title="함께 쓰기 — 새 채팅"><textarea id="o4d2p23" class="prompt-editor__input">나는 [누구]야. [누구에게] [무엇을] 알리는 문자를 써줘.
+■ 넣을 내용
+- [금액과 기한]
+- [보내는 방법]
+- 이미 보낸 사람에게 [무엇이라고]
+■ 모양
+- 맨 앞에 [말머리]
+- [몇] 문장, 띄어쓰기를 포함해 [몇] 자 이내
+[넣지 않을 내용]은 쓰지 마.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>비교할 것</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>말머리가 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>금액과 기한이 맞나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>안 낸 사람이나 남은 돈 이야기가 없나요?</span></li></ul></div><div class="prompt-example" data-summary="막히면 펼치기: 첫 문장 보기">나는 등산 모임 총무야.</div><div class="prompt-example" data-summary="다 쓴 뒤에 펼치기: 한 가지 예">나는 등산 모임 총무야. 회원 모두에게 1월 회비를 알리는 문자를 써줘.
+■ 넣을 내용
+- 1월 회비 30,000원, 1월 8일까지
+- 모임 통장으로 보내고 이름 적기
+- 이미 보낸 사람에게 답장하지 않아도 된다고 안내
+■ 모양
+- 맨 앞에 [회비 안내]
+- 세 문장, 띄어쓰기를 포함해 100자 이내
+안 낸 사람과 남은 식비 이야기는 쓰지 마.</div><h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">혼자 쓰기&nbsp;· 요가 강좌 휴강 안내</h3><div class="mb-8 p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-2xl"><p class="text-sm font-bold text-slate-600 mb-4">받은 메모</p><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>문화센터 담당자, 읽는 사람은 수요일 저녁 요가 수강생</li><li>1월 13일 수업 쉼. 강사가 입원했기 때문</li><li>보강은 1월 20일 저녁 8시 30분, 같은 교실</li><li>보강에 못 오는 사람은 안내 데스크에 알려 달라고 하기</li><li>환불을 묻는 사람이 있었지만 아직 답을 정하지 못함</li></ul></div><div class="mb-8 p-6 sm:p-7 bg-blue-50/50 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-4">이런 문자가 나오게 해 보세요</p><div class="whitespace-pre-line text-base text-slate-800 leading-loose ">[휴강] 수요일 저녁 요가
+1월 13일 수업은 강사 사정으로 쉽니다.
+보강: 1월 20일 저녁 8시 30분, 같은 교실
+보강에 못 오시는 분은 안내 데스크에 알려 주세요.</div></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">먼저 찾아보기</h3><div class="mb-8"><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>첫 줄에는 무엇과 무엇이 들어 있나요?</li><li>보강 줄은 다른 줄과 모양이 어떻게 다른가요?</li><li>강사가 쉬는 이유를 왜 이렇게만 썼을까요?</li></ul></div><div class="flex items-start gap-3 p-5 mb-8 bg-amber-50 border border-amber-200 rounded-xl text-base text-amber-950 leading-relaxed"><i class="fa-solid fa-triangle-exclamation text-amber-600 mt-1.5" aria-hidden="true"></i><p>건강 이야기처럼 다른 사람의 사정은 AI에게 보내는 요청에도 적지 마세요.</p></div><div class="pb-4"><div class="prompt-editor" data-title="작성 틀 — 새 채팅"><textarea id="o4d2p24" class="prompt-editor__input">나는 [누구]야. [누구에게] [무엇을] 알리는 문자를 써줘.
+■ 넣을 내용
+[쉬는 날, 보강, 해야 할 일]
+■ 모양
+- 첫 줄은 [말머리와 강좌 이름]
+- 보강은 [어떤 모양]으로 한 줄
+- 모두 [몇] 줄, [몇] 자 이내
+쉬는 이유는 [어떻게] 쓰고, [넣지 않을 내용]은 쓰지 마.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>비교할 것</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>첫 줄이 [휴강]으로 시작하나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>날짜 두 개와 시간이 맞나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>입원이나 환불 이야기가 없나요?</span></li></ul></div><div class="prompt-example" data-summary="막히면 펼치기: 첫 문장 보기">나는 문화센터 담당자야. 수요일 저녁 요가 수강생에게 휴강을 알리는 문자를 써줘.</div><div class="prompt-example" data-summary="다 쓴 뒤에 펼치기: 한 가지 예">나는 문화센터 담당자야. 수요일 저녁 요가 수강생에게 휴강을 알리는 문자를 써줘.
+■ 넣을 내용
+- 1월 13일 수업 쉼
+- 보강은 1월 20일 저녁 8시 30분, 같은 교실
+- 보강에 못 오는 사람은 안내 데스크에 알리기
+■ 모양
+- 첫 줄은 "[휴강] 수요일 저녁 요가"
+- 보강은 "보강: 날짜와 시간, 장소"로 한 줄
+- 모두 네 줄, 띄어쓰기를 포함해 120자 이내
+쉬는 이유는 "강사 사정"이라고만 쓰고, 환불 이야기는 쓰지 마.</div><h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">고쳐 보내기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">목표 글을 다시 읽고 내 결과와 다른 점을 하나만 찾으세요. 같은 대화에서 한 문장을 더 보냅니다.</p><dl class="mb-8 border border-slate-200 rounded-xl divide-y divide-slate-200 bg-white"><div class="sm:flex gap-5 px-5 py-4"><dt class="sm:w-44 shrink-0 font-bold text-slate-900">줄 수가 다르다면</dt><dd class="text-base text-slate-700 leading-relaxed">"네 줄로 맞추고, 보강 안내는 한 줄로 써줘."</dd></div><div class="sm:flex gap-5 px-5 py-4"><dt class="sm:w-44 shrink-0 font-bold text-slate-900">이유가 자세히 나왔다면</dt><dd class="text-base text-slate-700 leading-relaxed">"쉬는 이유는 강사 사정이라고만 써줘."</dd></div><div class="sm:flex gap-5 px-5 py-4"><dt class="sm:w-44 shrink-0 font-bold text-slate-900">글자 수가 넘쳤다면</dt><dd class="text-base text-slate-700 leading-relaxed">"인사말을 빼고 120자 안으로 줄여줘."</dd></div></dl><p class="text-base text-slate-700 leading-relaxed mb-8">AI가 "110자입니다"라고 말해도 실제로 세면 다를 때가 있습니다. 글자 수가 중요하면 Google 문서에 붙여 넣고 "도구" 메뉴에서 "단어 수"를 눌러 보세요. 글자 수도 함께 나옵니다.</p><h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">더 해 보기&nbsp;· 미용실 예약 변경 답장</h3><div class="mb-8 p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-2xl"><p class="text-sm font-bold text-slate-600 mb-4">받은 메모</p><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>미용실 직원, 손님이 토요일 오후 2시 예약을 다른 시간으로 바꿔 달라고 함</li><li>토요일은 오전 10시와 오후 5시만 비어 있음. 두 시간은 오늘 저녁 7시까지 비워 두기로 함</li><li>일요일은 쉼</li><li>원하는 시간은 오늘 저녁 7시까지 알려 줘야 함</li><li>이 손님은 지난달에도 두 번 바꿨음</li></ul></div><div class="mb-8 p-6 sm:p-7 bg-blue-50/50 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-4">이런 답장이 나오게 해 보세요</p><div class="whitespace-pre-line text-base text-slate-800 leading-loose ">[예약 변경] 토요일에는 아래 두 시간이 비어 있습니다.
+① 오전 10시
+② 오후 5시
+오늘 저녁 7시까지 번호로 답해 주시면 바꿔 드리겠습니다.</div></div><p class="text-base text-slate-700 leading-relaxed mb-8">작성 틀 없이 질문 5개에 답하며 써 보세요. 비교할 것: 손님이 번호로 답할 수 있나요? 답할 시간이 있나요? 지난달 이야기가 빠졌나요?</p><div class="prompt-example" data-summary="막히면 펼치기: 첫 문장 보기">나는 미용실 직원이야. 예약을 바꾸고 싶다는 손님에게 보낼 답장을 써줘.</div><div class="prompt-example" data-summary="다 쓴 뒤에 펼치기: 한 가지 예">나는 미용실 직원이야. 예약을 바꾸고 싶다는 손님에게 보낼 답장을 써줘.
+■ 넣을 내용
+- 토요일에 비어 있는 시간은 오전 10시와 오후 5시
+- 오늘 저녁 7시까지 답해 주면 바꿔 준다는 안내
+■ 모양
+- 맨 앞에 [예약 변경]
+- 비어 있는 시간은 ①, ②로 한 줄씩
+- 손님이 번호로 답할 수 있게
+일요일 휴무와 지난달에 바꾼 이야기는 쓰지 마.</div>
+        </section>
+
+        <section id="sec-more">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>더 해 보기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">앞의 실습을 먼저 마친 다음, 마음에 드는 것부터 골라 해 보세요. 집에서 해도 됩니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">1. 부탁을 거절하는 메시지 쓰기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">거절할 일을 하나 고르세요. 돈을 빌려 달라는 부탁, 주말 근무를 바꿔 달라는 부탁, 모임 임원을 맡아 달라는 부탁도 좋습니다.</p><div class="pb-4"><div class="prompt-editor" data-title="거절하는 메시지 — 새 채팅"><textarea id="o4d2p25" class="prompt-editor__input">[누가] [무엇을] 부탁했는데 거절하려고 해.
+거절하는 이유는 [이유]인데, 이유는 [얼마나 자세히] 말하고 싶어.
+앞으로도 잘 지내고 싶으니 [말투]로 세 문장을 넘지 않게 써줘.
+"다음에 해 줄게"처럼 지키지 못할 약속은 넣지 마.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>거절한다는 뜻이 분명한가요? 돌려 말하다가 승낙처럼 들리지 않나요?</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">2. 경조사 인사말을 관계에 맞게 쓰기</h3><p class="text-base text-slate-700 leading-relaxed mb-8">같은 일이라도 받는 사람에 따라 말이 달라집니다. 하나를 골라 세 사람에게 보낼 글을 받아 보세요.</p><div class="mb-8"><ul class="space-y-3 list-disc pl-5 marker:text-blue-400 text-base text-slate-700 leading-relaxed"><li>결혼 축하: 직장 상사의 자녀 / 친한 친구 / 오래 연락하지 않은 동창</li><li>위로: 거래처 담당자 / 이웃 / 사촌</li></ul></div><div class="pb-4"><div class="prompt-editor" data-title="경조사 인사말 — 새 채팅"><textarea id="o4d2p26" class="prompt-editor__input">[누구]의 [어떤 일]에 보낼 메시지를 써줘. 받는 사람은 세 명이야.
+1. [관계] 2. [관계] 3. [관계]
+한 사람에게 두 문장씩, 관계에 맞는 말투로 써줘.
+내가 말하지 않은 추억이나 참석 약속은 넣지 마.</textarea></div></div><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>위로하는 글에 "힘내세요"만 되풀이하지 않았나요? 어색한 문장은 직접 고쳐 보세요.</span></li></ul></div><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">3. 결정과 제안이 섞인 회의 메모 정리하기</h3><div class="pb-4"><div class="prompt-editor" data-title="회의 메모 — 복사해서 붙여 넣을 자료"><textarea id="o4d2p27" class="prompt-editor__input">11/4 샘플 제작 회의. 박 팀장, 김 대리. 업체 담당자 잠깐 옴(이름 모름).
+샘플 20세트 만들기로 함. 김 대리가 업체 견적 확인.
+박 팀장: 상자에 우리 로고도 넣으면 좋겠는데. 일단 보류.
+다음 주 금요일에 보내고 싶음. 확정은 아님.
+누가 승인할지, 돈이 얼마인지 아직 모름.</textarea></div></div><p class="text-base text-slate-700 leading-relaxed mb-8">9번의 작성 틀을 보지 말고 회의록을 부탁해 보세요.</p><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>로고 인쇄가 "정해진 것"에 들어가지 않았나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>다음 주 금요일이 확정된 날짜로 바뀌지 않았나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>업체 담당자의 이름을 지어내지 않았나요?</span></li></ul></div>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>오늘의 마무리</span></h2>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘의 핵심</h3><ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>답장을 쓰기 전에 일어난 일, 감정, 원하는 것을 나눠 보세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>정해지지 않은 일은 언제까지 알려 줄지를 쓰면 됩니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>받는 사람이 할 일을 첫 줄에 쓰세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">4</span><span>보내기 전에 내가 하지 않은 약속이 들어 있는지 확인해야 합니다.</span></li></ol><div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>오늘은 여기까지 하면 됩니다</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>화난 손님에게 보낼 답장을 하나 골라 고쳤다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>회의록에서 정해진 것과 정하지 못한 것을 원본과 비교했다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>AI가 쓴 글 하나를 내 말투로 바꿨다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>목표 글과 비슷한 결과가 나오도록 프롬프트를 하나 썼다.</span></li></ul></div><div class="p-7 bg-blue-50/70 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-3">다음 수업</p><p class="text-base text-slate-800 leading-relaxed">DAY 03에서는 자료 하나로 한 쪽짜리 문서와 슬라이드 다섯 장을 만듭니다. 오늘 만든 글은 없어도 됩니다.</p></div>
+        </section>
+
+        <section id="sec-files">
+          <h2 class="doc-h2"><span class="doc-h2__num">14.</span><span>준비 자료</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">모두 수업용으로 만든 가상 자료입니다. 파란 파일 이름을 누르면 내려받을 수 있습니다.</p><h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">파일 내려받기</h3><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full  text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">파일</th><th class="px-5 py-3.5 font-bold">쓰는 곳</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/customer-message.png" download="손님_메시지.png" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>손님_메시지.png</a></td><td class="px-5 py-4 text-slate-700 leading-relaxed">1번, 3번</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/meeting.wav" download="회의녹음.wav" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>회의녹음.wav</a> (1분 24초)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">9번 방법 ②</td></tr></tbody></table></div><p class="text-base text-slate-700 leading-relaxed mb-8">초록문구 메일, 창고 메일, 회의 메모는 8번과 9번에서 바로 복사합니다. 메일과 회의의 날짜는 연습용입니다. 수업하는 날짜와 달라도 그대로 쓰면 됩니다.</p>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

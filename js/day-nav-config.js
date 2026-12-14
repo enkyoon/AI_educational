@@ -48,14 +48,14 @@ window.DAY_NAV = {
   ],
   // 내부 이름(data-subject). 화면 이름은 "AI 오피스실무"
   "AI 실무활용": [
-    { day: 1, title: "Gemini 기본기와 업무 요청 시작하기", href: "../day01v2/index.html" },
-    { day: 2, title: "업무 요청 · 메일과 회의록 · Gem과 예약 작업", href: "../day02v2/index.html" },
-    { day: 3, title: "자료로 쓰는 업무 문서 · Canvas와 Google 문서", href: "../day03v2/index.html" },
-    { day: 4, title: "결정을 돕는 보고 슬라이드 만들기", href: "../day04v2/index.html" },
-    { day: 5, title: "데이터 실무 ① · 정리 · 집계 · 조건 찾기 · 연결", href: "../day05v2/index.html" },
-    { day: 6, title: "데이터 실무 ② · 자료 대조 · 통합 · 대시보드", href: "../day06v2/index.html" },
-    { day: 7, title: "Deep Research와 Gemini Notebook · 조사와 내 자료 활용", href: "../day07v2/index.html" },
-    { day: 8, title: "실행할 기획안 만들기 · 나만의 선택 과제", href: "../day08v2/index.html" }
+    { day: 1, title: "AI에게 처음 맡겨 보기", href: "../day01v4/index.html" },
+    { day: 2, title: "메일, 답장, 회의록 쓰기", href: "../day02v4/index.html" },
+    { day: 3, title: "같은 자료로 문서와 슬라이드 만들기", href: "../day03v4/index.html" },
+    { day: 4, title: "Gemini를 내 비서로 쓰기", href: "../day04v4/index.html" },
+    { day: 5, title: "시트로 숫자 정리하고 보여 주기", href: "../day05v4/index.html" },
+    { day: 6, title: "Gemini Notebook으로 내 자료에 묻기", href: "../day06v4/index.html" },
+    { day: 7, title: "조사해서 기획안 만들기", href: "../day07v4/index.html" },
+    { day: 8, title: "내 문제 하나 끝까지 해결하기", href: "../day08v4/index.html" }
   ],
   // 내부 이름(data-subject). 화면 이름은 "AI 스마트스튜디오"
   "AI 콘텐츠제작": [
