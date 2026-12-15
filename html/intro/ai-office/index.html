@@ -14,6 +14,20 @@
   <link rel="stylesheet" href="../assets/deck.css?v=2026121103" />
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="person" viewBox="0 0 80 96">
+        <circle cx="40" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="6" />
+        <path d="M8 92 C8 62 72 62 72 92" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="trio" viewBox="0 0 280 120">
+        <use href="#person" x="0" y="0" width="80" height="96" />
+        <use href="#person" x="96" y="0" width="80" height="96" />
+        <use href="#person" x="192" y="0" width="80" height="96" />
+        <rect x="0" y="106" width="272" height="8" rx="4" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
   <div class="deck" id="deck">
 
     <!-- 1. 표지 -->
@@ -21,7 +35,7 @@
       <div class="orbs"><i></i><i></i><i></i></div>
       <span class="subject-chip"><i class="fa-solid fa-briefcase"></i> AI 오피스실무 · 오리엔테이션</span>
       <h1><span class="soft">AI로 빨라진 하루,</span><br><em>무엇이 달라질까?</em></h1>
-      <p class="sub" style="margin-top:22px">메일·문서·일정·시트·조사까지.<br>8일 동안 Gemini와 함께 일과 생활의 문제를 풀어 봅니다.</p>
+      <p class="sub" style="margin-top:22px">메일과 문서부터 일정, 시트, 자료 조사까지<br>8일 동안 일과 생활의 문제를 Gemini와 함께 풀어 봅니다.</p>
       <p class="hint"><kbd>→</kbd> 또는 <kbd>Space</kbd> · 화면을 눌러 다음으로</p>
     </section>
 
@@ -44,7 +58,7 @@
     <!-- 3. 근거: 믿어도 되는 일인가 (갈림길) -->
     <section class="slide gate-anim" data-steps="3">
       <p class="eyebrow">2023 · 보스턴 컨설팅 그룹(BCG) 컨설턴트 758명 실험</p>
-      <h2>같은 AI가, 어떤 일에선 끌어올리고<br>어떤 일에선 <em>끌어내렸습니다</em></h2>
+      <h2>같은 AI를 썼는데 어떤 일은 결과가 좋아지고,<br>어떤 일은 <em>오히려 나빠졌습니다</em></h2>
       <div class="svg-stage gate">
         <svg viewBox="0 0 1000 380" role="img" aria-label="갈림길 그림. AI가 잘하는 일이라면 결과물이 40% 넘게 좋아지고, AI가 그럴듯하게 틀리는 일이라면 정답률이 84.5%에서 60~70%로 떨어집니다.">
           <rect x="0" y="160" width="170" height="80" rx="16" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)" stroke-width="2" />
@@ -69,10 +83,10 @@
             <text x="645" y="330" fill="#9fb3ad" font-size="19" font-weight="600">AI 없이는 84.5% →</text>
             <text x="975" y="342" fill="#fca5a5" font-size="38" font-weight="900" text-anchor="end">60~70%</text>
           </g>
-          <g class="f" data-f="3"><text x="390" y="356" fill="#34e0a1" font-size="20" font-weight="800" text-anchor="middle">↑ 이 갈림길을 알아보는 눈</text></g>
+          <g class="f" data-f="3"><text x="390" y="356" fill="#34e0a1" font-size="20" font-weight="800" text-anchor="middle">↑ 여기서 한 번 생각하기</text></g>
         </svg>
       </div>
-      <p class="caption f" data-f="3">혼자 풀었으면 맞혔을 전문가들이, AI의 그럴듯한 답을 그대로 믿었습니다.<br>보고서의 숫자와 사실을 맡길 때마다 물어야 합니다. <span class="hl">"지금 이 일은, AI를 믿어도 되는 일인가?"</span></p>
+      <p class="caption f" data-f="3">혼자 풀었다면 맞혔을 전문가들도 AI의 그럴듯한 답을 그대로 믿었습니다.<br>숫자나 사실을 AI에게 물을 때마다 스스로 물어보세요. <span class="hl">"이 일은 AI를 믿어도 되는 일인가?"</span></p>
     </section>
 
     <!-- 3-1. 갈림길 쉽게 보기: 내비게이션 비유 -->
@@ -122,7 +136,7 @@
             <text x="900" y="343" fill="#fca5a5" font-size="17" font-weight="800" text-anchor="middle">공사 중</text>
             <use href="#car" x="772" y="280" width="60" height="40" style="color:#7cc4ff" />
             <rect x="548" y="80" width="270" height="56" rx="14" fill="#0b1a16" stroke="#7cc4ff" stroke-width="2" />
-            <text x="683" y="115" fill="#d9eeff" font-size="19" font-weight="700" text-anchor="middle">내비 : "자신 있게 직진!"</text>
+            <text x="683" y="115" fill="#d9eeff" font-size="19" font-weight="700" text-anchor="middle">내비 : "직진하세요!"</text>
             <text x="760" y="372" fill="#f1f5f4" font-size="20" font-weight="800" text-anchor="middle">내비만 믿으면 공사장 앞에서 멈춤</text>
             <text x="760" y="400" fill="#fca5a5" font-size="19" font-weight="700" text-anchor="middle">→ 맞힌 사람 84.5% → 60~70%</text>
           </g>
@@ -136,7 +150,37 @@
           </g>
         </svg>
       </div>
-      <p class="caption f" data-f="3">AI는 맞을 때도, 틀릴 때도 똑같이 자신 있게 말합니다.<br>그래서 내비를 버릴 필요는 없습니다. <span class="hl">"어? 이상한데?" 하고 알아채는 눈</span>만 있으면 됩니다.</p>
+      <p class="caption f" data-f="3">AI는 맞을 때도, 틀릴 때도 똑같이 자신 있게 말합니다.<br>그렇다고 내비를 끌 필요는 없습니다. <span class="hl">"어? 이상한데?" 싶을 때 멈추고 확인하면</span> 됩니다.</p>
+    </section>
+
+    <!-- 3-2. 근거: 케냐 실험 (마인드셋에서 가져옴) -->
+    <section class="slide" data-steps="3">
+      <p class="eyebrow">2023 · 케냐 소상공인 640명 실험</p>
+      <h2>똑같은 AI를 썼는데,<br>결과는 가게마다 <em>정반대</em>로 갈렸습니다</h2>
+      <div class="svg-stage" style="width:min(680px,100%)">
+        <svg viewBox="0 0 1000 590" role="img" aria-label="AI를 안 쓴 가게와 비교한 그림. 내 가게에 맞는 조언을 고른 쪽은 성과가 15% 넘게 올랐고, 어느 가게에나 하는 조언을 고른 쪽은 10% 가까이 떨어졌습니다.">
+          <line x1="20" y1="380" x2="980" y2="380" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-dasharray="14 12" />
+          <use href="#person" x="90" y="270" width="80" height="96" style="color:#b9c8c3" />
+          <text x="40" y="430" fill="#d7e0dd" font-size="26" font-weight="700">AI 안 쓴 가게</text>
+          <rect x="460" y="20" width="180" height="76" rx="18" fill="#0b1a16" stroke="#7cc4ff" stroke-width="4" />
+          <text x="550" y="70" fill="#f1f5f4" font-size="36" font-weight="900" text-anchor="middle">AI</text>
+          <g class="f" data-f="1" style="color:#34e0a1">
+            <line x1="550" y1="96" x2="470" y2="130" stroke="#7cc4ff" stroke-width="3" />
+            <use href="#trio" x="330" y="130" width="280" height="120" />
+            <text class="pct" x="300" y="215" fill="#34e0a1" text-anchor="end">+15%</text>
+            <text x="470" y="290" fill="#34e0a1" font-size="26" font-weight="800" text-anchor="middle">내 가게에 맞는 조언을 고른 쪽</text>
+            <text x="470" y="328" fill="#d7e0dd" font-size="24" font-weight="600" text-anchor="middle">정전이 잦은 동네라서 정전 때 전기 쓸 방법 찾기</text>
+          </g>
+          <g class="f" data-f="2" style="color:#fca5a5">
+            <line x1="640" y1="96" x2="800" y2="400" stroke="#7cc4ff" stroke-width="3" />
+            <use href="#trio" x="600" y="400" width="280" height="120" />
+            <text class="pct" x="570" y="485" fill="#fca5a5" text-anchor="end">−10%</text>
+            <text x="740" y="545" fill="#fca5a5" font-size="26" font-weight="800" text-anchor="middle">어느 가게에나 하는 조언을 고른 쪽</text>
+            <text x="740" y="582" fill="#d7e0dd" font-size="24" font-weight="600" text-anchor="middle">가격 내리기, 광고 늘리기</text>
+          </g>
+        </svg>
+      </div>
+      <p class="caption f" data-f="3" style="margin-top:14px">물어본 횟수도, 받은 조언의 양도 비슷했습니다. 달랐던 것은 <b>무엇을 골랐느냐</b>입니다.<br><span class="hl">내 사정에 맞는 답은 내가 골라야 합니다.</span></p>
     </section>
 
     <!-- 4. AI의 변화 -->
@@ -157,7 +201,7 @@
         <div class="share-row ai"><span>AI가 하는 일</span><div class="bar"><i></i></div></div>
         <p class="share-note">막대 길이는 흐름을 보여 주려고 그린 것이고, 실제로 잰 숫자는 아닙니다.</p>
       </div>
-      <p class="caption f" data-f="4">이 수업에서는 <b>묻기부터 시켜 두기까지</b> 모두 해 봅니다.<br>예약 작업과 Deep Research가 바로 "시켜 두기"입니다.</p>
+      <p class="caption f" data-f="4">이 수업에서는 <b>묻기부터 시켜 두기까지</b> 모두 해 봅니다.<br>4일차의 예약 작업과 7일차의 Deep Research가 "시켜 두기"입니다.</p>
     </section>
 
     <!-- 5. 사다리 -->
@@ -176,7 +220,7 @@
           <div class="card f" data-f="1"><b>"코딩을 배워라"</b><p>10년 넘게 다들 이렇게 말했습니다.</p></div>
           <div class="card f" data-f="2"><b>"AI에게 잘 묻는 법을 배워라"</b><p>코드는 AI가 짜 주니, 이제 잘 묻기만 하면 된다고 했습니다.</p></div>
           <div class="card f" data-f="3"><b>"AI에게 일을 나눠 맡겨라"</b><p>요즘은 여기까지 왔습니다. 일은 AI 여러 개가 나눠 하고, 사람은 결과를 챙깁니다.</p></div>
-          <div class="card mint f" data-f="4"><b style="color:var(--mint)">다음이 무엇이든 남는 일</b><p>AI가 대신 정해 줄 수 없는 것, <b>무엇을, 왜 할지 정하는 일</b>입니다.</p><span class="subj">오피스실무에서는 무엇을 보고할지 정하는 일</span></div>
+          <div class="card mint f" data-f="4"><b style="color:var(--mint)">다음이 무엇이든 남는 일</b><p>AI가 대신 정해 줄 수 없는 것, <b>무엇을, 왜 할지 정하는 일</b>입니다.</p><span class="subj">오피스실무에서는 무엇을 맡기고 무엇을 직접 정할지 나누는 일</span></div>
         </div>
       </div>
       <p class="lad-legend"><span><i class="sw"></i>AI가 대신하게 된 일</span><span><i class="fa-solid fa-location-dot"></i>지금 사람이 배울 것</span></p>
@@ -218,112 +262,77 @@
       <p class="caption f" data-f="1" style="margin-top:10px"><b>AI 쓰기:</b> 메일 한 통을 부탁하고 받아 옮기기. <span class="f" data-f="2"><b>AI 부리기:</b> 조사 · 정리 · 초안을 나눠 맡기고, 확인한 것을 보고 한 건으로 모으기.</span></p>
       <p class="caption f" data-f="3" style="margin-top:8px">스킬과 예약 작업에 반복 업무를 맡겨 두는 것도 이런 방식입니다. <span class="hl">나는 팀장, AI는 팀원.</span></p>
     </section>
-    <!-- 6. 맡길 일 vs 내가 할 일 -->
-    <section class="slide" data-steps="2">
-      <p class="eyebrow">이 수업에서 일은 이렇게 나뉩니다</p>
-      <h2>초안은 AI에게,<br><em>판단은 나에게</em></h2>
-      <div class="two">
-        <div class="col ai f" data-f="1"><h3><i class="fa-solid fa-robot"></i> AI에게 맡겨 볼 일</h3><ul><li>메일·회의록 초안</li><li>자료 요약·표 정리</li><li>슬라이드 구성안</li><li>데이터 집계·대조</li></ul></div>
-        <div class="col up f" data-f="2"><h3><i class="fa-solid fa-user"></i> 내가 해야 하는 일</h3><ul><li>무엇을 보고할지 정하기</li><li>숫자·사실 확인하기</li><li>결정하고 조율하기</li><li>최종 발송하기</li></ul></div>
-      </div>
-      <p class="caption f" data-f="2">모든 일을 AI로 처리할 필요는 없습니다.<br>반복되는 일이나 초안이 필요한 작은 일부터 시작해 보세요.</p>
-    </section>
-
-    <!-- 7. 내 경험 + AI -->
+    <!-- 6. AI와 나눠 하는 일 -->
     <section class="slide" data-steps="3">
-      <p class="eyebrow">내 경험과 AI가 만나면</p>
-      <h2>늘 하던 업무를<br>AI와 나눠서 할 수 있습니다</h2>
+      <p class="eyebrow">AI와 함께 일하면 이렇게 나뉩니다</p>
+      <h2>늘 하던 일을<br><em>AI와 나눠서</em> 합니다</h2>
       <div class="work-bridge">
-        <article class="bridge-card f" data-f="1"><span class="bridge-icon"><i class="fa-solid fa-user-check"></i></span><small>내가 아는 것</small><h3>업무의 맥락</h3><p>누가 읽는지<br>무엇이 확정됐는지<br>어떤 결정이 필요한지</p></article>
+        <article class="bridge-card f" data-f="1"><span class="bridge-icon"><i class="fa-solid fa-user-check"></i></span><small>내가 아는 것</small><h3>내 일의 사정</h3><p>누가 볼 것인지<br>무엇이 정해졌는지<br>무엇을 결정해야 하는지</p></article>
         <span class="bridge-plus f" data-f="2" aria-hidden="true">+</span>
-        <article class="bridge-card f" data-f="2"><span class="bridge-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></span><small>AI가 돕는 것</small><h3>초안과 여러 안</h3><p>메모를 표로 정리<br>같은 내용을 다르게 표현<br>빠진 항목 찾아보기</p></article>
+        <article class="bridge-card f" data-f="2"><span class="bridge-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></span><small>AI가 돕는 것</small><h3>손이 많이 가는 일</h3><p>긴 자료 읽고 비교하기<br>흩어진 내용 정리하기<br>처음 쓸 글 잡아 주기</p></article>
         <span class="bridge-plus f" data-f="3" aria-hidden="true">→</span>
-        <article class="bridge-card result f" data-f="3"><small>함께 만드는 결과</small><h3>검토해서 쓸 수 있는<br>업무 결과물</h3><p>회의 메모 → 담당자별 할 일 목록<br>판매 기록 → 월별 매출 분석표<br>상품 정보 → 고객 안내문</p></article>
+        <article class="bridge-card result f" data-f="3"><small>함께 만드는 결과</small><h3>확인하고<br>바로 쓰는 결과</h3><p>뒤죽박죽 메모로 만든 일정<br>판매 기록으로 만든 차트<br>긴 서류에서 찾은 답</p></article>
       </div>
-      <p class="caption f" data-f="3">AI가 만든 초안을 내 경험과 판단으로 완성합니다.</p>
+      <p class="caption f" data-f="3">AI가 만든 것을 내가 확인하고 고쳐서 완성합니다.</p>
     </section>
 
-    <!-- 8. 8일 여정 -->
+    <!-- 7. 8일 여정 -->
     <section class="slide" data-steps="3">
-      <p class="eyebrow">8일 동안 하는 일</p>
-      <h2>부탁 한 줄에서,<br><em>문제 하나 해결하기</em>까지</h2>
+      <p class="eyebrow">날마다 이런 문제를 풀어 봅니다</p>
+      <h2>부탁 한 줄로 시작해서<br><em>문제 하나를 끝까지</em> 해결합니다</h2>
       <div class="journey">
         <div class="phases">
-          <div class="phase f" data-f="1" style="--span:2">기본<small>요청 쓰기 · 메일 · 회의록</small></div>
-          <div class="phase f" data-f="2" style="--span:3">매일 쓰는 일<small>문서 · 일정 · 시트</small></div>
-          <div class="phase f" data-f="3" style="--span:3">자료와 문제 해결<small>내 자료 · 조사 · 계획</small></div>
+          <div class="phase f" data-f="1" style="--span:2">AI에게 부탁하기<small>묻고, 고치고, 글 쓰기</small></div>
+          <div class="phase f" data-f="2" style="--span:3">늘 하는 일 맡기기<small>문서 · 일정 · 숫자</small></div>
+          <div class="phase f" data-f="3" style="--span:3">자료로 결정하기<small>내 서류 · 조사 · 계획</small></div>
         </div>
         <div class="stops">
-          <div class="stop f" data-f="1"><span class="d">1</span><b>AI에게<br>처음 맡기기</b></div>
-          <div class="stop f" data-f="1"><span class="d">2</span><b>메일 · 답장 ·<br>회의록</b></div>
-          <div class="stop f" data-f="2"><span class="d">3</span><b>문서와<br>슬라이드</b></div>
-          <div class="stop f" data-f="2"><span class="d">4</span><b>일정 · 스킬 ·<br>예약 작업</b></div>
-          <div class="stop f" data-f="2"><span class="d">5</span><b>시트로<br>숫자 정리</b></div>
-          <div class="stop f" data-f="3"><span class="d">6</span><b>Notebook으로<br>내 자료에 묻기</b></div>
-          <div class="stop f" data-f="3"><span class="d">7</span><b>조사해서<br>기획안 쓰기</b></div>
-          <div class="stop goal f" data-f="3"><span class="d"><i class="fa-solid fa-flag"></i></span><b>문제 하나<br>끝까지 해결하기</b></div>
+          <div class="stop f" data-f="1"><span class="d">1</span><b>휴대폰 요금이<br>왜 더 나왔지?</b></div>
+          <div class="stop f" data-f="1"><span class="d">2</span><b>화난 손님에게<br>뭐라고 답하지?</b></div>
+          <div class="stop f" data-f="2"><span class="d">3</span><b>자료 한 장으로<br>문서와 슬라이드</b></div>
+          <div class="stop f" data-f="2"><span class="d">4</span><b>뒤죽박죽 메모를<br>일정으로</b></div>
+          <div class="stop f" data-f="2"><span class="d">5</span><b>어느 달에 무엇이<br>많이 팔렸지?</b></div>
+          <div class="stop f" data-f="3"><span class="d">6</span><b>이 서류 어디에<br>적혀 있지?</b></div>
+          <div class="stop f" data-f="3"><span class="d">7</span><b>알아보고<br>하나 고르기</b></div>
+          <div class="stop goal f" data-f="3"><span class="d"><i class="fa-solid fa-flag"></i></span><b>내 문제 하나<br>끝까지 해결</b></div>
         </div>
       </div>
-      <p class="caption f" data-f="3">8일차에는 <b>문제 하나를 골라 처음부터 끝까지 스스로 해결</b>해 봅니다.</p>
+      <p class="caption f" data-f="3">마지막 날에는 <b>문제 하나를 골라 처음부터 끝까지 직접 해결</b>해 봅니다.</p>
     </section>
 
-    <!-- 9. 도구 -->
+    <!-- 8. 도구 -->
     <section class="slide" data-steps="2">
       <p class="eyebrow">이 수업에서 쓰는 도구</p>
-      <h2>Gemini 하나로,<br><em>업무 전체를 잇습니다</em></h2>
+      <h2>Gemini와 Google 도구를<br><em>함께 씁니다</em></h2>
       <div class="tools" style="--n:3">
         <div class="tool f" data-f="1"><div class="tile"><img class="logo" src="../../../img/common/logos/googlegemini.svg" alt=""></div><b>Gemini</b><span>대화하며 요청 ·<br>스킬 · 예약 작업</span></div>
-        <div class="tool f" data-f="1"><div class="tile"><img class="logo" src="../../../img/common/logos/google.svg" alt=""></div><b>Google 문서 · 시트</b><span>만든 결과를<br>문서와 표로 정리</span></div>
-        <div class="tool f" data-f="1"><div class="tile"><img class="logo" src="../../../img/common/logos/gmail.svg" alt=""></div><b>Gmail</b><span>메일 초안 ·<br>회의록 공유</span></div>
+        <div class="tool f" data-f="1"><div class="tile"><img class="logo" src="../../../img/common/logos/google.svg" alt=""></div><b>Google 문서 · 시트 · 슬라이드</b><span>받은 결과를 옮겨<br>다듬고 저장</span></div>
+        <div class="tool f" data-f="1"><div class="tile fa"><i class="fa-regular fa-calendar-days"></i></div><b>Google 캘린더</b><span>말로 부탁해<br>일정 넣기</span></div>
       </div>
-      <p class="tools-row-title f" data-f="2">Gemini 안의 작업 기능</p>
+      <p class="tools-row-title f" data-f="2">Gemini에서 쓰는 기능</p>
       <div class="tools small" style="--n:3">
-        <div class="tool f" data-f="2"><div class="tile fa"><i class="fa-solid fa-pen-ruler"></i></div><b>Canvas</b><span>문서·슬라이드 작업 공간</span></div>
-        <div class="tool f" data-f="2"><div class="tile fa"><i class="fa-solid fa-magnifying-glass-chart"></i></div><b>Deep Research</b><span>여러 출처를 모은 조사 보고서</span></div>
-        <div class="tool f" data-f="2"><div class="tile fa"><i class="fa-solid fa-book"></i></div><b>Notebook</b><span>내 자료를 바탕으로 답하기</span></div>
+        <div class="tool f" data-f="2"><div class="tile fa"><i class="fa-solid fa-pen-ruler"></i></div><b>Canvas</b><span>문서와 슬라이드 초안 고치기</span></div>
+        <div class="tool f" data-f="2"><div class="tile fa"><i class="fa-solid fa-magnifying-glass-chart"></i></div><b>Deep Research</b><span>여러 자료를 찾아 조사하기</span></div>
+        <div class="tool f" data-f="2"><div class="tile fa"><i class="fa-solid fa-book"></i></div><b>Gemini Notebook</b><span>내가 넣은 자료에서 답 찾기</span></div>
       </div>
     </section>
 
-    <!-- 10. 작업 흐름 -->
-    <section class="slide" data-steps="4">
-      <p class="eyebrow">좋은 결과를 만드는 작업 흐름</p>
-      <h2>한 번에 끝내지 않고,<br>확인하면서 완성합니다</h2>
-      <div class="process-rail">
-        <article class="process-card f" data-f="1"><small>01</small><i class="fa-solid fa-bullseye"></i><h3>목적 정하기</h3><p>누가, 무엇을 위해<br>쓰는 결과인가</p><span class="ex">팀장님이 다음 달 계획을 정할 때 볼 매출 보고서</span></article>
-        <article class="process-card f" data-f="2"><small>02</small><i class="fa-solid fa-folder-open"></i><h3>자료·조건 주기</h3><p>쓸 정보와<br>지켜야 할 기준</p><span class="ex">지난달 매출 시트, A4&nbsp;한&nbsp;장, 표&nbsp;1개</span></article>
-        <article class="process-card f" data-f="3"><small>03</small><i class="fa-regular fa-file-lines"></i><h3>초안 받기</h3><p>빠르게 만들어 보고<br>필요한 방향 고르기</p><span class="ex">Canvas에서 받은 보고서 초안</span></article>
-        <article class="process-card final f" data-f="4"><small>04</small><i class="fa-solid fa-check-double"></i><h3>확인·수정하기</h3><p>숫자·사실·형식을 보고<br>내가 최종 판단</p><span class="ex">숫자를 원본 시트와 대조하고 표현 다듬기</span></article>
-      </div>
-      <div class="return-path f" data-f="4"><i class="fa-solid fa-arrow-rotate-left"></i> 부족하면 자료나 조건을 보태서 다시 요청하면 됩니다</div>
-    </section>
-
-    <!-- 11. 사용 전 세 가지 -->
+    <!-- 8-1. 다시 배우는 법 (마인드셋에서 가져옴) -->
     <section class="slide" data-steps="3">
-      <p class="eyebrow">사용하기 전에, 세 가지만</p>
-      <h2>넣기 전에 한 번,<br>쓰기 전에 한 번 확인합니다</h2>
-      <div class="safety-grid">
-        <article class="safety-card f" data-f="1"><div class="safety-icon"><i class="fa-solid fa-lock"></i></div><small>입력 전</small><h3>넣어도 되는 자료인가?</h3><p>개인정보·비밀번호·회사 기밀은<br>그대로 올리지 마세요.</p><span>연습에는 가상 자료 사용</span></article>
-        <article class="safety-card f" data-f="2"><div class="safety-icon"><i class="fa-solid fa-magnifying-glass"></i></div><small>사용 전</small><h3>원문과 맞는가?</h3><p>자연스러운 답도 틀릴 수 있습니다.<br>날짜·숫자·출처를 직접 맞춰 보세요.</p><span>조사 결과의 출처도 열어 보기</span></article>
-        <article class="safety-card f" data-f="3"><div class="safety-icon"><i class="fa-regular fa-paper-plane"></i></div><small>실행 전</small><h3>어디까지 처리되는가?</h3><p>초안 작성과 실제 발송·등록은 다릅니다.<br>받는 사람·내용·바뀌는 곳을 확인하세요.</p><span>최종 판단과 실행 책임은 사람에게</span></article>
+      <p class="eyebrow">AI 도구는 앞으로도 계속 바뀝니다</p>
+      <h2>메뉴를 외우지 않아도 됩니다<br>바뀌면 <em>그때 물어보면</em> 됩니다</h2>
+      <div class="two">
+        <div class="card f" data-f="1"><p style="color:var(--mint);font-weight:700;margin-bottom:14px">ChatGPT가 나오기 4년 전</p><p class="quote" style="color:var(--text)">사람들은 평생에 걸쳐 배우게 될 것이다.</p><p style="margin-top:18px"><b style="color:var(--text)">유발 하라리</b> · 《사피엔스》 저자</p></div>
+        <div class="card f" data-f="2"><p style="color:var(--mint);font-weight:700;margin-bottom:14px">AI를 만드는 노벨상 수상자</p><p class="quote" style="color:var(--text)">배우는 법을 배워라. 평생 계속 배워야 하니까.</p><p style="margin-top:18px"><b style="color:var(--text)">데미스 하사비스</b> · 구글 딥마인드 CEO</p></div>
       </div>
+      <p class="caption f" data-f="3"><span class="hl">모르는 화면을 AI에게 보여 주고 물어보는 방법</span>은<br>1일차에 직접 해 봅니다.</p>
     </section>
 
-    <!-- 12. 세 가지 습관 -->
-    <section class="slide" data-steps="3">
-      <p class="eyebrow">AI와 함께 일하는 태도</p>
-      <h2>잘 쓰는 사람의 세 가지 습관</h2>
-      <div class="minds">
-        <div class="mind f" data-f="1"><div class="num">1</div><b>우리 사정을<br>먼저 알려 줍니다</b><span>AI는 우리 회사의 결정과 맥락을 모릅니다. 목적·자료·조건을 같이 알려 주세요.</span></div>
-        <div class="mind f" data-f="2"><div class="num">2</div><b>어디를 고칠지<br>구체적으로 말합니다</b><span>"왜 또 틀려!" 대신</span><span class="say">"날짜는 유지하고, 직원이 할 일을 먼저 보여 줘."</span></div>
-        <div class="mind f" data-f="3"><div class="num">3</div><b>요청과 결과를<br>함께 점검합니다</b><span>빠진 정보는 없는지, 자료가 오래되진 않았는지, AI가 틀린 곳은 없는지 같이 확인하세요.</span></div>
-      </div>
-    </section>
-
-    <!-- 13. 마무리 -->
+    <!-- 9. 마무리 -->
     <section class="slide cover final" data-steps="1">
       <div class="orbs"><i></i><i></i><i></i></div>
       <p class="eyebrow">8일 동안 생각해 볼 질문</p>
-      <p class="prelude">AI가 업무 시간을 줄여 줍니다. 그래서 이 질문이 더 중요해졌습니다</p>
+      <p class="prelude">AI 덕분에 시간이 남는다면, 한번 생각해 보세요</p>
       <h1 class="f" data-f="1"><em>아낀 시간으로,<br>나는 무엇을 할까?</em></h1>
       <p class="sub f" data-f="1" style="margin-top:24px">8일 동안 이 질문을 생각하면서, 마지막 날 내 문제 하나를 끝까지 해결해 봅시다.</p>
       <div class="go-row f" data-f="1">
