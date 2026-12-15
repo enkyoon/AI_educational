@@ -48,7 +48,7 @@ window.DAY_NAV = {
   ],
   // 내부 이름(data-subject). 화면 이름은 "AI 오피스실무"
   "AI 실무활용": [
-    { day: 1, title: "AI에게 처음 맡겨 보기", href: "../day01v4/index.html" },
+    { day: 1, title: "AI와 함께 일하기", href: "../day01v4/index.html" },
     { day: 2, title: "메일, 답장, 회의록 쓰기", href: "../day02v4/index.html" },
     { day: 3, title: "같은 자료로 문서와 슬라이드 만들기", href: "../day03v4/index.html" },
     { day: 4, title: "Gemini를 내 비서로 쓰기", href: "../day04v4/index.html" },
