@@ -120,6 +120,7 @@ AI 강의사이트/
 - 칩: `flex flex-wrap gap-1.5` + `px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg`.
 - 흐름: 7단계 이하는 세로 상자 사이에 `fa-arrow-down`, 8단계 이상은 `grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3` + 원형 번호. 고정 열(`lg:grid-cols-4`)은 쓰지 않는다. **칸은 모두 같은 색으로 둔다.** 마지막 칸이라는 이유로 진하게 칠하지 않는다. 색을 채우는 것은 그 칸이 실제로 핵심일 때뿐이다.
 - 눌러서 펼치는 상자(`details`): 닫혔을 때 "눌러서 확인하기", 펼쳤을 때 같은 자리에 "접기"를 보여 준다(`group-open:hidden` + `hidden group-open:inline`). 글자가 사라지기만 하면 다시 접을 수 있는지 알 수 없다.
+- 여러 가지를 나눠 넣는 문제: 목록만 보여 주고 "눌러서 비교해 보세요"라고 하지 않는다(무엇을 누르라는지 모른다). `.sort-board`로 블록을 칸에 끌어다 넣게 한다. `.sort-pool` 안에 `button.sort-item`(`data-ok` = 맞는 칸, 쉼표로 여러 개 · `data-why` = 까닭), `.sort-bin[data-bin]` 칸, `[data-sort-check]` · `[data-sort-reset]` 버튼. 블록을 누른 다음 칸을 눌러도 옮겨진다. 예: AI 에이전트 `day01v2` 4번.
 - 확인 목록: 흰 상자 + `fa-magnifying-glass` 제목 "○○ 확인하기" + `fa-regular fa-square` 항목(질문형 "~나?").
 - 본문 이미지: `figure.doc-figure` > `a.doc-figure__zoom[href]` > `img[alt][width][height][loading=lazy]` + `span.doc-figure__hint` + `figcaption`. 세로 이미지는 `max-w-sm mx-auto`.
 - 코드: `pre.bg-slate-900.text-slate-100.p-3.5.rounded-xl.font-mono.overflow-x-auto`.
@@ -161,6 +162,7 @@ AI 강의사이트/
 
 **말투**
 - 수강생이 읽는 교재다. 설명은 **합니다체**, 할 일 안내는 "~해 보세요", 질문은 "~보이나요?" · "~나?". 한 페이지 안에서 말투를 섞지 않는다(카드 제목만 한다체로 쓰지 않기).
+- **설명을 함축하지 않는다**(2026-12-16 사용자 지적: "너무 함축시키려 해. 문장을 길게 써도 괜찮으니 이해할 수 있게"). 조각 문장을 짧게 이어 붙이지 말고, 옆에서 말로 설명하듯 "무엇이 · 왜 그런지 · 그래서 어떻게 되는지"를 이어서 쓴다. 나쁜 예: "자동화입니다. 요일도, 순서도, 기준도 정해져 있습니다." 좋은 예: "자동화입니다. 시작하는 시각도 밤 12시로 정해져 있고, 주문을 모아서 창고에 보내고 문자를 보내는 순서도 날마다 똑같습니다. 순서를 한 번만 정해 두면 됩니다." 숫자만 답하는 글에도 그 숫자가 왜 나왔는지 한 문장을 붙인다.
 - 목록 · 제목은 "~하기"로 맺고, 정의 문장만 "~입니다".
 - 핵심목표는 한 문장. "예쁘게" 같은 추상적 표현은 나쁜 예로만 쓰고 구체적인 대안을 짝지운다. AI가 할 일과 사람이 판단할 일을 나눠 말한다.
 

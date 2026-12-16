@@ -509,6 +509,139 @@ function initPromptEditors() {
   }, true);
 }
 
+// 블록을 칸에 끌어다 넣는 문제(.sort-board)
+// .sort-item의 data-ok = 맞는 칸(.sort-bin의 data-bin, 쉼표로 여러 개), data-why = 확인할 때 보여 줄 까닭
+// 끌기(마우스 · 손가락) 말고도 블록을 누른 다음 칸을 눌러서 옮길 수 있다
+function initSortBoards() {
+  document.querySelectorAll('.sort-board').forEach(function (board) {
+    var pool = board.querySelector('.sort-pool');
+    var items = Array.prototype.slice.call(board.querySelectorAll('.sort-item'));
+    var status = board.querySelector('.sort-board__status');
+    var why = board.querySelector('.sort-board__why');
+    pool.textContent = '';
+    items.forEach(function (i) { pool.appendChild(i); }); // 빈칸 글자를 없애야 :empty 안내가 보인다
+    var picked = null, dragged = false;
+
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      var z = el && el.closest('.sort-bin, .sort-pool');
+      return z && board.contains(z) ? z : null;
+    }
+    function mark(zone) {
+      board.querySelectorAll('.is-over').forEach(function (z) { z.classList.remove('is-over'); });
+      if (zone) zone.classList.add('is-over');
+    }
+    function pick(item) {
+      picked = item;
+      items.forEach(function (i) { i.setAttribute('aria-pressed', i === item ? 'true' : 'false'); });
+      board.classList.toggle('is-picking', !!item);
+    }
+    function clearResult() {
+      items.forEach(function (i) { i.classList.remove('is-ok', 'is-again'); });
+      why.hidden = true;
+      status.textContent = '';
+    }
+    function put(item, zone) {
+      (zone.querySelector('.sort-bin__drop') || zone).appendChild(item);
+      pick(null);
+      clearResult();
+    }
+
+    items.forEach(function (item) {
+      item.setAttribute('aria-pressed', 'false');
+      item.addEventListener('pointerdown', function (e) {
+        if (e.button) return;
+        var box = item.getBoundingClientRect();
+        var sx = e.clientX, sy = e.clientY, x = sx, y = sy, ghost = null, timer = 0;
+        dragged = false;
+        function place() {
+          ghost.style.left = (x - (sx - box.left)) + 'px';
+          ghost.style.top = (y - (sy - box.top)) + 'px';
+          mark(zoneAt(x, y));
+        }
+        function move(ev) {
+          if (ev.pointerId !== e.pointerId) return;
+          x = ev.clientX; y = ev.clientY;
+          if (!ghost) {
+            if (Math.abs(x - sx) + Math.abs(y - sy) < 8) return;
+            dragged = true;
+            pick(null);
+            ghost = item.cloneNode(true);
+            ghost.className = 'sort-item sort-item--ghost';
+            ghost.style.width = box.width + 'px';
+            document.body.appendChild(ghost);
+            item.classList.add('is-dragging');
+            // 화면 위아래 끝으로 끌면 저절로 스크롤
+            timer = setInterval(function () {
+              var d = y < 110 ? -12 : y > window.innerHeight - 60 ? 12 : 0;
+              if (d) { window.scrollBy({ top: d, behavior: 'instant' }); mark(zoneAt(x, y)); }
+            }, 16);
+          }
+          place();
+        }
+        function end(ev) {
+          if (ev.pointerId !== e.pointerId) return;
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', end);
+          window.removeEventListener('pointercancel', end);
+          if (!ghost) return;
+          clearInterval(timer);
+          ghost.remove();
+          item.classList.remove('is-dragging');
+          var zone = ev.type === 'pointerup' ? zoneAt(ev.clientX, ev.clientY) : null;
+          mark(null);
+          if (zone && !zone.contains(item)) put(item, zone);
+        }
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+      });
+      item.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (dragged) { dragged = false; return; }
+        pick(picked === item ? null : item);
+      });
+    });
+    board.querySelectorAll('.sort-bin, .sort-pool').forEach(function (zone) {
+      zone.addEventListener('click', function () { if (picked) put(picked, zone); });
+    });
+
+    board.querySelector('[data-sort-check]').addEventListener('click', function () {
+      pick(null);
+      var left = pool.querySelectorAll('.sort-item').length;
+      if (left) {
+        clearResult();
+        status.textContent = '아직 넣지 않은 블록이 ' + left + '개 있습니다. 모두 넣은 다음 확인해 보세요.';
+        return;
+      }
+      var ok = 0;
+      var list = why.querySelector('ul');
+      list.textContent = '';
+      items.forEach(function (item) {
+        var good = item.dataset.ok.split(',').indexOf(item.closest('.sort-bin').dataset.bin) >= 0;
+        if (good) ok++;
+        item.classList.toggle('is-ok', good);
+        item.classList.toggle('is-again', !good);
+        var li = document.createElement('li');
+        var b = document.createElement('b');
+        b.textContent = item.textContent;
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(item.dataset.why));
+        list.appendChild(li);
+      });
+      status.textContent = ok === items.length
+        ? items.length + '개를 모두 알맞은 칸에 넣었습니다. 아래에서 까닭도 읽어 보세요.'
+        : items.length + '개 가운데 ' + ok + '개를 알맞은 칸에 넣었습니다. "다시"라고 나온 블록은 아래의 까닭을 읽고 옮겨 보세요.';
+      why.hidden = false;
+    });
+    board.querySelector('[data-sort-reset]').addEventListener('click', function () {
+      items.forEach(function (i) { pool.appendChild(i); });
+      pick(null);
+      clearResult();
+    });
+  });
+}
+
 // 골라서 조립하는 요청문(.prompt-builder): 버튼을 고르면 data-target 작성 틀에 요청문을 다시 씀
 //   <div class="prompt-builder" data-target="작성틀id" data-head="첫 줄" data-tail="마지막 줄">
 //     <div data-pb-group="용도" data-required data-max="1"> <button type="button" data-value="요청문에 들어갈 말" aria-pressed="true">버튼 글자</button> … </div>
@@ -668,6 +801,7 @@ window.addEventListener('DOMContentLoaded', function () {
   trimPromptBoxes();
   initTopics();
   initPromptEditors();
+  initSortBoards();
   initPromptBuilders();
   initLightbox();
   initTabCards();

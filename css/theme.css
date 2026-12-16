@@ -1937,3 +1937,35 @@ html.lightbox-open { overflow: hidden; }
   color: #fff;
 }
 #mainContent .prompt-builder [data-value]:focus-visible { outline: 2px solid var(--pb-on, var(--brand)); outline-offset: 2px; }
+
+/* ── 블록을 칸에 끌어다 넣는 문제 (theme.js initSortBoards) — 과목 색은 --sb-on ── */
+#mainContent .sort-board { --sb-on: #c2410c; margin-bottom: 2.5rem; }
+#mainContent .sort-pool { display: flex; flex-wrap: wrap; gap: .75rem; min-height: 5rem; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px dashed var(--border-strong); border-radius: 1rem; background: var(--bg-subtle); }
+#mainContent .sort-bins { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 768px) { #mainContent .sort-bins { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
+#mainContent .sort-bin { display: flex; flex-direction: column; padding: 1.25rem; border: 2px solid var(--border); border-radius: 1rem; background: #fff; transition: border-color .15s, background-color .15s; }
+#mainContent .sort-bin__title { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; font: inherit; font-size: 1.0625rem; font-weight: 700; color: #0f172a; cursor: pointer; }
+#mainContent .sort-bin__desc { margin: .5rem 0 1rem; font-size: .9375rem; line-height: 1.7; color: #475569; }
+#mainContent .sort-bin__drop { flex: 1; display: flex; flex-direction: column; gap: .625rem; min-height: 7rem; padding: .75rem; border-radius: .75rem; background: var(--bg-subtle); }
+#mainContent .sort-bin__drop:empty::before { content: "여기에 블록을 넣으세요"; margin: auto; font-size: .875rem; color: #64748b; }
+#mainContent .sort-board.is-picking .sort-bin, #mainContent .sort-board.is-picking .sort-pool { border-color: var(--border-strong); }
+#mainContent .sort-board .is-over { border-color: var(--sb-on) !important; background: #fff7ed; }
+#mainContent .sort-pool:empty::before { content: "모두 넣었습니다. 아래의 확인하기를 눌러 보세요."; margin: auto; font-size: .9375rem; color: #475569; }
+button.sort-item { padding: .7rem 1rem; border: 1px solid #cbd5e1; border-radius: .75rem; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); color: #0f172a; font-size: 1rem; font-weight: 600; line-height: 1.5; text-align: left; word-break: keep-all; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+button.sort-item:hover { border-color: #c2410c; }
+button.sort-item:focus-visible, #mainContent .sort-bin__title:focus-visible, #mainContent .sort-board__btn:focus-visible { outline: 2px solid #c2410c; outline-offset: 3px; }
+button.sort-item[aria-pressed="true"] { border-color: #c2410c; box-shadow: 0 0 0 2px #fed7aa; }
+button.sort-item.is-dragging { opacity: .35; }
+button.sort-item--ghost { position: fixed; z-index: 90; margin: 0; pointer-events: none; cursor: grabbing; border-color: #c2410c; box-shadow: 0 10px 24px rgba(15, 23, 42, .2); }
+button.sort-item.is-ok { border-color: #059669; background: #ecfdf5; }
+button.sort-item.is-again { border-color: #d97706; background: #fffbeb; }
+button.sort-item.is-ok::after { content: "맞음"; margin-left: .5rem; font-size: .8125rem; font-weight: 700; color: #047857; }
+button.sort-item.is-again::after { content: "다시"; margin-left: .5rem; font-size: .8125rem; font-weight: 700; color: #b45309; }
+#mainContent .sort-board__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+#mainContent .sort-board__btn { padding: .65rem 1.15rem; border: 1px solid #cbd5e1; border-radius: .7rem; background: #fff; color: #334155; font-size: .9375rem; font-weight: 700; cursor: pointer; }
+#mainContent .sort-board__btn--main { border-color: var(--sb-on); background: var(--sb-on); color: #fff; }
+#mainContent .sort-board__status { flex: 1 1 16rem; font-size: 1rem; line-height: 1.7; color: #334155; }
+#mainContent .sort-board__why { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 1rem; background: #fff; }
+#mainContent .sort-board__why li + li { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid #f1f5f9; }
+#mainContent .sort-board__why b { display: block; margin-bottom: .25rem; color: #0f172a; }
+#mainContent .sort-board__why li { font-size: 1rem; line-height: 1.85; color: #334155; }
