@@ -49,7 +49,7 @@ window.DAY_NAV = {
   // AI 에이전트 v2(제작 중): 페이지의 data-nav="AI 에이전트 v2"로만 쓴다. 홈에는 1일차만 연결함
   "AI 에이전트 v2": [
     { day: 1, title: "복잡한 일을 프롬프트 하나로 맡기기", href: "../day01v2/index.html" },
-    { day: 2, title: "메일과 달력을 연결해서 맡기기" },
+    { day: 2, title: "메일과 달력으로 여러 사람 일정 맞추기", href: "../day02v2/index.html" },
     { day: 3, title: "매주 확인하는 일 예약해 두기" },
     { day: 4, title: "제각각 온 답장으로 명단 만들기" },
     { day: 5, title: "아침마다 뉴스를 모아 주는 자동화 만들기" },

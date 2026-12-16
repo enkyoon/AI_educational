@@ -118,7 +118,8 @@ AI 강의사이트/
 - 주의 박스: `bg-amber-50/70 border border-amber-200 rounded-2xl p-6` + `fa-triangle-exclamation`(짧은 안내는 `rounded-xl` + `fa-circle-info`).
 - 표: `thead bg-slate-100`, `tbody divide-y divide-slate-200`, 행 `hover:bg-slate-50`, 첫 칸 `font-bold bg-slate-50/50`. 넓은 표는 `overflow-x-auto` + `min-w-[520px]`.
 - 칩: `flex flex-wrap gap-1.5` + `px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg`.
-- 흐름: 7단계 이하는 세로 상자 사이에 `fa-arrow-down`(마지막만 진한 색), 8단계 이상은 `grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3` + 원형 번호. 고정 열(`lg:grid-cols-4`)은 쓰지 않는다.
+- 흐름: 7단계 이하는 세로 상자 사이에 `fa-arrow-down`, 8단계 이상은 `grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3` + 원형 번호. 고정 열(`lg:grid-cols-4`)은 쓰지 않는다. **칸은 모두 같은 색으로 둔다.** 마지막 칸이라는 이유로 진하게 칠하지 않는다. 색을 채우는 것은 그 칸이 실제로 핵심일 때뿐이다.
+- 눌러서 펼치는 상자(`details`): 닫혔을 때 "눌러서 확인하기", 펼쳤을 때 같은 자리에 "접기"를 보여 준다(`group-open:hidden` + `hidden group-open:inline`). 글자가 사라지기만 하면 다시 접을 수 있는지 알 수 없다.
 - 확인 목록: 흰 상자 + `fa-magnifying-glass` 제목 "○○ 확인하기" + `fa-regular fa-square` 항목(질문형 "~나?").
 - 본문 이미지: `figure.doc-figure` > `a.doc-figure__zoom[href]` > `img[alt][width][height][loading=lazy]` + `span.doc-figure__hint` + `figcaption`. 세로 이미지는 `max-w-sm mx-auto`.
 - 코드: `pre.bg-slate-900.text-slate-100.p-3.5.rounded-xl.font-mono.overflow-x-auto`.
@@ -257,6 +258,7 @@ AI 강의사이트/
 
 과목별 기록은 각 과목 파일 끝에 있다. 지난 기록은 git 기록(`git log -- MD/`)에서 찾는다.
 
+- 2026-12-16 · 흐름 상자의 "마지막만 진한 색" 규칙을 없앰(사용자 지적: 핵심도 아닌 마지막 칸에 왜 배경색이 들어가나). 칸은 모두 같은 색.
 - 2026-12-12 · 블록 사이 간격 규칙 추가(6절). 새로 만드는 부분은 블록 사이를 지금까지보다 2배쯤 넓게. 기존 페이지 전체를 고치는 것은 따로 요청이 있을 때만.
 
 - 2026-12-11 · "나란히 놓고 비교하기"처럼 화면에서 실제로 할 수 없는 동작을 쓰지 않는다(사용자 지적). 채팅 속 이미지는 위아래로 쌓이므로 "채팅창을 위로 올려 차례로 다시 보기", 여러 장을 한눈에 볼 때는 "내려받아 Drive 폴더에서 한꺼번에 보기"처럼 수강생이 손으로 할 동작으로 쓴다.
