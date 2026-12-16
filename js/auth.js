@@ -7,7 +7,7 @@
    ========================================================= */
 (function () {
   var STORAGE_PREFIX = "lecture_auth_";
-  var ACCESS_DAYS = window.AUTH_ACCESS_DAYS || 28;
+  var ACCESS_DAYS = window.AUTH_ACCESS_DAYS || 34;
   var DAYS_PER_UNLOCK = window.AUTH_DAYS_PER_UNLOCK || 2;
   var UNLOCK_INTERVAL_DAYS = window.AUTH_UNLOCK_INTERVAL_DAYS || 7;
 

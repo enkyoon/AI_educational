@@ -28,8 +28,9 @@ window.AUTH_SUBJECT_SHEETS = {
    - 모든 과목을 과목별 시트로 옮겼다면 비워둬도 됩니다. */
 // window.AUTH_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVkHGZ5C1THcC_3jFk9GYgaoZHzLn70f5evEprA1l4_lTt52FnEgRKh_-wvB3o1E0Xt0bIuXmSZkWt/pub?gid=974626258&single=true&output=csv";
 
-/* 등록일로부터 접속을 허용할 전체 기간(일) — 이 날짜가 지나면 캐시가 있어도 다시 막힘 */
-window.AUTH_ACCESS_DAYS = 28;
+/* 등록일로부터 접속을 허용할 전체 기간(일) — 이 날짜가 지나면 캐시가 있어도 다시 막힘
+   34 = 수업 4주(28일) + 종강 뒤 복습 6일. 바꾸면 각 DAY 페이지의 .gate-hint 안내 문구도 함께 고친다 */
+window.AUTH_ACCESS_DAYS = 34;
 
 /* 회차(DAY)가 몇 일 간격으로 열리는지, 한 번에 며칠씩 열리는지
    예) 2일씩 / 7일 간격 = "1주일마다 2회차씩 오픈"
