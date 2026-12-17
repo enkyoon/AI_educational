@@ -41,7 +41,7 @@
 |---|---|---|---|---|---|
 | 바이브코딩 | 바이브코딩 | `vibecoding` | indigo | `MD/skills/vibecoding.md` | 정규 01 |
 | AI 에이전트 | AI 에이전트 | `ai-agent` | orange | `MD/skills/ai-agent.md` | 정규 02 · 전면 개편 검토 중 |
-| AI 오피스실무 | AI 실무활용 | `ai-office` | blue | `MD/skills/ai-office.md` | 정규 03 · v4 사용 중(2026-12-14), v3는 이 PC 테스트 |
+| AI 오피스실무 | AI 실무활용 | `ai-office` | blue | `MD/skills/ai-office.md` | 정규 03 · v4 사용 중(2일차만 v5, 2026-12-17), v3는 이 PC 테스트 |
 | AI 스마트스튜디오 | AI 콘텐츠제작 | `ai-content` | pink | `MD/skills/ai-content.md` | 정규 04 |
 | 수학학원 AI 활용 특강 | 수학학원 AI 활용 특강 | `math-academy` | teal | `MD/skills/math-academy.md` | 특강 01 · 소개용 |
 | 엔터테인먼트 AI 활용 특강 | (로그인 없음) | `ent-media` | 민트(발표 화면) | `MD/skills/ent-media.md` | 특강 02 · 발표 화면형 |
