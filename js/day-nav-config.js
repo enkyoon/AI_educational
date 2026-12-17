@@ -38,7 +38,7 @@ window.DAY_NAV = {
   ],
   "AI 에이전트": [
     { day: 1, title: "에이전트에게 손님 문의 맡기기", href: "../day01v2/index.html" },
-    { day: 2, title: "n8n 시작하기와 첫 번째 Workflow", href: "../day02/index.html" },
+    { day: 2, title: "n8n으로 손님 문의 접수 자동화 만들기", href: "../day02v3/index.html" },
     { day: 3, title: "Google Sheets와 이메일 연결하기", href: "../day03/index.html" },
     { day: 4, title: "트리거와 실무 Node로 만드는 자동화", href: "../day04/index.html" },
     { day: 5, title: "조건 분기와 AI를 섞은 자동화", href: "../day05/index.html" },
@@ -46,7 +46,7 @@ window.DAY_NAV = {
     { day: 7, title: "나만의 자동화 기획하고 만들기 시작", href: "../day07v2/index.html" },
     { day: 8, title: "나만의 AI 자동화 완성하고 마무리하기", href: "../day08/index.html" }
   ],
-  // AI 에이전트 v2(제작 중): 페이지의 data-nav="AI 에이전트 v2"로만 쓴다. 홈에는 1일차만 연결함
+  // AI 에이전트 v2(제작 중): 공개 전 페이지만 data-nav="AI 에이전트 v2"로 쓴다. 홈에 연결한 페이지(day01v2)는 위의 "AI 에이전트" 목록을 쓴다
   "AI 에이전트 v2": [
     { day: 1, title: "에이전트에게 손님 문의 맡기기", href: "../day01v2/index.html" },
     { day: 2, title: "메일과 달력으로 여러 사람 일정 맞추기", href: "../day02v2/index.html" },
