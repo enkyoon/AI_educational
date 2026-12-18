@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 03. 30쪽 보고서를 깊게 읽고 한 쪽 제안서 쓰기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 03. 30쪽 보고서를 깊게 읽고 한 쪽 제안서 쓰기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 실무활용" data-day="3">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 오피스실무</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 오피스실무</span><span class="day-select__day">DAY 03</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 오피스실무 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>12개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A&nbsp;· 보고서를 읽고 확인하기</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. Gemini Notebook에 30쪽 보고서 넣기</a><a class="toc-link" href="#sec-2">2. 대표의 질문에 답하고 원문에서 확인하기</a><a class="toc-link" href="#sec-3">3. 자료에 없는 질문과 답하는 방식</a><a class="toc-link" href="#sec-4">4. 보고서에서 틀린 곳 찾기</a><p class="toc-group">PART B&nbsp;· 확인한 내용으로 만들기</p><a class="toc-link" href="#sec-5">5. 확인한 내용을 메모로 남기고 자료로 바꾸기</a><a class="toc-link" href="#sec-6">6. 여러 의견을 모아 한 쪽 제안서 쓰기</a><a class="toc-link" href="#sec-7">7. 출장 가는 팀장이 들을 오디오 요약 만들기</a><p class="toc-group">PART C&nbsp;· 직접 해 보기</p><a class="toc-link" href="#sec-p">8. 프롬프트 연습&nbsp;· 흩어진 의견을 표로 정리하기</a><a class="toc-link" href="#sec-mine">9. 내 일에 써 보기&nbsp;· 내가 자주 읽는 자료로 노트북 만들기</a><a class="toc-link" href="#sec-more">10. 더 해 보기&nbsp;· 다른 팀의 보고서 검토하고 답장하기</a><p class="toc-group">PART D&nbsp;· 마무리</p><a class="toc-link" href="#sec-end">11. 오늘의 마무리</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 03</span><span>AI 오피스실무</span></p>
+          <h1>30쪽 보고서를 깊게 읽고 한 쪽 제안서 쓰기</h1>
+          <p class="doc-lead">긴 자료에서 근거를 찾고, 틀린 곳을 고쳐서 제안서로 만들어 보세요.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-7 sm:p-9 mb-8"><p class="text-blue-950 font-bold text-2xl leading-relaxed mb-6">긴 보고서를 받으면 요약보다 먼저, 그 숫자가 어디에 적혀 있는지 확인해야 합니다.</p><p class="text-lg text-slate-800 leading-relaxed">요약은 AI가 금방 해 줍니다. 그런데 보고서에 틀린 숫자가 있으면 AI는 그 숫자도 그대로 요약합니다.</p><p class="text-lg text-slate-800 leading-relaxed mt-4">오늘은 Gemini Notebook으로 30쪽 보고서를 읽고, 틀린 곳을 찾아 고친 다음, 본부장에게 낼 한 쪽 제안서를 만듭니다.</p></div>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">할 일</th><th class="px-5 py-3.5 font-bold">쓰는 기능</th><th class="px-5 py-3.5 font-bold">내가 정할 것</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">대표의 질문에 답하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Gemini Notebook에서 묻고 원문 확인하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">자료에 답이 없는 질문에 뭐라고 답할지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">보고서에서 틀린 곳 찾기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Notebook, 시트 함수</td><td class="px-5 py-4 text-slate-700 leading-relaxed">회의에서 쓰면 안 되는 숫자와 문장</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">한 쪽 제안서 쓰기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">메모를 자료로 바꾸기, 보고서 만들기, Google 문서</td><td class="px-5 py-4 text-slate-700 leading-relaxed">서로 다른 의견 가운데 무엇을 넣을지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">팀장이 들을 요약 만들기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">오디오 요약, 마인드맵</td><td class="px-5 py-4 text-slate-700 leading-relaxed">무엇부터 들려줄지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">내 자료로 노트북 만들기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">배운 기능 중에서 고르기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">내 일에서 무엇을 물어볼지</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">여러분은 사무용품과 간식을 회사에 정기배송하는 "한결박스"의 고객경험팀 대리입니다. 자료에 나온 회사와 사람, 숫자는 모두 가상입니다. 실제 회사 자료는 회사 규칙을 확인한 뒤에 넣으세요. 메뉴 이름은 업데이트에 따라 다를 수 있습니다.</p>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>Gemini Notebook에 30쪽 보고서 넣기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(15분)</span></span></h2>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">새로운 기능 배우기: Gemini Notebook</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8"><b>Gemini Notebook</b>은 내가 넣은 자료 안에서만 답을 찾아 주는 도구입니다. 예전 이름은 NotebookLM입니다. 답에는 작은 번호가 붙고, 번호를 누르면 그 내용이 적힌 원문이 열립니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold"></th><th class="px-5 py-3.5 font-bold">Gemini 채팅</th><th class="px-5 py-3.5 font-bold">Gemini Notebook</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">답을 찾는 곳</td><td class="px-5 py-4 text-slate-700 leading-relaxed">AI가 배운 내용, 인터넷, 내가 넣은 파일</td><td class="px-5 py-4 text-slate-700 leading-relaxed">내가 넣은 자료 안에서만</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">근거 확인</td><td class="px-5 py-4 text-slate-700 leading-relaxed">답을 보고 내가 따로 찾아야 할 때가 많음</td><td class="px-5 py-4 text-slate-700 leading-relaxed">답 옆의 번호를 누르면 원문이 열림</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">잘 맞는 일</td><td class="px-5 py-4 text-slate-700 leading-relaxed">글쓰기, 아이디어, 파일 만들기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">보고서, 규정, 계약서처럼 원문이 중요한 자료 읽기</td></tr></tbody></table></div>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span><a href="https://notebook.google.com/" target="_blank" rel="noopener" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300">notebook.google.com</a>을 열고 내 Google 계정으로 로그인합니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>자주 쓸 생각이라면 Google 화면 오른쪽 위의 점 아홉 개 버튼을 눌러 앱 목록을 열고, Notebook을 맨 위로 끌어다 놓습니다.</span></li></ol>
+<p class="text-base text-slate-700 leading-relaxed mb-8">화면은 세 부분입니다. 왼쪽에서 오른쪽으로 자료를 넣고, 묻고, 만드는 순서입니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">자리</th><th class="px-5 py-3.5 font-bold">하는 일</th><th class="px-5 py-3.5 font-bold">화면에 나오는 이름</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">왼쪽</td><td class="px-5 py-4 text-slate-700 leading-relaxed">자료를 넣고 고르는 곳</td><td class="px-5 py-4 text-slate-700 leading-relaxed">출처 또는 소스</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">가운데</td><td class="px-5 py-4 text-slate-700 leading-relaxed">질문하고 답을 읽는 곳</td><td class="px-5 py-4 text-slate-700 leading-relaxed">채팅</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">오른쪽</td><td class="px-5 py-4 text-slate-700 leading-relaxed">보고서, 오디오, 마인드맵을 만드는 곳</td><td class="px-5 py-4 text-slate-700 leading-relaxed">스튜디오</td></tr></tbody></table></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">보고서를 넣고 노트북 만들기</h3>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span><a href="files/survey-report.pdf" download="고객만족도_조사보고서.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>고객만족도_조사보고서.pdf</a>를 내려받습니다. 한결박스 고객 1,248명의 답을 정리한 30쪽 보고서입니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span><b>"새 노트북"</b>을 누릅니다. 여기서 노트북은 자료를 모아 두는 공책입니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>자료를 넣는 창에서 <b>파일 업로드</b>를 고르고 내려받은 보고서를 넣습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">4</span><span>왼쪽 위의 노트북 이름을 <b>"고객 만족도 조사"</b>로 바꿉니다.</span></li></ol>
+<p class="text-base text-slate-700 leading-relaxed mb-8">보고서를 넣으면 가운데에 짧은 요약과 추천 질문이 나옵니다. 이 요약은 보고서 앞쪽의 요약을 거의 그대로 옮긴 것이라, 앞쪽에 틀린 숫자가 있으면 그대로 따라옵니다. 4번에서 확인합니다.</p>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>대표의 질문에 답하고 원문에서 확인하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(20분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">대표</p><p class="text-lg leading-relaxed">한 시간 뒤에 투자사와 통화합니다. 설문 결과에서 세 가지만 알려 주세요.</p><p class="text-lg leading-relaxed mt-4">첫째, 앞으로도 우리 서비스를 쓰겠다는 고객이 몇 퍼센트인가요? 둘째, 고객센터 문의가 오래 걸리는 이유가 뭔가요? 셋째, 요금을 5% 내리면 고객이 얼마나 더 남나요?</p></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">대표가 투자사에게 말할 숫자입니다. 답만 받지 말고, 그 답이 보고서 몇 쪽에 있는지까지 받아 두어야 "그 숫자 어디서 봤어요?"라는 질문에 바로 답할 수 있습니다.</p>
+<div class="prompt-editor" data-title="대표의 질문에 답을 찾는 요청 — 보고서를 넣은 노트북"><textarea id="o5d3p1" class="prompt-editor__input" rows="6" placeholder="대표의 질문 세 개를 넣고, 답과 함께 무엇을 받아야 할지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">아래 질문 세 개에 답해줘. 답마다 보고서 몇 쪽에 있는지 적어줘.
+1. 앞으로도 우리 서비스를 쓰겠다는 고객은 몇 퍼센트야?
+2. 고객센터 문의가 오래 걸리는 이유는 뭐야?
+3. 요금을 5% 내리면 고객이 얼마나 더 남아?
+보고서에 답이 없으면 짐작하지 말고 없다고 말해줘.</div></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">번호를 눌러 원문 확인하기</h3>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>답에 붙은 작은 번호를 누릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>왼쪽에 열린 원문에서 번호가 가리키는 문장의 앞뒤까지 읽습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>원문 아래쪽에 적힌 쪽수와 AI가 말한 쪽수가 같은지 봅니다. AI가 쪽수를 잘못 적을 때가 있습니다.</span></li></ol>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>1. 앞으로도 쓰겠다는 고객은 몇 퍼센트인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">62.3%입니다. 3쪽 요약과 21쪽에 있습니다. 1,248명 가운데 777명이 "있다"고 답했습니다.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>2. 문의가 오래 걸리는 이유는 무엇인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">3일 이상 걸린 문의 137건 가운데 105건이 배송 문의입니다. 고객센터 직원은 배송 위치를 직접 볼 수 없어서, 배송 업체에 메일로 묻고 답을 기다려야 합니다. 18쪽에 있습니다.</div></details></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">세 번째 질문의 답은 3번에서 따로 봅니다.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>자료에 없는 질문과 답하는 방식 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(10분)</span></span></h2>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">보고서에 답이 없을 때</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">세 번째 질문 "요금을 5% 내리면 고객이 얼마나 더 남나요?"에 Notebook이 어떻게 답했는지 보세요. 일반 채팅이었다면 그럴듯한 숫자를 짐작해서 말했을 수도 있습니다.</p>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>3. 요금을 5% 내리면 고객이 얼마나 더 남나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">보고서에는 답이 없습니다. 28쪽에는 5%를 내리면 한 달 매출이 49,200,000원 줄어든다는 계산만 있고, 고객이 얼마나 남을지는 조사하지 않았다고 적혀 있습니다.<span class="block mt-4">대표에게는 "매출이 얼마나 줄어드는지는 계산했지만, 고객이 얼마나 남을지는 조사하지 않았습니다"라고 답하면 됩니다. 투자사에게 없는 숫자를 말하는 일을 막을 수 있습니다.</span></div></details></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">이 노트북의 답하는 방식 정하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">질문할 때마다 "쪽수를 적어줘", "없으면 없다고 말해줘"를 쓰기 번거롭다면 이 노트북에서 답하는 방식을 정해 두세요. DAY 01의 맞춤 지침은 Gemini의 모든 대화에 쓰이고, 여기서 정한 것은 이 노트북에서만 쓰입니다.</p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>채팅 위쪽의 <b>설정 버튼</b>을 누릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>대화 방식에서 <b>"맞춤"</b>을 고르고 아래 내용을 붙여 넣습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>답변 길이는 <b>"짧게"</b>를 고르고 저장합니다.</span></li></ol>
+<div class="pb-4">
+<div class="prompt-editor" data-title="이 노트북에서 답하는 방식" data-hint="복사해서 대화 방식 칸에 붙여 넣으세요."><textarea id="o5d3p2" class="prompt-editor__input" rows="4">보고를 받는 대표에게 말하듯이 결론부터 한두 문장으로 답해줘.
+숫자마다 쪽수를 붙여줘.
+자료에 없는 내용은 짐작하지 말고 "자료에 없음"이라고 먼저 말해줘.</textarea></div>
+</div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">저장한 뒤 두 번째 질문을 다시 보내 보세요. 처음 받은 답보다 짧고, 결론이 먼저 나오면 됩니다.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>보고서에서 틀린 곳 찾기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(30분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">팀장</p><p class="text-lg leading-relaxed">금요일 회의에서 이 보고서로 발표해야 해요. 그런데 만들 때 여러 명이 나눠 써서 앞뒤가 맞는지 모르겠어요.</p><p class="text-lg leading-relaxed mt-4">틀린 숫자를 말하면 곤란하니까, 써도 되는 숫자인지 한번 봐 주세요.</p></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">서로 다른 숫자 찾기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">같은 내용을 말하는 숫자인데 쪽마다 다르게 적힌 곳이 있습니다. 사람이 30쪽을 넘기며 맞춰 보려면 오래 걸리지만, Notebook은 같은 내용끼리 모아서 비교할 수 있습니다.</p>
+<div class="prompt-editor" data-title="숫자가 서로 다른 곳을 찾는 요청 — 같은 노트북"><textarea id="o5d3p3" class="prompt-editor__input" rows="6" placeholder="무엇과 무엇을 비교해야 할지, 찾은 결과를 어떻게 보여 주면 좋을지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 이 보고서로 회의에서 발표할 거야. 여러 명이 나눠 써서 앞뒤 숫자가 다를 수 있어.
+
+<b class="text-blue-700">(목적)</b> 같은 내용인데 숫자가 서로 다르게 적힌 곳을 모두 찾아줘.
+
+<b class="text-blue-700">(결과 형식)</b> 내용, 첫 번째 숫자와 쪽수, 두 번째 숫자와 쪽수를 칸으로 나눈 표로 정리해줘.
+
+<b class="text-blue-700">(조건)</b> 아래 순서로 비교해줘.
+- 3쪽 요약에 적힌 숫자를 뒤쪽 표의 숫자와 하나씩 비교해줘.
+- 쪽마다 설명하는 글, 그림, 표에 적힌 숫자가 같은지 비교해줘.
+- 표의 합계가 각 칸을 더한 값과 같은지 계산해줘.
+
+<b class="text-blue-700">(확인)</b> 반올림 때문에 생긴 작은 차이는 빼고, 어느 쪽이 맞는지는 아직 정하지 마.</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">번호를 눌러 정말 다르게 적혀 있는지 확인해 보세요. AI가 그림 속 숫자를 놓치거나, 다르지 않은 곳을 다르다고 할 때도 있습니다.</p>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>숫자가 서로 다른 곳은 모두 네 군데입니다</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed"><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">내용</th><th class="px-5 py-3.5 font-bold">한쪽</th><th class="px-5 py-3.5 font-bold">다른 쪽</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">응답률</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3쪽 42.0%</td><td class="px-5 py-4 text-slate-700 leading-relaxed">5쪽 39.0%</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">부산·경남 배송 만족도</td><td class="px-5 py-4 text-slate-700 leading-relaxed">10쪽 글 3.41점</td><td class="px-5 py-4 text-slate-700 leading-relaxed">10쪽 표 3.11점</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">배송 문제 표의 합계</td><td class="px-5 py-4 text-slate-700 leading-relaxed">11쪽 표 1,238명</td><td class="px-5 py-4 text-slate-700 leading-relaxed">각 칸을 더하면 1,248명</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">6개월 미만 고객의 주문 화면 만족도</td><td class="px-5 py-4 text-slate-700 leading-relaxed">19쪽 그림 3.29점</td><td class="px-5 py-4 text-slate-700 leading-relaxed">19쪽 표 2.89점</td></tr></tbody></table></div>네 군데를 다 찾지 못했다면, 빠진 쪽을 알려 주고 글과 표를 다시 비교해 달라고 하세요.</div></details></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">응답 원본으로 맞는 숫자 정하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">둘 중에 어느 숫자가 맞는지는 보고서만 봐서는 알 수 없습니다. 고객이 답한 원본으로 직접 계산하면 확실합니다. 1,248명의 답을 세고 평균을 내는 일은 시트 함수가 정확하고, 다시 해도 같은 답이 나옵니다.</p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span><a href="files/survey-raw.csv" download="설문응답_원본.csv" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>설문응답_원본.csv</a>를 내려받아 엑셀로 엽니다. 한 줄이 고객 한 명의 답입니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span><b>Ctrl + A</b>로 모두 선택하고 <b>Ctrl + C</b>로 복사합니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span><a href="https://sheets.new" target="_blank" rel="noopener" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300">sheets.new</a>로 새 시트를 열고, <b>A1 칸</b>을 누른 뒤 <b>Ctrl + V</b>로 붙여 넣습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">4</span><span><b>U1 칸</b>을 누르고 아래 함수를 붙여 넣습니다. 네 줄이 U1부터 U4까지 한 칸에 하나씩 들어갑니다.</span></li></ol>
+<div class="pb-4">
+<div class="prompt-editor" data-title="맞는 숫자를 계산하는 함수 — 시트의 U1 칸" data-hint="복사해서 U1 칸에 붙여 넣으세요."><textarea id="o5d3p4" class="prompt-editor__input" rows="5">=COUNTA(A2:A)/3200
+=AVERAGEIF(C2:C,"부산·경남",G2:G)
+=COUNTA(K2:K)
+=AVERAGEIF(D2:D,"6개월 미만",J2:J)</textarea></div>
+</div>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">칸</th><th class="px-5 py-3.5 font-bold">계산하는 것</th><th class="px-5 py-3.5 font-bold">읽는 방법</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">U1</td><td class="px-5 py-4 text-slate-700 leading-relaxed">응답률</td><td class="px-5 py-4 text-slate-700 leading-relaxed">답한 사람 수를 조사를 보낸 3,200명으로 나눕니다. 0.39가 나오면 39%입니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">U2</td><td class="px-5 py-4 text-slate-700 leading-relaxed">부산·경남 배송 만족도</td><td class="px-5 py-4 text-slate-700 leading-relaxed">C열이 "부산·경남"인 고객만 골라 G열 점수의 평균을 냅니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">U3</td><td class="px-5 py-4 text-slate-700 leading-relaxed">배송 문제에 답한 사람</td><td class="px-5 py-4 text-slate-700 leading-relaxed">K열에 답이 적힌 칸을 셉니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">U4</td><td class="px-5 py-4 text-slate-700 leading-relaxed">6개월 미만 고객의 주문 화면 만족도</td><td class="px-5 py-4 text-slate-700 leading-relaxed">D열이 "6개월 미만"인 고객만 골라 J열 점수의 평균을 냅니다.</td></tr></tbody></table></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>맞는 숫자는 무엇인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">응답률은 39.0%, 부산·경남 배송 만족도는 3.11점, 배송 문제에 답한 사람은 1,248명, 6개월 미만 고객의 주문 화면 만족도는 2.89점입니다. 처음 나온 요약에 응답률이 42%로 나왔다면, 틀린 숫자를 그대로 옮긴 것입니다.</div></details></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">숫자는 맞는데 설명이 틀린 문장 찾기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">숫자를 맞게 옮겼어도 설명이 틀릴 수 있습니다. 아래 네 문장은 모두 보고서에 있는 말입니다. 회의에서 그대로 말해도 되는지, Notebook에 근거를 물어보면서 확인해 보세요.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold"></th><th class="px-5 py-3.5 font-bold">보고서의 문장</th><th class="px-5 py-3.5 font-bold">같이 볼 쪽</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">가</td><td class="px-5 py-4 text-slate-700 leading-relaxed">전체 만족도가 지난해보다 0.13점 올라 서비스가 좋아졌습니다. (3쪽)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">30쪽</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">나</td><td class="px-5 py-4 text-slate-700 leading-relaxed">고객의 31.0%가 문제를 해결하는 데 3일 이상 걸렸다고 답했습니다. (3쪽)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">17쪽</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">다</td><td class="px-5 py-4 text-slate-700 leading-relaxed">큰 회사에는 기본 요금제를 적극적으로 권하는 것이 좋겠습니다. (21쪽)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">5쪽, 6쪽</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">라</td><td class="px-5 py-4 text-slate-700 leading-relaxed">고객이 떠나는 가장 큰 이유는 가격입니다. (29쪽)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">15쪽, 22쪽, 23쪽</td></tr></tbody></table></div>
+<div class="prompt-editor" data-title="문장이 맞는지 확인하는 요청 — 같은 노트북"><textarea id="o5d3p5" class="prompt-editor__input" rows="6" placeholder="확인할 문장과 같이 볼 쪽을 알려 주고, 무엇을 물어볼지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">3쪽에 "전체 만족도가 지난해보다 0.13점 올라 서비스가 좋아졌습니다"라고 적혀 있어.
+30쪽의 내용까지 같이 보면 이렇게 말해도 돼? 맞는지 틀린지와 이유를 쪽수와 함께 알려줘.</div></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>가. 서비스가 좋아졌다고 말해도 되나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">그대로 말하면 안 됩니다. 지난해에는 서울과 경기·인천에서 1년 넘게 쓴 고객만 조사했고, 올해는 전국의 모든 고객을 조사했습니다. 물어본 사람이 다르니 점수를 바로 비교할 수 없습니다. 30쪽에 적혀 있습니다.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>나. 고객의 31.0%가 3일 이상 걸렸나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">아닙니다. 31.0%는 고객센터에 문의한 442명 가운데 137명입니다. 전체 고객 1,248명으로 계산하면 11.0%입니다. "문의한 고객의 31.0%"라고 써야 합니다.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>다. 큰 회사에 기본 요금제를 권해도 되나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">근거가 부족합니다. 기본 요금제를 쓰는 200명 이상 회사는 아홉 곳뿐이고, 그중 여섯 곳이 계속 쓰겠다고 답했습니다. 보고서 5쪽에도 30명보다 적으면 참고로만 보라고 적혀 있습니다.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>라. 고객이 떠나는 가장 큰 이유는 가격인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">조사 결과와 다릅니다. 계속 쓸지 망설이는 고객이 가장 많이 고른 이유는 배송으로 144명이고, 가격은 117명입니다(23쪽).<span class="block mt-4">계속 쓰겠다는 비율도 가격에 불만이 있을 때와 만족할 때는 11.0%포인트 차이가 나지만(15쪽), 배송 문제가 있었을 때와 없었을 때는 27.8%포인트 차이가 납니다(22쪽). 모든 고객에게 "먼저 고쳤으면 하는 것"을 물으면 가격이 1위인데, 29쪽은 이 답을 떠나는 이유로 잘못 읽었습니다.</span></div></details></div>
+        </section>
+
+        <section id="sec-5">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>확인한 내용을 메모로 남기고 자료로 바꾸기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(10분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">4번에서 맞는 숫자와 쓰면 안 되는 문장을 찾았습니다. 그런데 노트북에는 아직 틀린 숫자가 적힌 보고서만 들어 있어서, 다음 질문에서 AI가 다시 3쪽의 42%를 가져올 수 있습니다.<span class="block mt-4">확인한 내용을 노트북의 자료로 넣어 두면, 6번에서 제안서를 쓸 때 AI가 그 내용도 함께 읽습니다.</span></p>
+<div class="pb-4">
+<div class="prompt-editor" data-title="확인한 내용을 정리하는 요청 — 같은 노트북" data-hint="복사해서 채팅에 보내세요."><textarea id="o5d3p6" class="prompt-editor__input" rows="4">이 대화에서 확인한 내용을 표 하나로 정리해줘.
+칸은 "보고서에 적힌 것", "맞는 내용", "근거 쪽"으로 나눠줘.
+숫자가 서로 다른 곳 네 군데와, 숫자는 맞지만 설명이 틀린 문장 네 개를 모두 넣어줘.</textarea></div>
+</div>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>표가 나오면 4번 답의 숫자와 같은지 확인합니다. 특히 39.0%, 3.11점, 1,248명, 2.89점을 보세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>답 아래의 <b>"메모에 저장"</b>을 누릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>스튜디오 아래쪽에서 저장한 메모를 엽니다. 메모 이름을 <b>"정리_확인한 숫자"</b>로 바꿉니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">4</span><span>메뉴에서 <b>"소스로 변환"</b>을 누릅니다. 메모가 왼쪽 자료 목록에 들어갑니다.</span></li></ol>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-2xl text-base text-slate-800 leading-relaxed"><b>확인한 것만 자료로 바꾸세요.</b> AI가 틀리게 정리한 표를 자료로 바꾸면, 다음 답도 그 틀린 내용을 근거로 씁니다. 이름 앞에 "정리_"를 붙이는 것은 AI가 쓴 글이 원래 자료처럼 보이지 않게 하려는 것입니다.<span class="block mt-4">"소스로 변환"이 보이지 않으면 표를 복사한 뒤, 왼쪽의 자료 추가에서 <b>"복사된 텍스트"</b>를 골라 붙여 넣으면 됩니다.</span></div>
+        </section>
+
+        <section id="sec-6">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>여러 의견을 모아 한 쪽 제안서 쓰기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(30분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">팀장</p><p class="text-lg leading-relaxed">회의에서 요금을 내리자는 제안은 통과되지 않았어요. 부산·경남 배송부터 고쳐 보자는 이야기가 나왔습니다.</p><p class="text-lg leading-relaxed mt-4">12월 22일까지 본부장님께 한 쪽 제안서로 다시 내야 해요. 회의 때 나온 의견과 새 배송 업체 견적서를 줄 테니 초안을 만들어 주세요.</p></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">자료 세 개 더 넣기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">같은 노트북의 왼쪽에서 <b>"소스 추가"</b>를 누르고 아래 파일을 넣으세요. 보고서, 정리한 메모와 함께 자료 다섯 개를 한꺼번에 읽고 답하게 됩니다.</p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li><a href="files/review-notes.pdf" download="검토의견.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>검토의견.pdf</a> 본부장, 영업팀장, 운영팀, 고객센터가 회의에서 한 말</li><li><a href="files/delivery-quote.pdf" download="배송_견적서.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>배송_견적서.pdf</a> 새 배송 업체 가온물류가 보낸 견적</li><li><a href="files/proposal-rule.pdf" download="제안서_작성기준.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>제안서_작성기준.pdf</a> 우리 회사에서 제안서를 쓰는 순서와 규칙</li></ul>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">서로 다른 의견과 드는 돈 정리하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">회의에서 나온 의견을 모두 넣으면 한 쪽에 들어가지 않고, 서로 반대되는 의견도 있습니다. 돈은 본부장이 3개월과 6개월을 비교해 달라고 했고, 작성 기준에는 부가세를 포함해 지금보다 더 드는 돈을 적으라고 되어 있습니다.</p>
+<div class="prompt-editor" data-title="의견과 금액을 정리하는 요청 — 자료를 더 넣은 노트북"><textarea id="o5d3p7" class="prompt-editor__input" rows="7" placeholder="서로 반대되는 의견을 어떻게 할지, 금액을 계산할 때 빠뜨리면 안 되는 것이 무엇인지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(목적)</b> 제안서를 쓰기 전에 의견과 금액을 정리하려고 해.
+
+<b class="text-blue-700">(결과 형식)</b> 아래 세 가지를 차례로 알려줘.
+1. 검토의견에서 서로 반대되는 의견과, 그럴 때 제안서_작성기준에는 어떻게 하라고 적혀 있는지
+2. 부산·경남 배송을 가온물류로 바꿔 3개월, 6개월 시험할 때 지금보다 더 드는 돈과 허락하는 사람. 기간, 계산식, 금액, 허락하는 사람을 칸으로 나눈 표로
+3. 2027년 2월 1일에 시작하려면 언제까지 무엇을 해야 하는지
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 지켜줘.
+- 지금 업체에 내는 돈을 빼고 더 드는 돈만 계산해줘.
+- 처음 한 번만 내는 돈도 더하고, 부가세 10%를 포함해줘.
+- 근거마다 자료 이름과 쪽수를 적어줘.</div></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>요금 인하와 고객 의견 다섯 개는 넣어야 하나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">요금 인하는 넣지 않습니다. 본부장은 빼라고 했고 영업팀장은 꼭 넣어 달라고 했습니다. 작성 기준 5조에는 제안을 허락하는 사람의 의견을 먼저 따르고, 따르지 않은 의견은 이유와 함께 알리라고 되어 있습니다.<span class="block mt-4">고객 의견 다섯 개는 한 쪽 제한과 부딪칩니다. 한 개만 짧게 넣거나 따로 붙이면 됩니다. 26쪽 의견 중에는 담당자 이름과 전화번호가 적힌 것이 있는데, 4조에 따라 옮기면 안 됩니다.</span></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>더 드는 돈은 얼마인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed"><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">기간</th><th class="px-5 py-3.5 font-bold">계산</th><th class="px-5 py-3.5 font-bold">부가세 포함</th><th class="px-5 py-3.5 font-bold">허락하는 사람</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">3개월</td><td class="px-5 py-4 text-slate-700 leading-relaxed">(750,000원 × 3 + 1,600,000원) × 1.1</td><td class="px-5 py-4 text-slate-700 leading-relaxed">4,235,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">팀장</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">6개월</td><td class="px-5 py-4 text-slate-700 leading-relaxed">(750,000원 × 6 + 1,600,000원) × 1.1</td><td class="px-5 py-4 text-slate-700 leading-relaxed">6,710,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">본부장</td></tr></tbody></table></div>750,000원은 새 업체 7,800,000원에서 지금 내는 7,050,000원을 뺀 금액입니다. 1,600,000원은 배송 조회 화면 연결과 기사 교육에 처음 한 번만 냅니다. 견적서 합계 9,400,000원을 그대로 쓰거나, 처음 한 번 내는 돈을 달마다 곱했다면 다시 물어보세요.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>언제까지 무엇을 해야 하나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">지금 업체에는 1월 10일까지 그만둔다고 알려야 하고, 가온물류와는 시작하기 20일 전인 1월 12일까지 계약해야 합니다. 견적서는 1월 15일까지 유효합니다.<span class="block mt-4">2027년 1월 10일은 일요일입니다. 실제로는 1월 8일 금요일까지 알리는 것이 안전합니다. AI가 날짜만 알려 주고 요일은 말하지 않을 때가 많으니, 마감일은 달력에서 한 번 더 보세요.</span></div></details></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">스튜디오에서 제안서 만들기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">3개월과 6개월 중에 어느 쪽을 권할지 먼저 정하세요. 본부장이 최종으로 정하지만, 내 생각과 이유가 있어야 제안서가 됩니다.</p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>오른쪽 스튜디오에서 <b>"보고서"</b>를 고르고 <b>직접 만들기</b>를 누릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>설명 칸에 내 요청을 쓰고 만들기를 누릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>다 만들어지면 내용을 모두 복사해 <a href="https://docs.new" target="_blank" rel="noopener" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300">docs.new</a>로 연 새 Google 문서에 붙여 넣습니다. 한 쪽을 넘으면 겹치는 문장부터 줄입니다.</span></li></ol>
+<div class="prompt-editor" data-title="한 쪽 제안서를 만드는 요청 — 스튜디오의 보고서 설명 칸"><textarea id="o5d3p8" class="prompt-editor__input" rows="8" placeholder="무엇을 제안할지, 어느 기간을 권할지, 쓰면 안 되는 내용이 무엇인지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 나는 한결박스 고객경험팀 대리야. 부산·경남 배송을 새 업체로 시험해 보자는 제안서를 본부장에게 내야 해.
+
+<b class="text-blue-700">(목적)</b> 제안서_작성기준에 맞춰 A4 한 쪽 제안서를 써줘. 나는 3개월 시험을 권할 거야. 돈이 적게 들고, 결과를 보고 늘릴 수 있기 때문이야.
+
+<b class="text-blue-700">(대상)</b> 바쁜 본부장이 1분 안에 읽고 정할 수 있게 써줘.
+
+<b class="text-blue-700">(결과 형식)</b> 작성 기준 1조의 여섯 가지 순서대로 제목을 붙여줘. 3개월과 6개월 비교는 표로 만들어줘.
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 지켜줘.
+- 숫자 옆에 자료 이름과 쪽수를 적어줘.
+- 숫자는 "정리_확인한 숫자"에 있는 맞는 값을 써줘.
+- 지난해와 비교한 점수, 요금 인하, 고객의 이름과 전화번호는 넣지 마.
+- 배송이 늦어서 고객이 떠난다고 단정하지 마.
+
+<b class="text-blue-700">(확인)</b> 자료에 없어서 아직 모르는 것은 마지막 제목 아래에 따로 적어줘.</div></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">본부장의 질문에 맞게 고치기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">본부장은 회의에서 "무엇을 보고 계속할지 정할 건가요? 숫자로 적어 주세요"라고 했습니다. 초안에 "배송 품질을 확인한다"처럼만 적혀 있으면 답이 되지 않습니다. 같은 노트북 채팅에서 점검을 부탁하고, 문서를 고치세요.</p>
+<div class="prompt-editor" data-title="초안을 점검하는 요청 — 같은 노트북 채팅"><textarea id="o5d3p9" class="prompt-editor__input" rows="6" placeholder="고친 제안서를 붙여 넣고, 무엇을 점검해야 할지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">아래 제안서가 제안서_작성기준과 검토의견에 맞는지 점검해줘.
+맞지 않는 곳만 표로 알려줘. 칸은 "문제가 있는 문장", "이유와 쪽수", "고친 문장"으로 나눠줘.
+시험을 계속할지 정하는 기준이 숫자로 적혀 있는지도 봐줘.
+[여기에 제안서를 붙여 넣으세요]</div></div>
+<div class="prompt-example" data-summary="다 쓴 뒤에 펼치기: 한 쪽 제안서 예시"><div class="whitespace-pre-line pt-4"><b>부산·경남 배송 업체 3개월 시험 제안</b>
+
+<b>1. 정해 달라는 것</b>
+2027년 2월 1일부터 3개월 동안 부산·경남 배송을 가온물류에 맡겨 시험하도록 허락해 주십시오.
+
+<b>2. 문제와 근거</b>
+- 부산·경남 고객 190명의 배송 만족도는 3.11점으로 가장 낮습니다. 다른 지역은 모두 3.6점 이상입니다. (조사 보고서 10쪽 표)
+- 부산·경남 고객의 37.4%가 배송이 늦은 적이 있다고 답했습니다. (조사 보고서 11쪽)
+- 부산·경남은 가격 만족도가 가장 높지만, 계속 이용하겠다는 고객은 58.9%로 가장 적습니다. (조사 보고서 27쪽)
+- 고객센터에서 3일 이상 걸린 문의 137건 가운데 105건이 배송 문의입니다. (조사 보고서 18쪽)
+
+<b>3. 방법 비교</b>
+- 3개월: 더 드는 돈 4,235,000원. 빨리 결과를 보고 늘릴지 정할 수 있지만, 확인하는 기간이 짧습니다.
+- 6개월: 더 드는 돈 6,710,000원. 더 오래 확인할 수 있지만, 결과가 나쁠 때 드는 돈이 큽니다.
+3개월을 권합니다. 적은 돈으로 먼저 확인하고, 결과가 좋으면 기간을 늘릴 수 있습니다.
+
+<b>4. 드는 돈과 시작하는 날</b>
+- (750,000원 × 3개월 + 처음 한 번 1,600,000원) × 1.1 = 4,235,000원 (부가세 포함, 견적서 · 검토의견)
+- 1월 8일까지 지금 업체에 알리고, 1월 12일까지 가온물류와 계약한 뒤 2월 1일에 시작합니다.
+
+<b>5. 잘됐는지 확인할 숫자</b>
+아래 세 가지를 모두 채우면 계속하고, 하나라도 못 채우면 다시 의논합니다.
+- 약속한 날 도착한 비율이 달마다 97% 이상 (견적서 조건과 같은 기준)
+- 배송이 늦은 적이 있다는 고객이 37.4%에서 15% 이하로 감소
+- 부산·경남 배송 만족도가 3.11점에서 3.6점 이상으로 상승
+
+<b>6. 아직 모르는 것</b>
+- 배송 조회 화면만으로 문의가 그날 끝날지는 아직 시험하지 않았습니다.
+- 한 달 배송이 1,500건을 넘으면 넘은 배송은 한 건에 5,900원(부가세 별도)이 듭니다.
+- 배송이 좋아졌을 때 고객이 얼마나 더 남을지는 이번 조사로 알 수 없습니다.</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">예시의 15%와 3.6점은 다른 지역의 결과를 보고 정한 목표입니다. 배송이 늦었다는 고객은 다른 지역에서 10%에서 14% 사이였고, 배송 만족도는 모두 3.6점 이상이었습니다. 다른 목표를 정했다면 왜 그 숫자인지 말할 수 있으면 됩니다.<span class="block mt-4">영업팀장에게는 작성 기준 5조에 따라, 요금 인하가 빠진 이유를 제안서를 보낼 때 따로 알립니다.</span></p>
+        </section>
+
+        <section id="sec-7">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>출장 가는 팀장이 들을 오디오 요약 만들기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(10분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">팀장</p><p class="text-lg leading-relaxed">내일 아침 부산 출장인데, 가는 길에 들을 수 있게 정리해 줄 수 있어요? 보고서에서 틀린 곳이랑 우리 제안 내용 위주로요.</p></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">Notebook은 자료를 두 사람이 대화하듯 설명하는 오디오로 만들어 줍니다. 아무 설정 없이 만들면 보고서 전체를 고르게 훑기 때문에, 누가 무엇을 들어야 하는지 알려 주는 것이 좋습니다.</p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>스튜디오의 <b>"오디오 개요"</b> 옆 연필 모양을 눌러 설정을 엽니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>언어는 한국어, 길이는 짧게를 고릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>설명 칸에 내 요청을 쓰고 만들기를 누릅니다.</span></li></ol>
+<div class="prompt-editor" data-title="오디오에 부탁할 내용 — 스튜디오의 오디오 설명 칸"><textarea id="o5d3p10" class="prompt-editor__input" rows="4" placeholder="누가 어디서 들을지, 무엇부터 들려줄지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">출장 가는 팀장이 차에서 들을 거야.
+보고서에서 회의 때 쓰면 안 되는 숫자와 문장을 먼저 설명하고, 맞는 숫자는 "정리_확인한 숫자"에 있는 값으로 말해줘.
+그다음 부산·경남 배송을 3개월 시험하자는 제안과 드는 돈을 설명해줘.</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">오디오는 만드는 데 몇 분이 걸립니다. 만들기를 눌러 두고 바로 8번 연습으로 넘어가세요. 다 만들어지면 들어 보고, 응답률을 39%로 말하는지 확인하세요. 42%로 말한다면 설명 칸에 맞는 숫자를 직접 적어 다시 만듭니다.</p>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">마인드맵은 화면으로만 보기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">스튜디오의 <b>"마인드맵"</b>을 누르면 자료 전체를 가지처럼 나눠서 보여 줍니다. 궁금한 가지를 누르면 그 내용을 채팅으로 이어서 물어볼 수 있습니다. 자료가 많아 어떤 내용이 있는지 한눈에 보고 싶을 때 쓰면 됩니다.</p>
+        </section>
+
+        <section id="sec-p">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>프롬프트 연습&nbsp;· 흩어진 의견을 표로 정리하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(15분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">메신저에 올라온 의견은 순서가 뒤섞여 있고, 중간에 생각을 바꾼 사람도 있습니다. 그대로 요약해 달라고 하면 바꾸기 전의 의견이 섞일 수 있습니다.<span class="block mt-4">새 Gemini 채팅을 열고, 아래 의견을 회의에서 바로 볼 수 있는 표로 만들어 보세요.</span></p>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">총무팀장</p><p class="text-lg leading-relaxed">회의실 예약 규칙을 새로 정하려고 의견을 받았어요. 회의에서 보면서 정할 수 있게 한눈에 보이는 표로 만들어 주세요.</p></div>
+<div class="pb-4">
+<div class="prompt-editor" data-title="정리할 의견" data-fixed="복사해서 내 요청 아래에 붙여 넣으세요."><textarea id="o5d3p11" class="prompt-editor__input">[사내 메신저 · 회의실 예약 규칙 의견]
+영업팀 대리: 예약해 놓고 오지 않는 경우가 많습니다. 10분 안에 오지 않으면 자동으로 취소되었으면 합니다.
+디자인팀 과장: 한 번에 1시간까지만 예약하게 하면 좋겠습니다.
+개발팀 대리: 1시간은 짧습니다. 개발팀 회의는 보통 2시간 걸려서 반대합니다.
+인사팀 사원: 면접은 시작이 늦어질 때가 있습니다. 10분 만에 취소되면 곤란합니다.
+재무팀 과장: 예약하고 오지 않는 것이 가장 큰 문제입니다. 자동 취소에 찬성합니다.
+마케팅팀 사원: 3층 회의실 에어컨 소음이 큽니다.
+디자인팀 사원: 1시간 제한에 찬성합니다.
+영업팀 과장: 고객이 오는 회의는 먼저 예약할 수 있게 해 주십시오.
+개발팀 대리: 다시 검토해 보니 1시간 제한도 괜찮습니다. 대신 한 번은 연장할 수 있어야 합니다.
+</textarea></div>
+</div>
+<div class="prompt-editor" data-title="의견을 표로 정리하는 요청 — 새 채팅"><textarea id="o5d3p12" class="prompt-editor__input" rows="6" placeholder="표를 어떤 칸으로 나눌지, 생각을 바꾼 사람은 어떻게 할지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 회의실 예약 규칙을 정하려고 여러 팀의 의견을 메신저로 받았어.
+
+<b class="text-blue-700">(목적)</b> 회의에서 보면서 규칙을 정할 수 있게 의견을 표로 정리해줘.
+
+<b class="text-blue-700">(결과 형식)</b> 규칙마다 한 줄씩 쓰고 칸은 "제안한 규칙", "찬성한 사람", "반대하거나 걱정하는 사람과 이유", "회의에서 정할 것"으로 나눠줘.
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 지켜줘.
+- 생각을 바꾼 사람은 마지막 의견으로 넣고, 바꿨다는 표시를 해줘.
+- 예약 규칙과 관계없는 의견은 표에 넣지 말고 아래에 따로 적어줘.
+- 의견에 없는 내용은 만들지 마.
+
+<b class="text-blue-700">(자료)</b> 여기에 의견을 붙여 넣으세요.</div></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>표가 잘 나왔는지 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed"><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">제안한 규칙</th><th class="px-5 py-3.5 font-bold">찬성</th><th class="px-5 py-3.5 font-bold">걱정하거나 조건을 붙인 사람</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">10분 안에 오지 않으면 자동 취소</td><td class="px-5 py-4 text-slate-700 leading-relaxed">영업팀 대리, 재무팀 과장</td><td class="px-5 py-4 text-slate-700 leading-relaxed">인사팀 사원: 면접은 늦게 시작할 수 있음</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">한 번에 1시간까지</td><td class="px-5 py-4 text-slate-700 leading-relaxed">디자인팀 과장, 디자인팀 사원, 개발팀 대리</td><td class="px-5 py-4 text-slate-700 leading-relaxed">개발팀 대리: 처음에는 반대했다가, 한 번 연장할 수 있으면 찬성</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">고객이 오는 회의 먼저</td><td class="px-5 py-4 text-slate-700 leading-relaxed">영업팀 과장</td><td class="px-5 py-4 text-slate-700 leading-relaxed">없음</td></tr></tbody></table></div>에어컨 소음은 예약 규칙과 관계없는 이야기라 따로 있어야 합니다. 개발팀 대리가 반대로 들어가 있다면 마지막 의견을 읽지 않은 것입니다.</div></details></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">표가 나왔으면 같은 채팅에서 한 가지씩 더 부탁해 보세요. 예를 들어 "찬성한 사람이 많은 규칙부터 정렬해줘"나 "회의에서 물어볼 질문을 규칙마다 하나씩 더해줘"처럼 쓰면 됩니다.</p>
+        </section>
+
+        <section id="sec-mine">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>내 일에 써 보기&nbsp;· 내가 자주 읽는 자료로 노트북 만들기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(15분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">오늘 쓴 노트북은 내가 매번 다시 찾아보는 긴 자료에 가장 잘 맞습니다. 사내 규정, 업무 매뉴얼, 제품 설명서, 계약서처럼 "그거 어디에 적혀 있었지?" 하고 다시 펼쳐 보는 자료 하나를 골라 새 노트북을 만들어 보세요.</p>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-2xl text-base text-slate-800 leading-relaxed">회사 자료는 회사 규칙을 먼저 확인하세요. 고객과 직원의 이름, 연락처, 계좌번호가 있는 자료는 넣지 않습니다. 넣을 자료가 없다면 내가 쓰는 서비스의 이용약관이나 회사 홈페이지의 공개 안내문을 웹 주소로 넣어도 됩니다.</div>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>Notebook 첫 화면에서 <b>새 노트북</b>을 만들고 자료를 넣습니다. 웹 주소는 자료 추가에서 <b>"웹사이트"</b>를 고르면 됩니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>아래 세 가지를 하나씩 물어봅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>답마다 번호를 눌러 원문과 같은지 확인합니다.</span></li></ol>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">물어볼 것</th><th class="px-5 py-3.5 font-bold">예</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">내가 자주 찾는 것</td><td class="px-5 py-4 text-slate-700 leading-relaxed">연차를 반차로 나눠 쓸 수 있는지, 반품 접수 기한이 며칠인지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">날짜나 금액</td><td class="px-5 py-4 text-slate-700 leading-relaxed">해지하면 얼마를 내야 하는지, 언제까지 신청해야 하는지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">자료에 없을 것 같은 것</td><td class="px-5 py-4 text-slate-700 leading-relaxed">자료에 없다고 제대로 답하는지 보기</td></tr></tbody></table></div>
+<div class="prompt-editor" data-title="내 노트북에 보낸 질문"><textarea id="o5d3p13" class="prompt-editor__input" rows="5" placeholder="어떤 자료를 넣었는지, 무엇을 물었는지 적어 두세요."></textarea></div>
+        </section>
+
+        <section id="sec-more">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>더 해 보기&nbsp;· 다른 팀의 보고서 검토하고 답장하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(30분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">앞의 실습을 마쳤다면 해 보세요. 이번에는 순서를 알려 주지 않습니다. 어떤 도구를 쓸지, 무엇부터 확인할지 직접 정하면 됩니다.</p>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">팀장</p><p class="text-lg leading-relaxed">총무팀에서 사내 카페를 정식으로 열자고 보고서를 보냈어요. 이익이 나고 직원 반응도 좋다고 하네요.</p><p class="text-lg leading-relaxed mt-4">우리 팀 의견도 달라고 하는데, 보고서 내용이 맞는지 확인하고 총무팀에 보낼 답장을 써 주세요. 고쳐야 할 곳이 있으면 어디인지 알 수 있게 적어 주세요.</p></div>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li><a href="files/cafe-report.pdf" download="사내카페_보고서.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>사내카페_보고서.pdf</a> 총무팀이 보낸 3쪽 보고서</li><li><a href="files/cafe-sales.csv" download="카페_판매기록.csv" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>카페_판매기록.csv</a> 4주 동안 날짜별로 판매한 기록</li></ul>
+<p class="text-base text-slate-700 leading-relaxed mb-8"><b>다 만들면 이런 답장이 되어야 합니다.</b></p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li>고쳐야 할 곳마다 쪽수와 맞는 숫자가 적혀 있습니다.</li><li>총무팀이 정식으로 열자고 하려면 무엇을 더 알려 줘야 하는지 적혀 있습니다.</li><li>총무팀이 읽고 기분 나쁘지 않게, 열 문장 안쪽으로 썼습니다.</li></ul>
+<div class="prompt-editor" data-title="내가 쓴 요청을 여기에 적어 두세요"><textarea id="o5d3p14" class="prompt-editor__input" rows="8" placeholder="필요한 만큼 여러 번 나눠서 요청해도 됩니다."></textarea></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>어디서 시작할지 막막할 때</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">1쪽 요약에 있는 문장 네 개를 하나씩 확인해 보세요. 뒤쪽 표에 같은 숫자가 있는지, 이익을 계산할 때 빠진 돈은 없는지, 82%는 누구에게 물어본 결과인지 찾으면 됩니다. "꾸준히 인기가 있었다"는 말은 판매 기록을 주차별로 더하면 확인할 수 있습니다.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>다 쓴 뒤에 확인하기: 고쳐야 할 곳</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed"><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">1쪽의 문장</th><th class="px-5 py-3.5 font-bold">확인한 결과</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">하루 평균 94잔</td><td class="px-5 py-4 text-slate-700 leading-relaxed">2쪽 표에는 84잔입니다. 1,680잔을 20일로 나누면 84잔이 맞습니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">이익은 2,688,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">재료비만 뺀 금액입니다. 3쪽의 인건비와 기계 빌리는 값 2,850,000원까지 빼면 162,000원 손해입니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">직원의 82%가 이용하겠다</td><td class="px-5 py-4 text-slate-700 leading-relaxed">카페에 온 50명에게 물어본 결과입니다. 41명은 전체 직원 240명의 17.1%입니다. 카페에 오지 않는 직원의 생각은 알 수 없습니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">4주 내내 꾸준히 인기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">1주차 520잔, 2주차 430잔, 3주차 380잔, 4주차 350잔으로 계속 줄었습니다. 첫 주에는 안내 메일을 두 번 보냈습니다.</td></tr></tbody></table></div><span class="block">한 잔을 팔면 재료비를 빼고 1,600원이 남으니, 4주에 1,782잔을 팔아야 손해가 나지 않습니다. 하루에 90잔쯤입니다. 4주차에는 하루 평균 70잔이었습니다.</span></div></details></div>
+<div class="prompt-example" data-summary="다 쓴 뒤에 펼치기: 답장 예시"><div class="whitespace-pre-line pt-4">안녕하세요, 고객경험팀입니다. 사내 카페 보고서 잘 읽었습니다. 밖에 나가지 않아도 되어 편하다는 의견처럼 좋은 점이 분명히 있었습니다.
+
+보내기 전에 고치면 좋을 곳이 네 군데 있어 알려 드립니다.
+1. 1쪽의 하루 평균 94잔은 2쪽 표와 판매 기록에 따르면 84잔입니다.
+2. 1쪽의 이익 2,688,000원에는 3쪽의 인건비와 기계 비용 2,850,000원이 빠져 있습니다. 모두 빼면 162,000원 손해입니다.
+3. 82%는 카페에 온 50명에게 물은 결과라, 전체 직원의 의견으로 쓰기는 어렵습니다.
+4. 판매량은 첫 주 520잔에서 넷째 주 350잔으로 줄어, 꾸준했다고 보기 어렵습니다.
+
+정식으로 여는 제안을 하시려면 손해를 줄일 방법과, 카페에 오지 않은 직원의 의견이 함께 있으면 좋겠습니다. 하루에 90잔쯤 팔려야 손해가 나지 않는데, 운영 시간을 줄이는 방법도 비교해 보시면 어떨까요? 필요하시면 계산한 시트도 보내 드리겠습니다.</div></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">하나 더: 슬라이드로 만들기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">제안서 노트북의 스튜디오에서 <b>"슬라이드"</b> 옆 연필 모양을 누르면, 누가 볼지와 장수를 정해서 만들 수 있습니다. 설명 칸에 "본부장이 회의 전에 휴대폰으로 볼 슬라이드 네 장, 한 장에 글은 세 줄까지, 자료에 없는 숫자는 넣지 마"처럼 적어 보세요. 다 만들어지면 숫자 두 개를 원래 자료와 비교합니다. 발표 자료는 DAY 05에서 자세히 만듭니다.</p>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>오늘의 마무리</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">팀장님이 "이 숫자 어디서 나왔어요?"라고 물으면, 자료 이름과 쪽수를 말할 수 있어야 합니다.<span class="block mt-4">오늘 만든 제안서에서 숫자 하나를 골라, 원문의 몇 쪽에 있는지 다시 찾아보세요.</span></p>
+<div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>집에 가기 전에 정리하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>9번에서 회사 자료를 넣었다면, 계속 쓸 노트북인지 정하고 아니면 지우기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>오디오와 슬라이드를 다른 사람에게 보낼 생각이라면 숫자를 원문과 한 번 더 비교하기</span></li></ul></div>
+<div class="p-7 bg-blue-50/70 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-3">다음 수업</p><p class="text-base text-slate-800 leading-relaxed">DAY 04에서는 주문 기록 시트 하나에 함수를 하나씩 더해 가며 업무 시트를 만듭니다.</p></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
