@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 05. 조사해서 발표 자료 만들기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 05. 조사해서 발표 자료 만들기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 실무활용" data-day="5">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 오피스실무</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 오피스실무</span><span class="day-select__day">DAY 05</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 오피스실무 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>10개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A&nbsp;· 조사하고 비교하기</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. Deep Research에 조사 맡기기</a><a class="toc-link" href="#sec-2">2. 기다리는 동안 업체 세 곳의 견적서 비교하기</a><a class="toc-link" href="#sec-3">3. 조사 결과에서 믿고 쓸 내용 고르기</a><p class="toc-group">PART B&nbsp;· 발표 자료 만들기</p><a class="toc-link" href="#sec-4">4. 조사 결과로 발표 자료 만들기</a><a class="toc-link" href="#sec-5">5. 받는 사람이 혼자 읽어도 알 수 있게 정리하기</a><p class="toc-group">PART C&nbsp;· 직접 해 보기</p><a class="toc-link" href="#sec-p">6. 프롬프트 연습&nbsp;· 근거가 약한 답 고르기</a><a class="toc-link" href="#sec-mine">7. 내 일에 써 보기&nbsp;· 내 업무에 필요한 조사 하나 맡기기</a><a class="toc-link" href="#sec-more">8. 더 해 보기&nbsp;· 표지 그림과 부록 만들기</a><p class="toc-group">PART D&nbsp;· 마무리</p><a class="toc-link" href="#sec-end">9. 오늘의 마무리</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 05</span><span>AI 오피스실무</span></p>
+          <h1>조사해서 발표 자료 만들기</h1>
+          <p class="doc-lead">Deep Research에 조사를 맡기고, 믿을 내용만 골라 혼자 읽어도 알 수 있는 발표 자료로 만들어 보세요.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-7 sm:p-9 mb-8"><p class="text-blue-950 font-bold text-2xl leading-relaxed mb-6">조사는 AI에게 맡기고, 어떤 내용을 믿고 쓸지는 내가 정합니다.</p><p class="text-lg text-slate-800 leading-relaxed">Deep Research는 웹페이지 수십 개를 읽고 보고서를 써 줍니다. 그런데 그 안에는 업체가 직접 쓴 홍보 글도, 다른 나라 이야기도, 몇 년 지난 숫자도 섞여 있습니다.</p><p class="text-lg text-slate-800 leading-relaxed mt-4">오늘은 조사를 맡겨 둔 사이에 업체 견적서를 비교하고, 조사 결과에서 쓸 내용을 골라 대표가 혼자 읽어도 알 수 있는 발표 자료로 만듭니다.</p></div>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">할 일</th><th class="px-5 py-3.5 font-bold">쓰는 기능</th><th class="px-5 py-3.5 font-bold">내가 정할 것</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">조사 맡기기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Deep Research, 조사 계획 고치기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">무엇을 조사할지, 무엇은 빼도 되는지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">업체 세 곳 비교하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Gemini 채팅</td><td class="px-5 py-4 text-slate-700 leading-relaxed">시험 기간과 예산에 맞는 곳은 어디인지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">조사 결과 확인하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">출처 링크 확인</td><td class="px-5 py-4 text-slate-700 leading-relaxed">어떤 숫자는 발표 자료에 쓰면 안 되는지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">발표 자료 만들고 정리하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Canvas 슬라이드, Google 슬라이드, PDF</td><td class="px-5 py-4 text-slate-700 leading-relaxed">한 장에 무엇을 남기고 무엇을 부록으로 보낼지</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">근거가 약한 답 고르기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">새 채팅</td><td class="px-5 py-4 text-slate-700 leading-relaxed">어느 답을 믿을 수 있는지</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">여러분은 DAY 03에 나온 "한결박스"의 고객경험팀 대리입니다. 견적서의 회사와 숫자는 모두 가상입니다. Deep Research가 찾아오는 자료만 실제 인터넷 자료입니다. 메뉴 이름은 업데이트에 따라 다를 수 있습니다.</p>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>Deep Research에 조사 맡기기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(15분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">고객경험본부장</p><p class="text-lg leading-relaxed">고객센터 문의의 40%가 배송 조회예요. 이런 문의는 AI 상담(챗봇)이 받게 하자는 이야기가 계속 나옵니다.</p><p class="text-lg leading-relaxed mt-4">업체 세 곳에서 견적을 받았는데, 그 전에 다른 회사들은 실제로 어땠는지 알고 싶어요. 2월 첫 주 회의 전에 자료를 PDF로 보내 주세요. 회의에서 따로 발표할 시간은 없으니, 읽기만 해도 알 수 있게 만들어 주세요.</p></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">새로운 기능 배우기: Deep Research</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8"><b>Deep Research</b>는 질문 하나를 받으면 조사 계획을 세우고, 웹페이지를 수십 개 읽은 뒤 출처가 달린 보고서를 써 주는 기능입니다. 끝나기까지 5분에서 15분쯤 걸립니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold"></th><th class="px-5 py-3.5 font-bold">Gemini 채팅</th><th class="px-5 py-3.5 font-bold">Deep Research</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">걸리는 시간</td><td class="px-5 py-4 text-slate-700 leading-relaxed">몇 초</td><td class="px-5 py-4 text-slate-700 leading-relaxed">5분에서 15분</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">읽는 자료</td><td class="px-5 py-4 text-slate-700 leading-relaxed">필요할 때 몇 개 검색</td><td class="px-5 py-4 text-slate-700 leading-relaxed">계획을 세우고 웹페이지 수십 개</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">결과</td><td class="px-5 py-4 text-slate-700 leading-relaxed">대화로 답함</td><td class="px-5 py-4 text-slate-700 leading-relaxed">목차와 출처가 달린 보고서</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">잘 맞는 일</td><td class="px-5 py-4 text-slate-700 leading-relaxed">빨리 묻고 답 받기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">시장, 다른 회사 사례, 제도처럼 여러 곳을 찾아봐야 하는 조사</td></tr></tbody></table></div>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>Gemini에서 새 채팅을 엽니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>입력창의 <b>+ 버튼 → 도구 더보기 → Deep Research</b>를 누릅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>조사할 내용을 쓰고 보냅니다. 바로 조사하지 않고 <b>조사 계획</b>을 먼저 보여 줍니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">4</span><span>계획을 읽고 빠진 것이나 필요 없는 것이 있으면 <b>계획 수정</b>을 눌러 말로 고칩니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">5</span><span><b>연구 시작</b>을 누릅니다. 조사가 도는 동안 창을 닫아도 됩니다.</span></li></ol>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-2xl text-base text-slate-800 leading-relaxed">무료 계정은 Deep Research를 쓸 수 있는 횟수가 정해져 있습니다. 조사가 시작되지 않으면 옆 사람의 결과를 함께 보면서 3번을 하면 됩니다.</div>
+<div class="prompt-editor" data-title="조사를 맡기는 요청 — Deep Research를 켠 새 채팅"><textarea id="o5d5p1" class="prompt-editor__input" rows="7" placeholder="무엇을 알고 싶은지, 어떤 자료를 우선해서 찾을지, 무엇은 필요 없는지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 우리는 회사에 사무용품을 정기배송하는 회사야. 고객센터 문의는 한 달 6,000건쯤이고 40%가 배송 조회야. 고객센터에 AI 상담(챗봇)을 들이려고 해.
+
+<b class="text-blue-700">(목적)</b> 비슷한 회사들이 챗봇을 들인 뒤 실제로 어땠는지 알고 싶어.
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 찾아줘.
+- AI가 상담원 없이 끝낸 문의의 비율이 실제로 어느 정도였는지
+- 고객 만족도가 오른 경우와 내려간 경우, 그 이유
+- 도입할 때 자주 생기는 문제와 미리 정해야 할 것
+- 국내에서 고객 상담 기록을 다룰 때 지켜야 할 개인정보 관련 내용
+
+<b class="text-blue-700">(결과 형식)</b> 숫자마다 출처와 발표 연도를 붙여줘. 업체가 직접 발표한 숫자는 따로 표시해줘.</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">계획에 "챗봇의 역사"나 "기술 원리" 같은 것이 들어 있으면 빼 달라고 고쳐 보세요. 필요 없는 내용을 빼면 조사가 빨리 끝나고 보고서도 짧아집니다. 연구 시작을 눌렀으면 바로 2번으로 넘어가세요.</p>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>기다리는 동안 업체 세 곳의 견적서 비교하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(25분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">견적서 세 장은 금액을 매기는 방법이 모두 다릅니다. 월 요금만 나란히 놓으면 어느 쪽이 싼지 알 수 없습니다. 본부장의 조건을 넣고 같은 기준으로 다시 계산해야 합니다.</p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li><a href="files/quote-a.pdf" download="견적서_다온소프트.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>견적서_다온소프트.pdf</a> 월 기본료에 대화 5,000건 포함</li><li><a href="files/quote-b.pdf" download="견적서_누리AI.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>견적서_누리AI.pdf</a> 대화 건수 제한 없는 월 요금</li><li><a href="files/quote-c.pdf" download="견적서_헬프온.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>견적서_헬프온.pdf</a> 대화 한 건마다 요금</li><li><a href="files/cs-stats.csv" download="고객센터_문의통계.csv" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>고객센터_문의통계.csv</a> 지난 6개월 동안 들어온 문의 수와 종류</li></ul>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">고객경험본부장</p><p class="text-lg leading-relaxed">한 달 대화는 7,000건쯤으로 잡아 주세요. 배송 조회 연동은 꼭 있어야 해요.</p><p class="text-lg leading-relaxed mt-4">처음에는 3개월만 써 보고 계속할지 정하고 싶습니다. 1년 예산은 부가세 빼고 2,000만 원이에요.</p></div>
+<div class="prompt-editor" data-title="견적서를 비교하는 요청 — 새 Gemini 채팅 (파일 네 개 첨부)"><textarea id="o5d5p2" class="prompt-editor__input" rows="7" placeholder="본부장의 조건 세 가지를 넣고, 어떤 표로 비교하면 좋을지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 고객센터 챗봇 업체 세 곳의 견적서와 문의 통계를 첨부했어. 한 달 대화는 7,000건으로 잡아줘.
+
+<b class="text-blue-700">(목적)</b> 본부장이 업체를 고를 수 있게 같은 기준으로 비용을 비교하고 싶어.
+
+<b class="text-blue-700">(결과 형식)</b> 업체마다 한 줄로, "3개월만 쓰고 그만둘 때 드는 돈", "12개월 쓸 때 드는 돈", "배송 조회 연동", "계약 기간과 위약금", "조건에 안 맞는 점"을 칸으로 나눈 표로 정리해줘. 계산식도 칸 아래에 적어줘.
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 지켜줘.
+- 처음 한 번 내는 돈과 배송 조회 연동 비용도 더해줘.
+- 3개월만 쓸 때는 위약금까지 더해줘.
+- 금액은 모두 부가세 별도로 적어줘.
+- 견적서에 없는 할인이나 조건은 만들지 마.</div></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>비용은 얼마가 나와야 하나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed"><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">업체</th><th class="px-5 py-3.5 font-bold">3개월만 쓰고 그만둘 때</th><th class="px-5 py-3.5 font-bold">12개월 쓸 때</th><th class="px-5 py-3.5 font-bold">계약 기간</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">다온소프트</td><td class="px-5 py-4 text-slate-700 leading-relaxed">9,830,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">18,200,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">12개월부터</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">누리AI</td><td class="px-5 py-4 text-slate-700 leading-relaxed">26,300,000원 이상</td><td class="px-5 py-4 text-slate-700 leading-relaxed">23,600,000원 이상</td><td class="px-5 py-4 text-slate-700 leading-relaxed">24개월부터</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">헬프온</td><td class="px-5 py-4 text-slate-700 leading-relaxed">6,120,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">19,980,000원</td><td class="px-5 py-4 text-slate-700 leading-relaxed">1개월 단위</td></tr></tbody></table></div><span class="block">다온소프트 3개월은 구축비 3,000,000원 + 연동 800,000원 + 석 달 요금 3,600,000원(기본료 900,000원 + 초과 2,000건 × 150원 = 300,000원) + 위약금 2,430,000원(남은 9개월 × 900,000원 × 30%)입니다.</span><span class="block mt-4">헬프온은 대화 7,000건 × 220원 = 1,540,000원이 월 최소 요금보다 많아서 1,540,000원을 냅니다.</span></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>누리AI는 왜 "이상"인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">누리AI는 상담원 연결이 월 300건까지만 들어 있고, 넘으면 한 건에 500원입니다. AI가 끝내지 못한 대화는 상담원에게 넘어가니, 이 돈이 더 붙습니다.<span class="block mt-4">헬프온 견적서의 35~50%를 기준으로 하면 한 달 3,500~4,550건이 상담원에게 넘어가고, 1,600,000~2,125,000원이 매달 더 붙습니다. "대화 건수 제한 없음"만 보면 놓치기 쉬운 곳입니다.</span></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>본부장의 조건에 맞는 곳은 어디인가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">3개월만 써 보려면 헬프온이 가장 적게 듭니다. 위약금이 없어서 시험해 보고 그만두기도 쉽습니다.<span class="block mt-4">1년을 쓰기로 정한다면 다온소프트가 헬프온보다 1,780,000원 적게 듭니다. 그래서 "헬프온으로 3개월 시험한 뒤, 계속 쓸 때는 다온소프트와 다시 비교"라고 적을 수 있습니다. 누리AI는 24개월 계약이라 시험이 어렵고, 1년 예산도 넘습니다.</span></div></details></div>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>조사 결과에서 믿고 쓸 내용 고르기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(25분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">조사가 끝났으면 보고서를 엽니다. 출처가 달려 있다고 모두 믿을 수 있는 것은 아닙니다. 견적서도 그랬습니다. 다온소프트는 "평균 80% 자동 해결"이라고 썼지만, 자기 고객사를 스스로 집계한 숫자입니다.</p>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">출처 열어 보기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">보고서에서 숫자 세 개를 골라 출처 링크를 직접 열어 보세요. 아래 네 가지를 봅니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">볼 것</th><th class="px-5 py-3.5 font-bold">이럴 때는 조심</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">누가 쓴 글인가</td><td class="px-5 py-4 text-slate-700 leading-relaxed">챗봇을 파는 업체가 쓴 글, 광고 기사</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">언제 쓴 글인가</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3년 넘게 지난 숫자, 날짜가 없는 글</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">어디 이야기인가</td><td class="px-5 py-4 text-slate-700 leading-relaxed">다른 나라, 은행이나 통신사처럼 우리와 규모와 업종이 다른 회사</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">원래 글에 그 숫자가 있는가</td><td class="px-5 py-4 text-slate-700 leading-relaxed">링크를 열었는데 그 숫자를 찾을 수 없음</td></tr></tbody></table></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">Gemini에게 한 번 더 걸러 달라고 하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">보고서가 길면 Deep Research 결과 화면에서 이어서 물어보세요. 같은 채팅이라 보고서와 출처를 기억하고 있습니다.</p>
+<div class="prompt-editor" data-title="조사 결과를 거르는 요청 — 같은 Deep Research 채팅"><textarea id="o5d5p3" class="prompt-editor__input" rows="5" placeholder="어떤 기준으로 나눠 달라고 할지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">보고서에 나온 숫자를 모두 표로 정리해줘.
+칸은 "숫자", "무엇에 대한 숫자인지", "출처를 쓴 곳", "연도", "업체 홍보 자료인지", "우리 회사에 그대로 써도 되는지"로 나눠줘.
+그대로 쓰면 안 되는 숫자는 이유를 한 줄로 적어줘.</div></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>발표 자료에 쓸 숫자는 어떻게 고르나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">업체가 직접 발표한 숫자, 다른 나라나 다른 업종의 숫자는 빼거나 "참고"로만 적습니다. 그래도 쓰고 싶으면 "업체 발표" 같은 꼬리표를 붙입니다.<span class="block mt-4">조사 결과마다 숫자는 다르게 나오지만, 비슷한 회사의 자동 해결률이 헬프온 견적서의 35~50%와 크게 다르지 않다면 그 범위를 쓰는 것이 안전합니다. 80%를 넣어 상담원 인건비가 절반으로 준다고 쓰면, 시험해 보기도 전에 기대만 높아집니다.</span></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>개인정보 내용은 어떻게 하나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">조사 결과에 법 조항이 나오면 그 조항의 원문을 법제처 사이트(law.go.kr)에서 한 번 더 확인합니다. AI가 조항 번호나 내용을 섞어 쓰는 일이 많습니다.<span class="block mt-4">발표 자료에는 "상담 기록 보관 기간과 동의 문구를 정보보호 담당자와 정해야 함"처럼 할 일만 적고, 자세한 해석은 담당자에게 맡깁니다.</span></div></details></div>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>조사 결과로 발표 자료 만들기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(25분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">발표 자료는 Gemini의 Canvas에서 만든 뒤 Google 슬라이드로 옮깁니다. Canvas는 DAY 02에서 도구를 만들 때 쓴 그 화면입니다. 이번에는 슬라이드를 만들어 달라고 하면 됩니다.</p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>Deep Research 결과 화면에서 <b>만들기</b>를 누르고 <b>프레젠테이션</b>을 고르거나, 같은 채팅에 내 요청을 보냅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>2번의 비교표와 3번에서 고른 숫자를 함께 넣어 달라고 합니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>Canvas에 슬라이드가 나오면 오른쪽 위의 <b>Google 슬라이드로 내보내기</b>를 누릅니다.</span></li></ol>
+<div class="prompt-editor" data-title="발표 자료를 만드는 요청 — 같은 Deep Research 채팅"><textarea id="o5d5p4" class="prompt-editor__input" rows="8" placeholder="누가 어떻게 읽을 자료인지, 몇 장인지, 무엇을 꼭 넣을지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 이 조사와 업체 비교표로 본부장에게 보낼 자료를 만들려고 해. 회의 전에 PDF로 읽고 오는 자료라 발표하는 사람은 없어.
+
+<b class="text-blue-700">(목적)</b> 챗봇을 3개월 시험해 볼지 정하는 자료를 7장으로 만들어줘.
+
+<b class="text-blue-700">(결과 형식)</b> 장마다 제목은 그 장의 결론을 한 문장으로 써줘.
+1. 정해 달라는 것
+2. 지금 고객센터 문의 (문의 통계)
+3. 다른 회사들은 어땠나 (조사 결과)
+4. 업체 세 곳 비용 비교 (아래 표)
+5. 추천과 이유
+6. 시험할 때 볼 숫자
+7. 아직 모르는 것
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 지켜줘.
+- 숫자마다 출처를 장 아래에 작게 적어줘.
+- 업체가 직접 발표한 숫자는 쓰지 말고, 쓴다면 "업체 발표"라고 표시해줘.
+- 한 장에 글은 다섯 줄을 넘지 않게 해줘.
+
+<b class="text-blue-700">(자료)</b> 여기에 2번의 비교표를 붙여 넣으세요.</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">슬라이드가 나오면 숫자 두 개를 골라 원래 자료와 비교하세요. 비용은 2번의 표, 문의 비율은 문의 통계 파일과 같아야 합니다.</p>
+        </section>
+
+        <section id="sec-5">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>받는 사람이 혼자 읽어도 알 수 있게 정리하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(20분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">발표하는 사람이 없으면, 슬라이드에 적힌 글만으로 뜻이 전해져야 합니다. Google 슬라이드에서 아래 다섯 가지를 확인하고 고치세요.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">확인할 것</th><th class="px-5 py-3.5 font-bold">고치는 방법</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">제목만 읽어도 결론을 알 수 있나</td><td class="px-5 py-4 text-slate-700 leading-relaxed">"비용 비교"보다 "3개월 시험은 헬프온이 가장 적게 든다"처럼 바꾸기</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">숫자마다 출처가 있나</td><td class="px-5 py-4 text-slate-700 leading-relaxed">장 아래에 "자료: 문의 통계 2026년 7~12월"처럼 적기</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">한 장에 표와 글이 너무 많지 않나</td><td class="px-5 py-4 text-slate-700 leading-relaxed">자세한 계산식과 표는 맨 뒤 부록 장으로 옮기기</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">발표할 때 말로 하려던 내용이 빠지지 않았나</td><td class="px-5 py-4 text-slate-700 leading-relaxed">말로 설명하려던 한 줄을 장 안에 글로 넣기</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">아직 정하지 않은 것을 정한 것처럼 쓰지 않았나</td><td class="px-5 py-4 text-slate-700 leading-relaxed">"절감", "해결"을 "시험해서 확인"으로 바꾸기</td></tr></tbody></table></div>
+<div class="prompt-editor" data-title="자료를 점검하는 요청 — 같은 채팅"><textarea id="o5d5p5" class="prompt-editor__input" rows="5" placeholder="슬라이드 글을 붙여 넣고, 무엇을 점검해 달라고 할지 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">아래는 본부장이 회의 전에 혼자 읽을 발표 자료의 글이야. 발표하는 사람은 없어.
+장마다 제목만 읽어도 결론을 알 수 있는지, 출처 없는 숫자가 있는지, 말로 설명해야만 알 수 있는 곳이 있는지 점검해줘.
+고칠 곳은 "장 번호", "문제", "고친 문장"으로 표를 만들어줘.
+[여기에 슬라이드의 글을 붙여 넣으세요]</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">다 고쳤으면 <b>파일 → 다운로드 → PDF 문서</b>를 눌러 PDF로 저장합니다. PDF를 열어 표와 글자가 잘리지 않았는지 마지막으로 봅니다.</p>
+        </section>
+
+        <section id="sec-p">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>프롬프트 연습&nbsp;· 근거가 약한 답 고르기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(15분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">본부장이 "챗봇을 들이면 상담원을 몇 명 줄일 수 있어요?"라고 물었습니다. 같은 질문에 AI가 아래처럼 두 가지로 답했습니다. 고객센터 상담원은 여섯 명입니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold"></th><th class="px-5 py-3.5 font-bold">AI의 답</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">답 1</td><td class="px-5 py-4 text-slate-700 leading-relaxed">챗봇을 들이면 문의의 80%를 자동으로 처리할 수 있어 상담원을 여섯 명에서 두 명으로 줄일 수 있습니다. 1년에 약 1억 원을 아낄 수 있습니다.</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">답 2</td><td class="px-5 py-4 text-slate-700 leading-relaxed">지난 6개월 문의 중 배송 조회가 41.8%입니다. 비슷한 회사의 자동 해결률이 35~50%라면 한 달 2,100~3,000건쯤 상담원 손을 덜 수 있습니다. 다만 몇 명을 줄일 수 있는지는 상담원 한 명이 하루에 처리하는 문의 수와 시험 결과를 봐야 알 수 있습니다.</td></tr></tbody></table></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>어느 답이 근거가 약한가요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">답 1입니다. 80%는 다온소프트가 자기 고객사를 스스로 집계한 숫자이고, 1억 원은 계산식도 출처도 없습니다. 상담원 한 명의 인건비도 자료에 없습니다.<span class="block mt-4">답 2는 우리 문의 통계와 범위로 된 숫자를 쓰고, 모르는 것은 모른다고 적었습니다. 본부장에게 보낼 답은 답 2에 가깝게 써야 합니다.</span></div></details></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">이제 답 1을 받은 채팅에 이어서 보낼 요청을 써 보세요. 답 1을 고쳐 달라고 할 때 무엇을 알려 주고 무엇을 하지 말라고 해야 할까요?</p>
+<div class="prompt-editor" data-title="답 1을 고치게 하는 요청"><textarea id="o5d5p6" class="prompt-editor__input" rows="7" placeholder="(상황)&#10;(목적)&#10;(조건)&#10;(결과 형식)"></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4"><b class="text-blue-700">(상황)</b> 방금 답에서 쓴 80%는 업체가 자기 고객사를 스스로 집계한 숫자야. 우리 문의 통계 파일을 첨부했어.
+
+<b class="text-blue-700">(목적)</b> 본부장에게 보낼 답으로 다시 써줘.
+
+<b class="text-blue-700">(조건)</b> 아래 내용을 지켜줘.
+- 업체가 발표한 숫자는 쓰지 마.
+- 자동 해결률은 35~50%처럼 범위로 계산해줘.
+- 인건비처럼 자료에 없는 숫자는 짐작하지 말고 "알아야 할 것"으로 적어줘.
+
+<b class="text-blue-700">(결과 형식)</b> 다섯 문장 안쪽으로, 계산식은 괄호 안에 적어줘.</div></div>
+        </section>
+
+        <section id="sec-mine">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>내 일에 써 보기&nbsp;· 내 업무에 필요한 조사 하나 맡기기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(15분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">요즘 내 일에서 "누가 좀 찾아봐 줬으면" 하는 것을 하나 골라 Deep Research에 맡겨 보세요. 거래처 후보, 다른 회사의 제도, 새로 바뀐 규정처럼 여러 곳을 찾아봐야 하는 일이 잘 맞습니다.</p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>조사할 질문을 쓰고, 계획이 나오면 내 상황에 맞게 한 번 이상 고칩니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>결과가 나오면 숫자 하나를 골라 출처를 직접 열어 봅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>결과가 마음에 들면 <b>Google 문서로 내보내기</b>를 눌러 저장합니다.</span></li></ol>
+<div class="prompt-editor" data-title="내가 맡긴 조사"><textarea id="o5d5p7" class="prompt-editor__input" rows="6" placeholder="(상황)&#10;(목적)&#10;(조건) 찾을 것, 빼도 되는 것&#10;(결과 형식)"></textarea></div>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-2xl text-base text-slate-800 leading-relaxed">회사 이름이나 거래처 이름처럼 밖으로 알려지면 안 되는 내용은 넣지 마세요. "우리 회사" 대신 "직원 50명인 유통 회사"처럼 바꿔 써도 조사 결과는 거의 같습니다.</div>
+        </section>
+
+        <section id="sec-more">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>더 해 보기&nbsp;· 표지 그림과 부록 만들기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(20분)</span></span></h2>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">표지 그림 만들기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">Gemini 채팅에서 그림을 부탁해 발표 자료의 표지에 넣어 보세요. 사진처럼 실제 사람이 나오는 그림보다, 상자와 말풍선처럼 단순한 그림이 자료에 잘 어울립니다.</p>
+<div class="prompt-editor" data-title="표지 그림을 부탁하는 요청 — 새 채팅"><textarea id="o5d5p8" class="prompt-editor__input" rows="4" placeholder="그림의 내용, 색, 넣지 말아야 할 것을 써 보세요."></textarea></div>
+<div class="prompt-example" data-summary="직접 해 본 뒤에 펼치기: 이렇게 쓸 수도 있습니다"><div class="whitespace-pre-line pt-4">회사 보고서 표지에 넣을 단순한 그림을 만들어줘.
+택배 상자와 말풍선, 작은 로봇 아이콘이 있는 평평한 그림이야. 흰 배경에 파란색과 회색만 써줘.
+글자는 넣지 마.</div></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">업체 비교표를 부록으로 붙이기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">2번에서 만든 비교표와 계산식을 슬라이드 맨 뒤에 부록 장으로 붙이세요. 본문 4장에는 결론과 금액만 남기고, "자세한 계산은 부록 1"이라고 적어 두면 궁금한 사람만 찾아 읽을 수 있습니다.</p>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>오늘의 마무리</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">조사 결과에 숫자가 많을수록, 그 숫자를 누가 언제 어디서 쓴 것인지 확인해야 합니다.<span class="block mt-4">오늘 만든 PDF에서 숫자 하나를 골라, 출처를 열어 그 숫자가 정말 적혀 있는지 다시 확인해 보세요.</span></p>
+<div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>집에 가기 전에 정리하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>7번에서 맡긴 조사 결과를 Google 문서로 내보냈는지 확인하기</span></li></ul></div>
+<div class="p-7 bg-blue-50/70 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-3">다음 수업</p><p class="text-base text-slate-800 leading-relaxed">DAY 06에서는 DAY 04의 주문 시트를 다시 열어, 여러 지점의 시트와 영수증 사진을 합쳐 대시보드를 만듭니다.</p></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 08. 프로젝트 하나를 혼자 끝내기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 08. 프로젝트 하나를 혼자 끝내기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 실무활용" data-day="8">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 오피스실무</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 오피스실무</span><span class="day-select__day">DAY 08</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 오피스실무 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>6개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A&nbsp;· 프로젝트</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. 자료를 읽고 확인할 것 정리하기</a><a class="toc-link" href="#sec-2">2. 결과물 두 개 만들기</a><a class="toc-link" href="#sec-3">3. 바뀐 조건에 맞춰 다시 정하기</a><a class="toc-link" href="#sec-4">4. 업체에 보낼 메일 쓰기</a><p class="toc-group">PART B&nbsp;· 마무리</p><a class="toc-link" href="#sec-end">5. 마무리</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 08</span><span>AI 오피스실무</span></p>
+          <h1>프로젝트 하나를 혼자 끝내기</h1>
+          <p class="doc-lead">챗봇 3개월 시험의 결과를 판단하고, 결정 자료와 메일까지 직접 만들어 보세요.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-7 sm:p-9 mb-8"><p class="text-blue-950 font-bold text-2xl leading-relaxed mb-6">오늘은 순서를 알려 주지 않습니다. 어떤 기능을 쓸지부터 직접 정합니다.</p><p class="text-lg text-slate-800 leading-relaxed">DAY 05에 들인 챗봇의 3개월 시험이 끝났습니다. 자료를 읽고, 시트와 결정 자료를 만들고, 중간에 바뀐 조건에 맞춰 다시 정한 뒤, 업체에 메일을 씁니다. 막히면 지난 일차의 페이지를 다시 열어 보면 됩니다.</p></div>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">순서</th><th class="px-5 py-3.5 font-bold">할 일</th><th class="px-5 py-3.5 font-bold">가져가는 것</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">1</td><td class="px-5 py-4 text-slate-700 leading-relaxed">자료 일곱 개를 읽고 확인할 것 정리하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">질문 다섯 개의 답</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">2</td><td class="px-5 py-4 text-slate-700 leading-relaxed">결과물 두 개 만들기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">시트 하나, 본부장에게 보낼 결정 자료 하나</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">3</td><td class="px-5 py-4 text-slate-700 leading-relaxed">바뀐 조건에 맞춰 다시 정하기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">고친 결정 자료</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">4</td><td class="px-5 py-4 text-slate-700 leading-relaxed">업체에 보낼 메일 쓰기</td><td class="px-5 py-4 text-slate-700 leading-relaxed">메일 초안</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8"><b>이렇게 되면 다 한 것입니다.</b></p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li>결정 자료의 첫 줄만 읽어도 본부장이 무엇을 정해야 하는지 알 수 있습니다.</li><li>결정 자료의 숫자마다 어느 자료에서 나왔는지 적혀 있고, 그 숫자는 시트에서 함수로 계산한 것입니다.</li><li>바뀐 조건이 결정 자료에 반영되어 있습니다.</li><li>아직 모르는 것을 아는 것처럼 쓰지 않았습니다.</li></ul>
+<p class="text-base text-slate-700 leading-relaxed mb-8">오늘 요청 칸에는 칸 이름만 있습니다. 칸을 모두 채울 필요는 없고, 필요한 칸만 쓰면 됩니다. 자료에 나온 회사와 사람, 숫자는 모두 가상입니다.</p>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>자료를 읽고 확인할 것 정리하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(40분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">고객경험본부장</p><p class="text-lg leading-relaxed">챗봇 3개월 시험이 끝났죠. 다음 주 회의에서 계속할지, 계속한다면 1년 계약을 어디와 할지 정하려고 합니다.</p><p class="text-lg leading-relaxed mt-4">시험 계획서의 기준대로 판단해 주시고, 그동안 낸 돈도 맞게 냈는지 한번 봐 주세요. 오늘은 2027년 5월 6일입니다.</p></div>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">파일</th><th class="px-5 py-3.5 font-bold">내용</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/trial-plan.txt" download="챗봇_시험계획서.txt" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>챗봇_시험계획서.txt</a></td><td class="px-5 py-4 text-slate-700 leading-relaxed">계속할지 정하는 기준, 1년 예산</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/chatbot-log.csv" download="챗봇_일별기록.csv" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>챗봇_일별기록.csv</a></td><td class="px-5 py-4 text-slate-700 leading-relaxed">헬프온 관리 화면에서 내려받은 2월 4일~5월 3일 일별 기록</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/invoice-02.pdf" download="헬프온_청구서_2월.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>헬프온_청구서_2월.pdf</a><br><a href="files/invoice-03.pdf" download="헬프온_청구서_3월.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>헬프온_청구서_3월.pdf</a><br><a href="files/invoice-04.pdf" download="헬프온_청구서_4월.pdf" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>헬프온_청구서_4월.pdf</a></td><td class="px-5 py-4 text-slate-700 leading-relaxed">헬프온이 보낸 청구서 석 장</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/agent-notes.txt" download="상담원_의견.txt" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>상담원_의견.txt</a></td><td class="px-5 py-4 text-slate-700 leading-relaxed">상담원 여섯 명의 의견</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50"><a href="files/daon-mail.txt" download="다온소프트_견적메일.txt" class="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>다온소프트_견적메일.txt</a></td><td class="px-5 py-4 text-slate-700 leading-relaxed">다온소프트가 다시 보낸 1년 계약 조건</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8"><b>먼저 답해야 할 질문</b></p>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">1</span><span>4월 숫자로 보면, 시험 계획서의 기준 두 가지를 채웠나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">2</span><span>청구서 석 장 가운데 틀린 곳이 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">3</span><span>상담원 의견 가운데 기록과 맞지 않는 것이 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">4</span><span>4월 대화 수로 1년 비용을 계산하면, 두 업체는 각각 얼마이고 예산 안에 드나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-blue-100 text-blue-700 text-sm font-bold flex items-center justify-center">5</span><span>이 자료만으로는 알 수 없는 것은 무엇인가요?</span></li></ol>
+<div class="prompt-editor" data-title="자료를 읽게 하는 요청 — 내가 고른 도구"><textarea id="o5d8p1" class="prompt-editor__input" rows="8" placeholder="(상황)&#10;(목적)&#10;(대상)&#10;(조건)&#10;(결과 형식)&#10;(하지 말 것) 예: 자료에 없는 숫자는 짐작하지 마."></textarea></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>막혔을 때 볼 곳</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">숫자를 세고 더하는 일은 DAY 04처럼 시트에 붙여 넣고 SUMIFS, COUNTIFS로 합니다. 여러 자료를 함께 읽고 근거를 찾을 때는 DAY 03의 Notebook이, 청구서와 견적을 비교할 때는 DAY 05처럼 같은 기준을 정해 주는 요청이 쓸모 있습니다.</div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>다 한 뒤에 확인하기: 1, 2번</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed"><div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold"></th><th class="px-5 py-3.5 font-bold">2월</th><th class="px-5 py-3.5 font-bold">3월</th><th class="px-5 py-3.5 font-bold">4월</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">대화 수</td><td class="px-5 py-4 text-slate-700 leading-relaxed">5,583</td><td class="px-5 py-4 text-slate-700 leading-relaxed">7,800</td><td class="px-5 py-4 text-slate-700 leading-relaxed">7,677</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">상담원 연결 없이 끝남</td><td class="px-5 py-4 text-slate-700 leading-relaxed">2,101 (37.6%)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3,223 (41.3%)</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3,443 (44.8%)</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">고객 만족도</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3.60</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3.72</td><td class="px-5 py-4 text-slate-700 leading-relaxed">3.84</td></tr></tbody></table></div><span class="block">4월에 두 기준(40% 이상, 3.8점 이상)을 모두 채웠습니다. 만족도는 응답 수로 가중 평균하면 3.84, 날마다의 평균을 다시 평균하면 3.85가 나옵니다. 둘 다 기준을 넘습니다.</span><span class="block mt-4">청구서는 3월이 틀렸습니다. 기록은 7,800건인데 8,300건으로 청구되어, 500건 × 220원 = 110,000원(부가세 포함 121,000원)을 더 냈습니다. 2월은 구축비 1,500,000원이 들어 있는 것이 맞습니다.</span></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>다 한 뒤에 확인하기: 3, 4, 5번</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">상담원 3의 "4월 들어 화난 고객이 두 배로 늘었다"는 기록과 다릅니다. 챗봇 불만 접수는 3월 27건, 4월 31건이고, 가장 많았던 달은 2월(46건)입니다.<span class="block mt-4">1년 비용은 4월 대화 7,677건으로 계산하면 헬프온 20,267,280원(7,677 × 220원 × 12개월)으로 예산 20,000,000원을 267,280원 넘습니다. 다온소프트는 19,418,600원(월 1,301,550원 × 12 + 구축비 3,000,000원 + 연동 800,000원)으로 예산 안입니다. 모두 부가세 별도입니다.</span><span class="block mt-4">알 수 없는 것: 다온소프트로 바꿔도 연결 없이 끝나는 비율이 44.8%가 나올지, 세금계산서 시나리오를 고치면 얼마나 나아질지, 대화 수가 앞으로 늘지 줄지.</span></div></details></div>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>결과물 두 개 만들기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(70분)</span></span></h2>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">결과물 ①&nbsp;· 시트</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">본부장이 숫자를 직접 확인할 수 있게 시트 하나를 만듭니다. 탭은 아래 세 개가 있으면 됩니다.</p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li><b>월별 결과</b>: 월마다 대화 수, 연결 없이 끝난 비율, 만족도. 일별 기록에서 함수로 계산합니다.</li><li><b>청구 확인</b>: 청구서의 대화 수와 기록의 대화 수, 차이, 차이 금액.</li><li><b>1년 비용</b>: 두 업체의 1년 비용과 예산 차이. 대화 수 칸을 바꾸면 비용이 다시 계산되게 만듭니다.</li></ul>
+<div class="prompt-editor" data-title="시트를 만들 때 쓴 요청"><textarea id="o5d8p2" class="prompt-editor__input" rows="6" placeholder="(상황)&#10;(목적)&#10;(대상)&#10;(조건)&#10;(결과 형식)&#10;(하지 말 것) 예: 자료에 없는 숫자는 짐작하지 마."></textarea></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>스스로 점검하기</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">대화 수 칸에 8,000을 넣어 보세요. 헬프온은 21,120,000원, 다온소프트는 20,000,000원이 나와야 합니다. 다른 숫자가 나오면 다온소프트의 초과 대화(5,000건을 넘는 대화) 계산과, 처음 한 번 내는 돈을 12번 곱하지 않았는지 보세요.</div></details></div>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">결과물 ②&nbsp;· 본부장에게 보낼 결정 자료</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">모양은 직접 고릅니다. 한 쪽 문서(DAY 03), PDF로 보낼 슬라이드(DAY 05), 숫자를 바꿔 볼 수 있는 Canvas 도구(DAY 02) 가운데 본부장이 읽고 정하기 가장 쉬운 것을 고르세요. 왜 그 모양을 골랐는지 한 줄로 말할 수 있으면 됩니다.</p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-blue-400"><li>첫 줄: 정해 달라는 것 (계속할지, 어느 업체와 1년 계약할지)</li><li>시험 기준과 4월 결과</li><li>두 업체의 1년 비용과 예산</li><li>상담원 의견 가운데 결정에 영향을 주는 것</li><li>아직 모르는 것</li></ul>
+<div class="prompt-editor" data-title="결정 자료를 만들 때 쓴 요청"><textarea id="o5d8p3" class="prompt-editor__input" rows="8" placeholder="(상황)&#10;(목적)&#10;(대상)&#10;(조건)&#10;(결과 형식)&#10;(하지 말 것) 예: 자료에 없는 숫자는 짐작하지 마."></textarea></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>스스로 점검하기</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">첫 줄에 "계속할지"와 "어느 업체와"가 모두 있나요? 헬프온이 예산을 267,280원 넘는다는 것이 적혀 있나요?<span class="block mt-4">상담원 3의 "두 배" 의견을 그대로 근거로 쓰지 않았나요? 4월의 44.8%를 다온소프트에서도 똑같이 나올 숫자처럼 쓰지 않았나요?</span><span class="block mt-4">어느 업체를 권해도 됩니다. 헬프온을 권한다면 예산을 넘는 금액을 어떻게 할지(단가 조정 요청 등), 다온소프트를 권한다면 바꾸면서 생기는 위험(시나리오를 다시 만들고 12개월 계약에 묶임)을 함께 적어야 합니다.</span></div></details></div>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>바뀐 조건에 맞춰 다시 정하기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(25분)</span></span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-sky-300 mb-3">고객경험본부장</p><p class="text-lg leading-relaxed">방금 재무팀에서 연락이 왔어요. 하반기 예산이 줄어서 챗봇 1년 예산은 부가세 별도 17,000,000원까지만 됩니다.</p><p class="text-lg leading-relaxed mt-4">그리고 다온소프트에서, 5월 안에 계약하면 처음 구축비 3,000,000원을 받지 않겠다고 메일이 왔네요. 이걸 반영해서 결정 자료를 다시 보내 주세요.</p></div>
+<div class="prompt-editor" data-title="바뀐 조건을 반영하는 요청"><textarea id="o5d8p4" class="prompt-editor__input" rows="6" placeholder="(상황)&#10;(목적)&#10;(대상)&#10;(조건)&#10;(결과 형식)&#10;(하지 말 것) 예: 자료에 없는 숫자는 짐작하지 마."></textarea></div>
+<div class="space-y-3 mb-8"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer font-semibold text-slate-900 flex items-center justify-between gap-3"><span>다시 계산하면 어떻게 되나요?</span><span class="text-sm font-medium text-blue-700 shrink-0 group-open:hidden">눌러서 확인하기</span><span class="text-sm font-medium text-blue-700 shrink-0 hidden group-open:inline">접기</span></summary><div class="mt-4 text-base text-slate-700 leading-relaxed">다온소프트는 구축비가 빠져 16,418,600원으로 예산 17,000,000원 안에 들어옵니다. 헬프온은 20,267,280원으로 3,267,280원을 넘습니다.<span class="block mt-4">이제는 다온소프트로 바꾸는 쪽이 예산에 맞는 유일한 방법입니다. 다만 4월의 결과는 헬프온에서 나온 숫자이니, "다온소프트로 바꾼 뒤 3개월 동안 같은 기준으로 다시 본다"는 내용을 넣는 것이 좋습니다. 1번에서 만든 시트의 대화 수 칸과 예산 칸만 바꿨다면, 표가 저절로 다시 계산되었을 것입니다.</span></div></details></div>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>업체에 보낼 메일 쓰기 <span class="text-base font-medium text-slate-500 whitespace-nowrap">(10분)</span></span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">헬프온에 3월 청구서가 틀렸다고 알리는 메일을 씁니다. 청구서에는 받은 날부터 14일 안에 이의를 알려 달라고 적혀 있습니다. 3월 청구서는 4월 5일에 나왔으니 기한이 지났습니다. 그래도 보낼지, 보낸다면 무엇을 근거로 쓸지 정해서 써 보세요.</p>
+<div class="prompt-editor" data-title="메일을 쓰는 요청"><textarea id="o5d8p5" class="prompt-editor__input" rows="6" placeholder="(상황)&#10;(목적)&#10;(대상)&#10;(조건)&#10;(결과 형식)&#10;(하지 말 것) 예: 자료에 없는 숫자는 짐작하지 마."></textarea></div>
+<div class="prompt-example" data-summary="다 쓴 뒤에 펼치기: 메일 예시"><div class="whitespace-pre-line pt-4">제목: 3월 청구서(HO-B27-03) 대화 수 확인 요청
+
+안녕하세요, 한결박스 고객경험팀입니다.
+3월 청구서의 대화 수가 8,300건으로 되어 있는데, 헬프온 관리 화면에서 내려받은 3월 일별 기록을 더하면 7,800건입니다. 500건 차이로 110,000원(부가세 포함 121,000원)이 더 청구된 것으로 보입니다.
+이의 기한이 지난 것은 알고 있지만, 관리 화면의 기록과 청구서가 다른 경우라 확인을 부탁드립니다. 일별 기록 파일을 함께 보내 드립니다.
+확인 후 맞다면 다음 청구서에서 빼 주실 수 있는지 5월 13일까지 알려 주시면 감사하겠습니다.</div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">1년 계약 업체를 정하기 전이라도, 이 메일은 따로 보냅니다. 업체를 바꾸게 되더라도 이미 낸 돈은 바로잡아야 합니다.</p>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>마무리</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">8일 동안 쓴 기능을 한곳에 모았습니다. 회사에서 비슷한 일이 생기면 이 표에서 일차를 찾아 그 페이지를 다시 열어 보세요.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">이런 일이 생기면</th><th class="px-5 py-3.5 font-bold">쓸 기능</th><th class="px-5 py-3.5 font-bold">다시 볼 일차</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">엑셀 파일을 새로 만들거나, 긴 목록을 분류해야 할 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">파일 만들기, AI 함수</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 02</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">필요한 작은 도구가 없을 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Canvas</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 02</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">긴 보고서나 규정에서 근거를 찾을 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Gemini Notebook</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 03</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">함수로 정리하고 합계를 내야 할 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">TRIM, XLOOKUP, SUMIFS</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 04</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">여러 곳을 조사해야 할 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Deep Research</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 05</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">여러 시트를 합치고 한눈에 보여 줄 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">피벗 테이블, 드롭다운, 차트</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 06</td></tr><tr class="align-top"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">매주 같은 일을 반복할 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">스킬, 예약, Gmail 모니터링</td><td class="px-5 py-4 text-slate-700 leading-relaxed">DAY 07</td></tr></tbody></table></div>
+<div class="p-6 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-2" aria-hidden="true"></i>집에 가기 전에 정리하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>DAY 07에서 만든 연습용 예약과 Gmail 모니터링이 남아 있다면 끄거나 지우기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-blue-600 mt-1.5" aria-hidden="true"></i><span>오늘 만든 시트와 결정 자료 가운데 다시 쓸 것을 내 드라이브에 저장하기</span></li></ul></div>
+<div class="p-7 bg-blue-50/70 border border-blue-200 rounded-2xl"><p class="text-sm font-bold text-blue-700 mb-3">다음 수업</p><p class="text-base text-slate-800 leading-relaxed">AI 오피스실무 과정은 오늘로 끝납니다. 수업 페이지는 계속 열어 볼 수 있습니다.</p></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

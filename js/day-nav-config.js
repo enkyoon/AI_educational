@@ -62,11 +62,11 @@ window.DAY_NAV = {
     { day: 1, title: "AI와 함께 일하기", href: "../day01v4/index.html" },
     { day: 2, title: "미수금 정리부터 상품 발주까지 AI로 처리하기", href: "../day02v5/index.html" },
     { day: 3, title: "30쪽 보고서를 깊게 읽고 한 쪽 제안서 쓰기", href: "../day03v5/index.html" },
-    { day: 4, title: "Gemini를 내 비서로 쓰기", href: "../day04v4/index.html" },
-    { day: 5, title: "시트로 숫자 정리하고 보여 주기", href: "../day05v4/index.html" },
-    { day: 6, title: "Gemini Notebook으로 내 자료에 묻기", href: "../day06v4/index.html" },
-    { day: 7, title: "조사해서 기획안 만들기", href: "../day07v4/index.html" },
-    { day: 8, title: "내 문제 하나 끝까지 해결하기", href: "../day08v4/index.html" }
+    { day: 4, title: "함수로 주문 기록 시트 키우기", href: "../day04v5/index.html" },
+    { day: 5, title: "조사해서 발표 자료 만들기", href: "../day05v5/index.html" },
+    { day: 6, title: "흩어진 시트와 영수증으로 대시보드 만들기", href: "../day06v5/index.html" },
+    { day: 7, title: "매주 하는 일을 AI에게 맡겨 두기", href: "../day07v5/index.html" },
+    { day: 8, title: "프로젝트 하나를 혼자 끝내기", href: "../day08v5/index.html" }
   ],
   // 내부 이름(data-subject). 화면 이름은 "AI 스마트스튜디오"
   "AI 콘텐츠제작": [
