@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 06. 내 자동화 직접 만들기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 06. 내 자동화 직접 만들기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+  <style>
+    .guide-list { gap: 18px; margin-bottom: 28px; }
+    .guide-list > li, .ok-box, .set-table table { font-size: 1rem; }
+    .guide-list > li { padding-left: 2.4rem; }
+    .guide-step { margin-top: 44px; }
+    .guide-step + .guide-step { padding-top: 40px; }
+    .guide-step + p, .guide-step + h3 { margin-top: 48px; }
+    .guide-step__title { font-size: 1.125rem; margin-bottom: 22px; }
+    .guide-step .doc-figure { margin-bottom: 8px; }
+    .set-table, .wf, .ok-box { margin-bottom: 28px; }
+    .set-table td { line-height: 1.8; overflow-wrap: anywhere; }
+    .ok-box { line-height: 1.75; padding: 18px 22px; }
+    .ok-box pre, .wf { font-size: 0.875rem; }
+  </style>
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 에이전트" data-day="6">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 에이전트</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 에이전트</span><span class="day-select__day">DAY 06</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 에이전트 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>13개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A&nbsp;· 시작 준비</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. 오늘 만드는 방법</a><a class="toc-link" href="#sec-2">2. 시작하기 전에 확인하기</a><p class="toc-group">PART B&nbsp;· 기본 완성선까지 만들기</p><a class="toc-link" href="#sec-3">3. 기획서를 주고 첫 Node 안내받기</a><a class="toc-link" href="#sec-4">4. Node를 하나씩 붙이고 확인하기</a><a class="toc-link" href="#sec-5">5. 막혔을 때 캡처해서 묻기</a><a class="toc-link" href="#sec-6">6. 기본 완성선 확인하기</a><p class="toc-group">PART C&nbsp;· 더하고 시험하기</p><a class="toc-link" href="#sec-7">7. 하나 더하기</a><a class="toc-link" href="#sec-8">8. 시험 입력 세 개로 시험하기</a><a class="toc-link" href="#sec-9">9. 기록 남기고 파일로 내보내기</a><p class="toc-group">PART D&nbsp;· 기획서가 없을 때와 다음 수업 준비</p><a class="toc-link" href="#sec-10">10. 기획서가 없을 때 고르는 시작 프로젝트</a><a class="toc-link" href="#sec-11">11. 다음 수업 준비하기</a><a class="toc-link" href="#sec-end">12. 오늘의 마무리</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1" style="--step-accent:#ea580c; --step-soft:#ffedd5">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 06</span><span>AI 에이전트</span></p>
+          <h1>내 자동화 직접 만들기</h1>
+          <p class="doc-lead">5일차에 쓴 기획서로 내 일에 쓸 자동화를 처음부터 끝까지 만듭니다. ChatGPT에게 기획서를 주고 Node를 하나씩 붙이면서, 막히는 곳은 화면을 캡처해 물어보며 이어 갑니다.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-7 mb-8"><span class="text-sm font-semibold text-orange-700 block mb-3">핵심 목표</span><p class="text-orange-950 font-bold text-lg leading-relaxed">내 기획서의 자동화를 Node 다섯 개 이상으로 끝까지 돌아가게 만들고, 시험 입력 세 개로 확인할 수 있습니다.</p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8"><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-orange-700 mb-3">오늘 쓰는 것</p><p class="text-base text-slate-700 leading-relaxed">5일차에 옮긴 새 n8n 계정, 내 기획서, ChatGPT, 구글 시트와 Gmail. 기획서가 없다면 10번의 시작 프로젝트 가운데 하나를 고르세요.</p></div><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-amber-700 mb-3">오늘 조심할 것</p><p class="text-base text-slate-700 leading-relaxed">시험하는 동안 메일의 받는 사람은 모두 내 주소로 둡니다. 실제 손님이나 거래처의 주소, 회사 자료는 넣지 마세요. 캡처할 때 API 키와 메일 주소는 가립니다.</p></div></div>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘 하는 일</h3>
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5 mb-10"><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">1</span><span>기획서를 ChatGPT에게 주고 Node 하나씩 안내받기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">2</span><span>기본 완성선까지 끝까지 돌아가게 만들기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">3</span><span>AI, 갈래, 정해진 때 켜기 가운데 하나 더하기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">4</span><span>시험 입력 세 개로 시험하고 기록 남기기</span></li></ol>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>오늘 만드는 방법</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">오늘은 따라 할 단계가 페이지에 없습니다. 대신 ChatGPT가 내 기획서를 보고 Node를 하나씩 안내하고, 나는 그대로 붙인 다음 실행해서 결과를 확인합니다. 결과가 기대와 다르면 화면을 캡처해 보여 주고 고칠 곳을 묻습니다. 이 순서를 Node마다 되풀이하면 됩니다.</p>
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5 mb-10"><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">① 안내받기</p><p class="text-base text-slate-700 leading-relaxed">ChatGPT에게 다음 Node 하나만 알려 달라고 합니다.</p></li><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">② 붙이기</p><p class="text-base text-slate-700 leading-relaxed">Node를 붙이고 이름을 바꾼 뒤 칸을 채웁니다.</p></li><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">③ 실행하기</p><p class="text-base text-slate-700 leading-relaxed">Execute step을 누르고 OUTPUT을 봅니다.</p></li><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">④ 확인하고 다음으로</p><p class="text-base text-slate-700 leading-relaxed">기대한 값이면 "다음"을, 아니면 캡처를 보냅니다.</p></li></ol>
+<p class="text-base text-slate-700 leading-relaxed mb-8">Node 여러 개를 한꺼번에 받아서 다 붙인 다음 실행하면, 어디서 틀렸는지 찾기 어렵습니다. 2일차부터 Node 하나를 붙일 때마다 바로 실행해 본 것처럼, 오늘도 하나씩 확인하고 넘어가세요.</p>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>시작하기 전에 확인하기</span></h2>
+<div class="p-6 sm:p-7 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-orange-600 mr-2" aria-hidden="true"></i>준비 확인하기</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>5일차에 옮긴 새 n8n 계정으로 로그인했나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>새 계정에 구글 시트, Gmail, Gemini 연결이 있나요? 왼쪽 메뉴의 Credentials 또는 Overview에서 볼 수 있습니다. 없으면 5일차 13번 STEP 3을 먼저 하세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>기획서 파일을 열어 두었나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>기획서에 적힌 구글 시트의 탭과 첫 줄 제목을 만들어 두었나요? 시험 입력도 시트에 넣어 두면 바로 시작할 수 있습니다.</span></li></ul></div>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-xl flex items-start gap-3"><i class="fa-solid fa-circle-info text-amber-600 mt-1.5" aria-hidden="true"></i><p class="text-base text-slate-700 leading-relaxed">시트의 첫 줄 제목은 영어 소문자로 짧게 쓰는 것이 편합니다. 한글로 써도 되지만, 띄어쓰기가 들어가면 Node에서 값을 찾을 때 헷갈리기 쉽습니다. 기획서에 한글 제목이 있다면 ChatGPT에게 "시트 제목을 영어 소문자로 바꿔줘"라고 먼저 부탁하세요.</p></div>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>기획서를 주고 첫 Node 안내받기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">새 ChatGPT 채팅을 열고 아래 작성 틀에 기획서를 붙여 보냅니다. 5일차의 채팅을 이어서 써도 되지만, 대화가 길어지면 앞의 내용을 잊는 일이 있어서 새 채팅이 더 낫습니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="만들기 시작하기 — 새 채팅, 기획서와 함께"><textarea id="a6n1p1" class="prompt-editor__input">아래 기획서대로 n8n Workflow를 만들려고 해. 나는 n8n을 엿새째 배우는 사람이고, n8n Cloud를 쓰고 있어. 구글 시트, Gmail, Gemini 연결은 이미 만들어 두었어.
+
+■ 진행 방법
+- 한 번에 Node 하나만 알려줘.
+- Node마다 어디에서 무엇을 검색해 고르는지, Node 이름을 무엇으로 바꿀지, 칸마다 무엇을 넣을지 표로 알려줘.
+- 앞 Node의 값을 쓰는 칸은 INPUT에서 어떤 값을 끌어다 놓으면 되는지 알려줘.
+- Execute step을 누르면 OUTPUT에 무엇이 보여야 하는지도 알려줘.
+- 내가 "다음"이라고 하면 다음 Node로 넘어가고, 캡처를 보내면 그것부터 같이 고쳐줘.
+- 기획서의 "기본으로 꼭 만들 것"부터 만들고, 더할 것은 내가 말할 때까지 기다려줘.
+
+■ 기획서
+[5일차에 저장한 기획서를 그대로 붙여 넣기]</textarea></div></div>
+<div class="ok-box"><p>ChatGPT가 첫 번째 Node 하나만 표로 알려 주면 됩니다. 한꺼번에 여러 개를 알려 주면 "첫 번째 Node만 다시 알려줘"라고 하세요.</p></div>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>Node를 하나씩 붙이고 확인하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">Node마다 아래 순서를 지킵니다. 3일차부터 날마다 해 온 순서와 같습니다.</p>
+<div class="guide-step"><h3 class="guide-step__title"><span>Node마다</span>붙이고, 실행하고, 확인하기</h3>
+<ol class="guide-list"><li>ChatGPT가 알려 준 Node를 붙이고 이름부터 바꿉니다. 나중에 값을 찾을 때 이름이 이정표가 됩니다.</li>
+<li>표대로 칸을 채웁니다. 앞 Node의 값은 직접 치지 말고 INPUT에서 끌어다 놓습니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+<li>OUTPUT이 ChatGPT가 말한 모습과 같으면 채팅에 <code class="val">다음</code>이라고 보냅니다.</li>
+<li>다르면 INPUT, 설정, OUTPUT이 모두 보이게 캡처해서 5번의 작성 틀과 함께 보냅니다.</li>
+</ol>
+</div>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">Node 세 개마다 저장하고 메모하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">n8n은 저절로 저장되지만, Node를 세 개쯤 붙일 때마다 오른쪽 위의 저장 표시를 확인하세요. 그리고 기획서 파일 맨 아래에 "어디까지 했고 다음은 무엇인지" 한 줄씩 적어 두세요. 오늘 다 못 만들어도 다음에 이 줄부터 이어서 할 수 있습니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="진행 메모 — 기획서 파일 맨 아래에 이어서 적기"><textarea id="a6n1m1" class="prompt-editor__input">■ 진행 메모
+- 지금까지 붙인 Node: [이름을 순서대로]
+- 마지막으로 확인한 결과: [OUTPUT에 무엇이 보였는지]
+- 다음에 할 일: [다음 Node 이름이나 고칠 곳]</textarea></div></div>
+        </section>
+
+        <section id="sec-5">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>막혔을 때 캡처해서 묻기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">막히는 모습은 대부분 세 가지입니다. 빨간 오류가 날 때, 실행은 되는데 값이 비어 있을 때, 결과가 기대와 다를 때입니다. 어느 경우인지 먼저 정하고, 그 경우에 맞는 정보를 함께 보내면 ChatGPT가 짐작하지 않고 고칠 곳을 짚어 줍니다.</p>
+<div class="tab-card mb-10"><div class="tab-card__tabs" role="tablist"><button type="button" class="tab-card__tab" role="tab" aria-selected="true" aria-controls="a6tab1">빨간 오류가 날 때</button><button type="button" class="tab-card__tab" role="tab" aria-selected="false" aria-controls="a6tab2">값이 비어 있을 때</button><button type="button" class="tab-card__tab" role="tab" aria-selected="false" aria-controls="a6tab3">결과가 기대와 다를 때</button></div><div class="tab-card__body"><div id="a6tab1" class="tab-card__panel" role="tabpanel"><div class="pb-4"><div class="prompt-editor" data-title="오류 물어보기 — 같은 채팅, 캡처와 함께"><textarea id="a6n2p1" class="prompt-editor__input">[Node 이름]에서 Execute step을 눌렀더니 빨간 오류가 났어.
+오류 문장은 [오류 창에 보이는 첫 줄을 그대로]야.
+바로 앞 Node인 [Node 이름]까지는 기대한 값이 나왔어.
+
+붙인 캡처를 보고 원인일 수 있는 것을 가능성이 큰 순서로 두세 개 알려주고, 내가 먼저 확인할 칸부터 알려줘.</textarea></div></div></div><div id="a6tab2" class="tab-card__panel" role="tabpanel" hidden><div class="pb-4"><div class="prompt-editor" data-title="빈 값 물어보기 — 같은 채팅, 캡처와 함께"><textarea id="a6n2p2" class="prompt-editor__input">[Node 이름]은 실행되는데 [칸 이름]이 비어 있어.
+그 칸에는 [어느 Node의 무슨 값]을 끌어다 놓았어.
+그 값을 만든 Node의 OUTPUT에는 값이 [보여 / 안 보여].
+
+붙인 캡처를 보고 값이 왜 비는지, 어디서 다시 끌어와야 하는지 알려줘.</textarea></div></div></div><div id="a6tab3" class="tab-card__panel" role="tabpanel" hidden><div class="pb-4"><div class="prompt-editor" data-title="결과가 다를 때 물어보기 — 같은 채팅, 캡처와 함께"><textarea id="a6n2p3" class="prompt-editor__input">[Node 이름]을 실행했더니 [실제로 나온 결과]가 나왔어.
+나는 [기대한 결과]가 나오기를 바랐어.
+들어간 값은 [INPUT에 보이는 값]이야.
+
+붙인 캡처를 보고 설정의 어느 칸을 어떻게 바꾸면 되는지 한 가지씩 알려줘. 여러 곳을 한꺼번에 바꾸라고 하지는 마.</textarea></div></div></div></div></div>
+<div class="fix-routine mb-8 p-6 sm:p-8 bg-white border-2 border-orange-300 rounded-2xl"><p class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-orange-600 text-white text-sm font-bold rounded-md mb-5"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> 문제 해결 루틴</p><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">① 어디까지 정상인지</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">② 화면 캡처</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">③ 지금 상황 설명</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">④ 원하는 결과 설명</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">⑤ 답을 내 화면과 비교</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">⑥ 한 군데만 고치기</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">⑦ 다시 실행</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">⑧ 결과 확인</span></div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">같은 곳에서 세 번 넘게 고쳐도 안 되면 그 Node를 지우고 다시 붙이는 편이 빠를 때가 많습니다. 그래도 안 되면 손을 들어 강사에게 화면을 보여 주세요.</p>
+        </section>
+
+        <section id="sec-6">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>기본 완성선 확인하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">기획서의 "기본으로 꼭 만들 것"을 다 붙였다면, 더하기 전에 한 번 끝까지 돌려 봅니다. 여기까지 되면 오늘의 기본은 끝난 것입니다.</p>
+<div class="p-6 sm:p-7 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-orange-600 mr-2" aria-hidden="true"></i>기본 완성선</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>Node가 다섯 개 이상이고, 작업판의 Execute 한 번으로 처음부터 끝까지 초록색이 되나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>시트나 메일함을 직접 열었을 때 기대한 결과가 남아 있나요?</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>한 번 더 실행했을 때 같은 메일이 또 가거나 같은 줄이 또 생기지 않나요? 생긴다면 2일차의 상태 칸 방법을 더해야 합니다.</span></li></ul></div>
+        </section>
+
+        <section id="sec-7">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>하나 더하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">기본이 돌아가면 아래에서 내 자동화에 어울리는 것을 하나 골라 더합니다. 기획서의 "시간이 남으면 더할 것"에 있던 것을 골라도 됩니다. 더한 다음에는 6번의 기본 완성선을 다시 확인하세요.</p>
+<div class="tab-card mb-10"><div class="tab-card__tabs" role="tablist"><button type="button" class="tab-card__tab" role="tab" aria-selected="true" aria-controls="a6tab4">AI 넣기</button><button type="button" class="tab-card__tab" role="tab" aria-selected="false" aria-controls="a6tab5">갈래 나누기</button><button type="button" class="tab-card__tab" role="tab" aria-selected="false" aria-controls="a6tab6">정해진 때 켜 두기</button></div><div class="tab-card__body"><div id="a6tab4" class="tab-card__panel" role="tabpanel"><p class="text-base text-slate-700 leading-relaxed mb-6">글을 요약하거나, 종류를 고르거나, 답장을 쓰는 일을 AI에게 맡깁니다. 3일차와 4일차에 쓴 Gemini의 Message a model을 씁니다.</p><div class="pb-4"><div class="prompt-editor" data-title="AI 넣기 부탁 — 같은 채팅에서 이어서"><textarea id="a6n3p1" class="prompt-editor__input">기본은 다 돌아가. 이제 [어느 Node와 어느 Node 사이]에 Gemini Message a model을 넣어서 [AI에게 맡길 일]을 하게 하고 싶어.
+넣을 자리, Prompt, 그 결과를 다음 Node의 어느 칸에 끌어다 놓을지 알려줘.
+Prompt에는 지어내지 말 것과 답의 모양을 꼭 넣어줘.</textarea></div></div></div><div id="a6tab5" class="tab-card__panel" role="tabpanel" hidden><p class="text-base text-slate-700 leading-relaxed mb-6">경우에 따라 다른 일을 하게 합니다. 기준이 숫자나 정해진 낱말이면 If나 Switch만, 글을 읽고 판단해야 하면 AI가 낱말 하나를 고르게 한 뒤 나눕니다.</p><div class="pb-4"><div class="prompt-editor" data-title="갈래 나누기 부탁 — 같은 채팅에서 이어서"><textarea id="a6n3p2" class="prompt-editor__input">기본은 다 돌아가. 이제 [무엇]에 따라 길을 나눠서 [경우마다 할 일]을 하게 하고 싶어.
+If와 Switch 가운데 무엇이 맞는지, 나누는 기준을 어느 값으로 할지, 갈래마다 붙일 Node를 알려줘.
+어디에도 맞지 않는 경우가 갈 길도 정해줘.</textarea></div></div></div><div id="a6tab6" class="tab-card__panel" role="tabpanel" hidden><p class="text-base text-slate-700 leading-relaxed mb-6">버튼으로 시작하던 것을 정해진 시각이나 새 메일로 시작하게 바꾸고 켜 둡니다. 켜기 전에 꼭 두 번 실행해서 같은 일을 또 하지 않는지 확인하세요.</p><div class="pb-4"><div class="prompt-editor" data-title="켜 두기 부탁 — 같은 채팅에서 이어서"><textarea id="a6n3p3" class="prompt-editor__input">기본은 다 돌아가. 이제 맨 앞의 Trigger manually를 [정해진 시각 / 새 메일]로 바꿔서 켜 두고 싶어.
+Trigger를 바꾸면 뒤의 Node에서 다시 끌어다 놓아야 하는 값이 있는지 알려주고, 켜기 전에 시험할 순서도 알려줘.</textarea></div></div></div></div></div>
+        </section>
+
+        <section id="sec-8">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>시험 입력 세 개로 시험하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">기획서에 적어 둔 시험 입력 세 개를 하나씩 넣고 실행합니다. 보통 경우만 잘되는 자동화는 실제로 쓰다 보면 금방 멈춥니다. 정보가 빠진 경우와 예외에서 어떻게 되는지까지 확인해야 마음 놓고 켜 둘 수 있습니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">시험</th><th class="px-5 py-3.5 font-bold">무엇을 확인하나요?</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">보통 경우</td><td class="px-5 py-4 text-slate-700 leading-relaxed">기획한 대로 시트나 메일에 결과가 남나요?</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">정보가 빠진 경우</td><td class="px-5 py-4 text-slate-700 leading-relaxed">메일 주소나 날짜가 빈 줄에서 오류로 멈추나요, 건너뛰나요? AI가 빈 곳을 지어내지는 않나요?</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">예외</td><td class="px-5 py-4 text-slate-700 leading-relaxed">어디에도 맞지 않는 입력이 엉뚱한 갈래로 가지 않나요? 처리할 것이 하나도 없을 때 오류 없이 끝나나요?</td></tr></tbody></table></div>
+<div class="pb-4"><div class="prompt-editor" data-title="시험 결과로 고치기 — 같은 채팅에서 이어서"><textarea id="a6n4p1" class="prompt-editor__input">시험 입력 [몇 번]을 넣었더니 [실제로 일어난 일]이 일어났어.
+기획서의 성공 기준은 [성공 기준]이야.
+이 경우에도 성공 기준대로 되려면 어느 Node를 어떻게 고치면 되는지 하나씩 알려줘.</textarea></div></div>
+        </section>
+
+        <section id="sec-9">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>기록 남기고 파일로 내보내기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">오늘 만든 것을 파일과 글로 남겨 둡니다. 체험 계정이 끝나도 Workflow 파일만 있으면 다른 계정에서 다시 가져올 수 있고, 기록이 있으면 몇 달 뒤에 다시 열어도 무엇을 왜 이렇게 만들었는지 알 수 있습니다.</p>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>Workflow 파일 내려받기</h3>
+<ol class="guide-list"><li>내 Workflow를 열고 오른쪽 위의 <b class="ui">…</b> 메뉴에서 <b class="ui">Download</b>를 누릅니다.</li>
+<li>내려받은 .json 파일을 기획서 파일과 같은 폴더에 옮겨 둡니다.</li>
+</ol>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>기록 쓰기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">아래 작성 틀을 기획서 파일 맨 아래에 붙여 채웁니다. 직접 쓰기 어려우면 오늘 쓴 ChatGPT 채팅에 이 틀을 보내 "오늘 대화를 보고 채워줘"라고 부탁한 뒤, 맞는지 읽어 보고 고치세요.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="만든 기록 — 기획서 파일 맨 아래에 적기"><textarea id="a6n5m1" class="prompt-editor__input">■ 만든 기록
+- 자동화 이름:
+- 한 줄 설명:
+- Node 순서:
+- 기본 완성선: [됨 / 안 됨, 안 됐다면 어디까지]
+- 더한 것:
+- 시험 결과: 보통 경우 [ ], 정보가 빠진 경우 [ ], 예외 [ ]
+- 가장 오래 막혔던 곳과 푼 방법:
+- 다음에 고칠 것:</textarea></div></div>
+</div>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-xl flex items-start gap-3"><i class="fa-solid fa-circle-info text-amber-600 mt-1.5" aria-hidden="true"></i><p class="text-base text-slate-700 leading-relaxed">오늘 기본 완성선까지 가지 못했다면 진행 메모의 "다음에 할 일"부터 이어서 과제로 해 오세요. 다음 수업 앞부분에 이어서 만들 시간을 줄 수도 있으니 강사의 안내를 따르세요.</p></div>
+        </section>
+
+        <section id="sec-10">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>기획서가 없을 때 고르는 시작 프로젝트</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">5일차에 오지 못했거나 기획한 일이 지금 만들기 어렵다면, 아래에서 하나를 골라 내 상황으로 바꿔서 만드세요. 고른 프로젝트의 구조를 3번의 작성 틀에 기획서 대신 붙여 넣으면 됩니다.</p>
+<div class="space-y-4 mb-10"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer text-base font-semibold text-slate-900 leading-relaxed flex items-start justify-between gap-4"><span>① 마감 사흘 전 알림 메일</span><span class="shrink-0 text-sm font-semibold text-orange-700 group-open:hidden">눌러서 확인하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 hidden group-open:inline">접기</span></summary><div class="mt-4 pt-4 border-t border-slate-100 text-base text-slate-700 leading-relaxed"><p class="mb-4">시트에 할 일과 마감일을 적어 두면, 매일 아침 마감이 사흘 안으로 남은 일만 모아 메일로 알려 줍니다.</p><pre class="wf">[ Schedule Trigger 매일 8시 ] → [ Sheets 할일 읽기 ] → [ Filter 마감 3일 이내 · 상태 미완료 ] → [ Sort 마감 빠른 순 ] → [ Aggregate ] → [ Gemini 알림 글 쓰기 ] → [ Gmail 보내기 ]</pre></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer text-base font-semibold text-slate-900 leading-relaxed flex items-start justify-between gap-4"><span>② 문의 메일 분류와 급한 것 알림</span><span class="shrink-0 text-sm font-semibold text-orange-700 group-open:hidden">눌러서 확인하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 hidden group-open:inline">접기</span></summary><div class="mt-4 pt-4 border-t border-slate-100 text-base text-slate-700 leading-relaxed"><p class="mb-4">제목에 [문의]가 붙은 메일을 AI가 종류별로 나눠 시트에 적고, 급한 것만 나에게 알립니다.</p><pre class="wf">[ Gmail Trigger subject:[문의] ] → [ Gemini 종류 · 급함 판단 ] → [ Sheets 기록 ] → [ If 급함 ] ─ true → [ Gmail 나에게 알림 ]
+                                                                  └ false → [ Gmail 기본 안내 초안 ]</pre></div></details><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer text-base font-semibold text-slate-900 leading-relaxed flex items-start justify-between gap-4"><span>③ 모임 회비 안내</span><span class="shrink-0 text-sm font-semibold text-orange-700 group-open:hidden">눌러서 확인하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 hidden group-open:inline">접기</span></summary><div class="mt-4 pt-4 border-t border-slate-100 text-base text-slate-700 leading-relaxed"><p class="mb-4">회비를 아직 안 낸 사람에게만 금액과 계좌를 알려 주고, 보낸 날을 시트에 적습니다. 다시 실행해도 같은 사람에게 또 가지 않습니다.</p><pre class="wf">[ 버튼 ] → [ Sheets 회원 읽기 ] → [ Filter 납부 칸이 비어 있음 · 안내일 비어 있음 ] → [ Edit Fields 안내 글 ] → [ Gmail 보내기 ] → [ Sheets 안내일 적기 ]</pre></div></details></div>
+        </section>
+
+        <section id="sec-11">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>다음 수업 준비하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">7일차와 8일차에는 n8n 대신 요즘 새로 나온 에이전트 앱들에게 일을 맡겨 봅니다. 앱 설치와 가입에 시간이 걸리므로 수업 전에 집에서 해 오세요. 앱 이름과 가입 조건은 2026년 12월 기준이며 바뀔 수 있습니다.</p>
+<div class="p-6 sm:p-7 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-orange-600 mr-2" aria-hidden="true"></i>수업 전에 해 올 것</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>연습용 구글 계정을 하나 새로 만들기. 에이전트에게 메일함과 달력을 통째로 맡겨 보는 실습이라, 평소 쓰는 계정은 쓰지 않습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>휴대폰에 메타의 Muse 앱을 설치하고 가입하기. 컴퓨터에서는 muse.ai에서도 쓸 수 있습니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>휴대폰에 피클 앱을 설치하고 가입하기. 앱 장터에서 이름이 비슷한 다른 앱이 있으니 만든 회사를 확인하세요.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>휴대폰의 Gemini 앱을 최신으로 업데이트하고 연습용 구글 계정으로도 로그인해 두기</span></li></ul></div>
+<div class="mb-8 p-6 bg-amber-50/70 border border-amber-200 rounded-xl flex items-start gap-3"><i class="fa-solid fa-circle-info text-amber-600 mt-1.5" aria-hidden="true"></i><p class="text-base text-slate-700 leading-relaxed">가입할 때 카드나 결제 수단을 등록하라고 하면 수업에서는 건너뛰세요. 수업은 무료로 쓸 수 있는 범위에서만 합니다. 앱마다 나이 제한이 있을 수 있습니다.</p></div>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>오늘의 마무리</span></h2>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘의 핵심</h3>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">1</span><span>ChatGPT에게는 Node를 하나씩만 안내받고, 붙일 때마다 실행해서 확인한 뒤 넘어갑니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">2</span><span>막히면 오류인지, 빈 값인지, 다른 결과인지 먼저 정하고 그에 맞는 정보와 캡처를 함께 보냅니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">3</span><span>보통 경우, 정보가 빠진 경우, 예외까지 시험해야 켜 둘 수 있습니다.</span></li></ol>
+<div class="p-6 sm:p-7 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-orange-600 mr-2" aria-hidden="true"></i>오늘은 여기까지 하면 됩니다</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>기본 완성선까지 만들기, 못 했다면 진행 메모 남기기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>Workflow 파일 내려받고 만든 기록 쓰기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>다음 수업 준비물 확인하기</span></li></ul></div>
+<div class="mb-8 p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">이어지는 수업</p><p class="text-base text-slate-700 leading-relaxed">지금까지는 일하는 순서를 내가 직접 짰습니다. 이어지는 수업에서는 메타의 Muse, 피클, Gemini 같은 에이전트 앱에게 말로 일을 맡깁니다. 쇼핑 비교, 사진 속 정보 정리, 메일과 달력 정리를 여러 앱에 나눠 맡겨 보고, 어디까지 맡기고 어디서 멈추게 할지 정해 봅니다.</p></div>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

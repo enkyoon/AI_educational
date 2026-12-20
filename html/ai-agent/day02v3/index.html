@@ -457,7 +457,7 @@ Node 순서는 시작, 수강생, 시트에 적기, 준비물 메일이야.
         <section id="sec-13">
           <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>혼자 만들기 · 치과 예약 안내</span></h2>
 <div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">상황</p><p class="text-base leading-relaxed">동네 치과에서 내일 예약한 환자에게 안내 메일을 보내려고 합니다. 아직 안내를 받지 않은 환자에게만 보내고, 보낸 다음에는 표에 표시해 둬야 합니다. 치료에 따라 미리 알려 줄 내용도 다릅니다.</p></div>
-<p class="text-base text-slate-700 leading-relaxed mb-8">1일차에 지시문을 썼던 그 치과입니다. 이번에는 ChatGPT에게 Node의 순서를 설계하게 하고, 만드는 일은 내가 직접 합니다. 앞으로 내 일에 쓸 자동화를 만들 때도 이렇게 하면 됩니다.</p>
+<p class="text-base text-slate-700 leading-relaxed mb-8">1일차에 지시문을 썼던 그 치과입니다. 이번에는 ChatGPT에게 Node의 순서를 설계하게 하고, 만드는 일은 내가 직접 합니다. 메일 본문을 Edit Fields에서 먼저 만들어 Node 다섯 개로 완성합니다. 앞으로 내 일에 쓸 자동화를 만들 때도 이렇게 하면 됩니다.</p>
 <div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>예약 표 준비하기</h3>
 <ol class="guide-list"><li><code class="val">DAY02_신발가게</code> 시트에 새 탭을 만들고 이름을 <code class="val">치과예약</code>으로 바꿉니다.</li>
 <li>A1 칸에 아래 내용을 붙여 넣고, email 칸을 모두 내 메일 주소로 채웁니다.</li>
@@ -484,7 +484,7 @@ R4	임수아		오후 4시	충치 치료	마취를 하므로 식사를 하고 와
 [줄을 찾을 때 쓸 칸]
 
 ■ 보여줄 것
-시작은 버튼을 눌러서 하고, Google Sheets와 Gmail Node만 써줘. Node의 순서와 이름, Node마다 채울 칸과 값을 표로 보여줘.
+시작은 버튼을 눌러서 하고, Google Sheets, Edit Fields, Gmail Node만 써줘. 메일 본문은 Gmail 앞의 Edit Fields에서 먼저 만들어줘. Node의 순서와 이름, Node마다 채울 칸과 값을 표로 보여줘.
 확실하지 않은 것은 짐작하지 말고 나에게 물어봐줘.</textarea></div></div>
 <div class="prompt-example" data-summary="다 써 본 뒤에 펼치기: 도서관 책 반납 안내로 쓴 예">n8n으로 만들 자동화를 설계해줘. 나는 n8n을 배우기 시작한 사람이야.
 
@@ -500,7 +500,7 @@ status가 연체일 때만 처리해야 해.
 줄을 찾을 때는 이름이 아니라 no를 써줘.
 
 ■ 보여줄 것
-시작은 버튼을 눌러서 하고, Google Sheets와 Gmail Node만 써줘. Node의 순서와 이름, Node마다 채울 칸과 값을 표로 보여줘.
+시작은 버튼을 눌러서 하고, Google Sheets, Edit Fields, Gmail Node만 써줘. 메일 본문은 Gmail 앞의 Edit Fields에서 먼저 만들어줘. Node의 순서와 이름, Node마다 채울 칸과 값을 표로 보여줘.
 확실하지 않은 것은 짐작하지 말고 나에게 물어봐줘.</div>
 </div>
 <div class="guide-step"><h3 class="guide-step__title"><span>STEP 3</span>설계를 읽어 보고 만들기</h3>
@@ -509,7 +509,7 @@ status가 연체일 때만 처리해야 해.
 <li>설계를 보면서 Node를 하나씩 붙입니다. 하나 붙일 때마다 <b class="ui">Execute step</b>으로 값을 확인합니다.</li>
 <li>다 만들었으면 <b class="ui">Execute</b>를 한 번 더 눌러 메일이 또 가지 않는지 시험합니다.</li>
 </ol>
-<div class="prompt-example" data-summary="막히면 펼치기: 순서 보기"><ul class="space-y-3 list-disc pl-5 marker:text-orange-400 text-base text-slate-700 leading-relaxed"><li>시작 다음에 치과예약 탭에서 status가 안내전인 줄을 읽어 옵니다.</li><li>읽어 온 줄마다 이름, 시간, 치료, 미리 알려 줄 내용을 넣어 메일을 보냅니다.</li><li>no가 같은 줄을 찾아 status를 안내완료로 바꿉니다.</li><li>Node의 종류와 순서는 10번에서 만든 것과 같습니다. 시트의 탭과 넣는 값만 다릅니다.</li></ul></div>
+<div class="prompt-example" data-summary="막히면 펼치기: 순서 보기"><ul class="space-y-3 list-disc pl-5 marker:text-orange-400 text-base text-slate-700 leading-relaxed"><li>시작 다음에 치과예약 탭에서 status가 안내전인 줄을 읽어 옵니다.</li><li>Edit Fields로 이름, 시간, 치료, 미리 알려 줄 내용을 넣은 안내문을 줄마다 만듭니다. Node 이름은 안내문 만들기로 바꿉니다.</li><li>만든 안내문을 본문에 넣어 메일을 보냅니다.</li><li>no가 같은 줄을 찾아 status를 안내완료로 바꿉니다.</li><li>모두 Node 다섯 개입니다. 10번의 순서에서 Gmail 앞에 Edit Fields가 하나 더 들어갑니다.</li></ul></div>
 <div class="ok-box"><p>윤지호, 강다은, 임수아 세 명의 메일이 오고, 네 줄 모두 '안내완료'가 되면 됩니다. 다시 실행했을 때 새 메일이 오지 않아야 합니다.</p></div>
 </div>
         </section>

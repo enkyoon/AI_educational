@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 04. AI가 판단해서 길을 나누는 자동화</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 04. AI가 판단해서 길을 나누는 자동화" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+  <style>
+    .guide-list { gap: 18px; margin-bottom: 28px; }
+    .guide-list > li, .ok-box, .set-table table { font-size: 1rem; }
+    .guide-list > li { padding-left: 2.4rem; }
+    .guide-step { margin-top: 44px; }
+    .guide-step + .guide-step { padding-top: 40px; }
+    .guide-step + p, .guide-step + h3 { margin-top: 48px; }
+    .guide-step__title { font-size: 1.125rem; margin-bottom: 22px; }
+    .guide-step .doc-figure { margin-bottom: 8px; }
+    .set-table, .wf, .ok-box { margin-bottom: 28px; }
+    .set-table td { line-height: 1.8; overflow-wrap: anywhere; }
+    .ok-box { line-height: 1.75; padding: 18px 22px; }
+    .ok-box pre, .wf { font-size: 0.875rem; }
+  </style>
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 에이전트" data-day="4">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 에이전트</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 에이전트</span><span class="day-select__day">DAY 04</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 에이전트 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>14개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A&nbsp;· 길 나누기</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. 길이 하나뿐이면 생기는 일</a><a class="toc-link" href="#sec-2">2. If로 큰 주문에만 사은품 안내 보내기</a><a class="toc-link" href="#sec-3">3. Switch로 여러 갈래 나누기</a><p class="toc-group">PART B&nbsp;· AI의 판단으로 길 나누기</p><a class="toc-link" href="#sec-4">4. AI의 답을 갈림길에 쓰려면</a><p class="toc-group">PART C&nbsp;· 종합 실습 · 신발 가게 문의 자동 처리</p><a class="toc-link" href="#sec-5">5. 종합 실습 준비하기</a><a class="toc-link" href="#sec-6">6. 문의를 가져와 종류를 판단하고 기록하기</a><a class="toc-link" href="#sec-7">7. 종류마다 길 나누기</a><a class="toc-link" href="#sec-8">8. 재고 문의에 답장 초안 쓰기</a><a class="toc-link" href="#sec-9">9. 나머지 갈래 채우고 처음부터 끝까지 실행하기</a><p class="toc-group">PART D&nbsp;· 혼자 만들어 보기</p><a class="toc-link" href="#sec-10">10. 응용 문제 · 후기 메일 나눠서 처리하기</a><a class="toc-link" href="#sec-11">11. 막혔을 때 찾는 곳</a><a class="toc-link" href="#sec-more">12. 더 해 보기</a><a class="toc-link" href="#sec-end">13. 오늘의 마무리</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1" style="--step-accent:#ea580c; --step-soft:#ffedd5">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 04</span><span>AI 에이전트</span></p>
+          <h1>AI가 판단해서 길을 나누는 자동화</h1>
+          <p class="doc-lead">손님 문의는 종류마다 해야 할 일이 다릅니다. 오늘은 조건에 따라 길을 나누는 방법을 익힌 다음, AI가 문의를 읽고 종류를 판단해 재고를 찾아 답장을 쓰거나 담당자에게 알리는 자동화를 Node 열한 개로 만듭니다.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-7 mb-8"><span class="text-sm font-semibold text-orange-700 block mb-3">핵심 목표</span><p class="text-orange-950 font-bold text-lg leading-relaxed">AI의 판단으로 길을 나누고, 길마다 다른 일을 하는 Node 열 개 이상의 자동화를 만들 수 있습니다.</p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8"><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-orange-700 mb-3">오늘 쓰는 것</p><p class="text-base text-slate-700 leading-relaxed">n8n, 구글 시트, Gmail, 3일차에 만든 Gemini 연결, ChatGPT. Gemini 연결이 없다면 3일차 4번을 먼저 따라 하세요.</p></div><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-amber-700 mb-3">오늘 조심할 것</p><p class="text-base text-slate-700 leading-relaxed">손님에게 가는 답장은 보내지 않고 임시보관함에만 넣습니다. AI가 쓴 답장은 사람이 읽고 보내야 합니다. 시험 메일은 모두 내 주소로 보냅니다.</p></div></div>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘 하는 일</h3>
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5 mb-10"><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">1</span><span>If로 두 갈래, Switch로 여러 갈래 나누기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">2</span><span>AI의 답을 한 낱말로 받아 길 나누기에 쓰기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">3</span><span>신발 가게 문의 자동 처리를 Node 열한 개로 만들기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">4</span><span>응용 문제: 후기 메일을 좋은 후기와 아쉬운 후기로 나눠 처리하기</span></li></ol>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>길이 하나뿐이면 생기는 일</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">3일차의 주문 메일 자동화는 어떤 메일이 와도 똑같이 정리해서 시트에 적었습니다. 그런데 신발 가게의 문의는 종류마다 할 일이 다릅니다. 재고를 묻는 손님에게는 창고를 찾아보고 답해야 하고, 망가진 신발을 받은 손님의 일은 담당자가 직접 봐야 하고, 영업시간을 묻는 손님에게는 정해진 안내를 보내면 됩니다.</p>
+<p class="text-base text-slate-700 leading-relaxed mb-8">이렇게 경우에 따라 할 일이 달라질 때는 갈림길을 만듭니다. 갈림길에서 어느 쪽으로 갈지 정하는 기준은 시트에 적힌 숫자일 수도 있고, AI가 글을 읽고 내린 판단일 수도 있습니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">Node</th><th class="px-5 py-3.5 font-bold">하는 일</th><th class="px-5 py-3.5 font-bold">예</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">If</td><td class="px-5 py-4 text-slate-700 leading-relaxed">조건이 맞으면 true, 아니면 false 두 갈래로 나눕니다.</td><td class="px-5 py-4 text-slate-700 leading-relaxed">주문 금액이 10만 원 이상인가?</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">Switch</td><td class="px-5 py-4 text-slate-700 leading-relaxed">값에 따라 세 갈래 이상으로 나눕니다. 어디에도 맞지 않는 것을 보낼 갈래도 만들 수 있습니다.</td><td class="px-5 py-4 text-slate-700 leading-relaxed">문의 종류가 배송, 교환, 환불 가운데 무엇인가?</td></tr></tbody></table></div>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>If로 큰 주문에만 사은품 안내 보내기</span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">상황</p><p class="text-base leading-relaxed">이번 달에는 10만 원 이상 주문한 손님에게 양말 선물을 함께 보냅니다. 큰 주문을 한 손님에게는 사은품 안내 메일을, 나머지 손님에게는 감사 메일을 보내려고 합니다.</p></div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>주문 표 준비하고 읽어 오기</h3>
+<ol class="guide-list"><li>새 시트를 만들어 이름을 <code class="val">DAY04_실습</code>으로, 탭 이름을 <code class="val">주문</code>으로 바꿉니다.</li>
+<li>A1 칸에 아래 자료를 붙여 넣고, email 칸을 모두 내 메일 주소로 채웁니다.</li>
+<li>n8n에서 새 Workflow <code class="val">DAY04_사은품</code>을 만들고 <b class="ui">Trigger manually</b>를 놓습니다.</li>
+<li><b class="ui">Google Sheets</b>의 <b class="ui">Get row(s) in sheet</b>를 붙여 <code class="val">주문</code> 탭을 고르고, 이름을 <code class="val">주문 읽기</code>로 바꾼 뒤 실행합니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="수업용 가상 자료 — 주문 탭의 A1 칸에 붙여 넣기" data-fixed="그대로 복사하기"><textarea id="a4n1h1" class="prompt-editor__input">no	name	email	item	amount
+O1	김서현		하늘 운동화 흰색 1켤레	59000
+O2	햇살초등학교		하늘 운동화 흰색 6켤레	354000
+O3	이도윤		바람 운동화 검정 1켤레	72000
+O4	푸른산악회		바람 운동화 검정 2켤레	144000
+O5	한소미		구름 단화 검정 1켤레	48000</textarea></div></div>
+<div class="ok-box"><p>OUTPUT에 5 items가 보이면 됩니다.</p></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>금액으로 길 나누기</h3>
+<ol class="guide-list"><li><b class="ui">주문 읽기</b> 오른쪽에 <code class="val">if</code>를 검색해 <b class="ui">If</b>를 붙입니다.</li>
+<li>왼쪽 값 칸에 INPUT의 <b class="ui">amount</b>를 끌어다 놓습니다.</li>
+<li>가운데 비교 칸을 눌러 <b class="ui">Number</b>의 <b class="ui">is greater than or equal to</b>를 고릅니다.</li>
+<li>오른쪽 값 칸에 <code class="val">100000</code>을 씁니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다. <figure class="doc-figure mt-3"><a href="../../../img/ai-agent/n8n/if-number.png" class="doc-figure__zoom" aria-label="크게 보기: If의 조건 칸과 Number 비교 목록"><img src="../../../img/ai-agent/n8n/if-number.png" alt="If의 조건 칸과 Number 비교 목록" width="710" height="480" loading="lazy"><span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span></a><figcaption>그림 속 값은 다른 예시입니다. 비교 목록에서 Number를 고르는 자리만 보세요.</figcaption></figure></li>
+</ol>
+<div class="ok-box"><p>OUTPUT의 true 쪽에 햇살초등학교와 푸른산악회 두 건, false 쪽에 세 건이 보이면 됩니다.</p></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 3</span>갈래마다 다른 메일 보내기</h3>
+<ol class="guide-list"><li>If 오른쪽의 <b class="ui">true</b> 옆 <b class="ui">+</b>를 눌러 Gmail의 <b class="ui">Send a message</b>를 붙이고, 이름을 <code class="val">사은품 안내</code>로 바꿉니다.</li>
+<li>To에 email, Subject에 <code class="val">[한걸음] 양말 선물을 함께 보내 드립니다</code>를 쓰고, Message에는 name과 item을 넣어 사은품 안내 문장을 직접 씁니다.</li>
+<li><b class="ui">false</b> 옆 <b class="ui">+</b>에도 Send a message를 붙여 이름을 <code class="val">감사 메일</code>로 바꾸고, 같은 방법으로 감사 문장을 씁니다.</li>
+<li>두 Node 모두 Add option에서 Append n8n Attribution을 끄고, 작업판의 <b class="ui">Execute</b>를 누릅니다.</li>
+</ol>
+<pre class="wf">[ 시작 ] → [ 주문 읽기 ] → [ If ] ─ true  → [ 사은품 안내 ]
+                               └ false → [ 감사 메일 ]</pre>
+<div class="ok-box"><p>메일함에 사은품 안내 두 통과 감사 메일 세 통이 오면 됩니다.</p></div>
+</div>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>Switch로 여러 갈래 나누기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">갈래가 셋 이상이면 If를 여러 번 잇는 것보다 Switch 하나가 보기 쉽습니다. 이번에는 종류가 이미 적힌 문의 표를 읽어서, 종류마다 다른 출구로 나가는지만 확인합니다.</p>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>문의 표 읽어 오기</h3>
+<ol class="guide-list"><li><code class="val">DAY04_실습</code>에 <code class="val">문의종류</code> 탭을 만들고 아래 자료를 붙여 넣습니다.</li>
+<li>새 Workflow <code class="val">DAY04_갈래연습</code>을 만들고 Trigger manually와 <b class="ui">Get row(s) in sheet</b>(문의종류 탭)를 붙여 실행합니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="수업용 가상 자료 — 문의종류 탭의 A1 칸에 붙여 넣기" data-fixed="그대로 복사하기"><textarea id="a4n1h2" class="prompt-editor__input">no	name	type	request
+Q1	김서현	배송	지난주에 주문한 신발이 아직도 안 왔어요.
+Q2	이도윤	교환	조금 작네요. 275로 바꾸고 싶어요.
+Q3	정민재	환불	두 번 신었는데 밑창이 떨어졌어요.
+Q4	오지훈	배송	제 운동화는 언제 오나요?
+Q5	한소미	기타	이 단화, 세탁기에 돌려도 되나요?</textarea></div></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>종류마다 출구 만들기</h3>
+<ol class="guide-list"><li>Get row(s) 오른쪽에 <code class="val">switch</code>를 검색해 <b class="ui">Switch</b>를 붙입니다. Mode는 <b class="ui">Rules</b> 그대로 둡니다.</li>
+<li><b class="ui">Routing Rule 1</b>의 왼쪽 값 칸에 INPUT의 <b class="ui">type</b>을 놓고, 비교는 <b class="ui">String</b>의 <b class="ui">is equal to</b>, 오른쪽 값은 <code class="val">배송</code>으로 씁니다.</li>
+<li>규칙 아래의 <b class="ui">Rename Output</b>을 켜고 출구 이름을 <code class="val">배송</code>으로 씁니다.</li>
+<li><b class="ui">Add Routing Rule</b>을 두 번 눌러 <code class="val">교환</code>, <code class="val">환불</code> 규칙과 출구를 같은 방법으로 만듭니다.</li>
+<li><b class="ui">Add option</b>에서 <b class="ui">Fallback Output</b>을 고르고 <b class="ui">Extra Output</b>으로 바꿉니다. 세 규칙에 맞지 않는 문의가 나갈 출구입니다. <figure class="doc-figure n8n-shot--narrow mt-3"><a href="../../../img/ai-agent/n8n/switch-node.png" class="doc-figure__zoom" aria-label="크게 보기: Switch 설정 화면의 Routing Rule, Add Routing Rule, Add option"><img src="../../../img/ai-agent/n8n/switch-node.png" alt="Switch 설정 화면의 Routing Rule, Add Routing Rule, Add option" width="422" height="480" loading="lazy"><span class="doc-figure__hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> 크게 보기</span></a><figcaption>① Routing Rule 1 ② Add Routing Rule ③ Add option</figcaption></figure></li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<div class="ok-box"><p>OUTPUT에 출구 네 개가 보이고, 배송 2건, 교환 1건, 환불 1건, Fallback 1건으로 나뉘면 됩니다. 출구 뒤에는 아직 아무 Node도 없어도 됩니다.</p></div>
+</div>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>AI의 답을 갈림길에 쓰려면</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">3번의 문의 표에는 종류가 이미 적혀 있었습니다. 실제 메일에는 종류가 적혀 있지 않으므로, 메일을 읽고 종류를 정하는 일을 AI에게 맡깁니다. 그런데 AI가 "이 문의는 재고에 관한 것으로 보입니다"처럼 길게 답하면 Switch는 그 문장이 '재고'와 같은지 비교할 수 없습니다.</p>
+<p class="text-base text-slate-700 leading-relaxed mb-8">그래서 갈림길에 쓸 AI에게는 고를 수 있는 낱말을 정해 주고, 그 낱말 하나만 쓰게 합니다. AI의 답 앞뒤에 빈칸이나 줄바꿈이 붙을 때가 있으므로, Switch에서는 값 끝에 <code class="val">.trim()</code>을 붙여 빈칸을 지우고 비교합니다.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"><div class="p-6 bg-rose-50 border border-rose-200 rounded-xl"><p class="text-sm font-bold text-rose-700 mb-3">갈림길에 쓰기 어려운 답</p><p class="text-base text-slate-700 leading-relaxed">손님께서 구름 단화 240 크기가 다시 들어오는지 물어보셨으므로 재고 문의로 분류할 수 있습니다.</p></div><div class="p-6 bg-emerald-50 border border-emerald-200 rounded-xl"><p class="text-sm font-bold text-emerald-700 mb-3">갈림길에 쓰기 좋은 답</p><p class="text-base text-slate-700 leading-relaxed">재고</p></div></div>
+<div class="pb-4"><div class="prompt-editor" data-title="종류 판단 Prompt — 5번 실습에서 그대로 씀" data-fixed="그대로 복사하기"><textarea id="a4n2p0" class="prompt-editor__input">아래 손님 메일을 읽고 종류를 하나만 골라줘.
+재고 / 교환환불 / 기타
+- 재고: 상품이나 크기가 있는지, 다시 들어오는지 묻는 메일
+- 교환환불: 크기 바꾸기, 망가진 신발, 환불을 원하는 메일
+- 기타: 그 밖의 모든 메일
+고른 낱말 하나만 쓰고, 설명이나 문장부호는 붙이지 마.
+
+메일:</textarea></div></div>
+        </section>
+
+        <section id="sec-5">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>종합 실습 준비하기</span></h2>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">상황</p><p class="text-base leading-relaxed">'한걸음'의 메일함에 제목이 [문의]로 시작하는 손님 메일이 쌓입니다. 재고를 묻는 메일에는 창고 표를 찾아보고 답장 초안을 쓰고, 교환이나 환불 메일은 담당자에게 바로 알리고, 나머지 메일에는 기본 안내 초안을 써 두려고 합니다. 처리한 문의는 모두 시트에 기록합니다.</p></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">6번부터 9번까지 Node 열한 개를 붙여 아래 Workflow를 완성합니다. 네 번 나눠 만들고, 나눈 곳마다 확인 지점이 있습니다. 확인 지점에서 결과가 같으면 다음으로 넘어가고, 다르면 그 자리에서 고친 뒤 넘어가세요.</p>
+<figure class="mb-8 p-6 bg-white border border-slate-200 rounded-2xl"><svg viewBox="0 0 800 300" class="w-full" role="img" aria-label="문의 가져오기에서 종류 판단, 기록, Switch를 거쳐 재고, 교환환불, 기타 세 갈래로 나뉘는 Workflow 그림"><g font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle"><g fill="#f8fafc" stroke="#94a3b8" stroke-width="2"><rect x="10" y="125" width="80" height="50" rx="10"/><rect x="110" y="125" width="90" height="50" rx="10"/><rect x="220" y="125" width="90" height="50" rx="10"/><rect x="330" y="125" width="80" height="50" rx="10"/><rect x="430" y="125" width="70" height="50" rx="10"/></g><g fill="#ffedd5" stroke="#ea580c" stroke-width="2"><rect x="540" y="20" width="56" height="50" rx="10"/><rect x="606" y="20" width="56" height="50" rx="10"/><rect x="672" y="20" width="56" height="50" rx="10"/><rect x="738" y="20" width="56" height="50" rx="10"/></g><g fill="#f8fafc" stroke="#94a3b8" stroke-width="2"><rect x="540" y="125" width="254" height="50" rx="10"/><rect x="540" y="230" width="254" height="50" rx="10"/></g><text x="50" y="155">시작</text><text x="155" y="148">문의</text><text x="155" y="166">가져오기</text><text x="265" y="148">종류</text><text x="265" y="166">판단 AI</text><text x="370" y="155">기록</text><text x="465" y="155">Switch</text><text x="568" y="49" font-size="13">상품 AI</text><text x="634" y="49" font-size="13">재고 찾기</text><text x="700" y="49" font-size="13">답장 AI</text><text x="766" y="49" font-size="13">초안</text><text x="667" y="155">교환환불 · 담당자 알림 메일</text><text x="667" y="260">기타 · 기본 안내 초안</text></g><g fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"><path d="M90 150h20M200 150h20M310 150h20M410 150h20"/><path d="M500 150h40M500 150c20 0 20-105 40-105M500 150c20 0 20 105 40 105"/><path d="M596 45h10M662 45h10M728 45h10"/></g></svg><figcaption class="text-base text-slate-600 leading-relaxed mt-4">주황색 칸이 재고 문의 갈래입니다. AI는 종류 판단, 상품 찾기, 답장 쓰기에서 세 번 일합니다.</figcaption></figure>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>창고 표와 기록 표 만들기</h3>
+<ol class="guide-list"><li><code class="val">DAY04_실습</code>에 <code class="val">재고</code> 탭을 만들고 아래 자료를 붙여 넣습니다.</li>
+<li><code class="val">문의기록</code> 탭을 하나 더 만들고 A1 칸에 제목 줄을 붙여 넣습니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="수업용 가상 자료 — 재고 탭의 A1 칸에 붙여 넣기" data-fixed="그대로 복사하기"><textarea id="a4n3h1" class="prompt-editor__input">product	sizes	price
+하늘 운동화 흰색	240 한 켤레, 250 네 켤레, 260 두 켤레, 270 없음	59000
+바람 운동화 검정	270 없음, 275 세 켤레, 280 두 켤레	72000
+구름 단화 남색	235 네 켤레, 240 없음, 245 두 켤레	48000
+구름 단화 검정	240 세 켤레, 245 한 켤레	48000
+들꽃 샌들 베이지	240 두 켤레, 250 없음	39000</textarea></div></div>
+<div class="pb-4"><div class="prompt-editor" data-title="첫 줄 제목 — 문의기록 탭의 A1 칸에 붙여 넣기" data-fixed="그대로 복사하기"><textarea id="a4n3h2" class="prompt-editor__input">from	subject	type	snippet</textarea></div></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>시험 메일 세 통 보내기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">Gmail의 편지쓰기로 내 주소에 아래 세 통을 한 통씩 보냅니다. 세 통이 서로 다른 갈래로 가야 합니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="수업용 가상 자료 — 내 주소로 보낼 시험 메일 세 통" data-fixed="그대로 복사하기"><textarea id="a4n3m1" class="prompt-editor__input">① 제목: [문의] 구름 단화 남색 240 있나요?
+   본문: 구름 단화 남색을 240으로 사고 싶은데 지금 살 수 있나요? 없으면 다시 들어오는지도 알려 주세요.
+
+② 제목: [문의] 샌들 버클이 부러져서 왔어요
+   본문: 어제 받은 들꽃 샌들 왼쪽 버클이 부러져 있어요. 사진 찍어 두었습니다. 새것으로 바꿔 주세요.
+
+③ 제목: [문의] 매장에서 직접 신어 볼 수 있나요?
+   본문: 온라인으로만 파시는지 궁금합니다. 매장이 있으면 위치와 영업시간을 알려 주세요.</textarea></div></div>
+</div>
+        </section>
+
+        <section id="sec-6">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>문의를 가져와 종류를 판단하고 기록하기</span></h2>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>[문의] 메일 가져오기</h3>
+<ol class="guide-list"><li>새 Workflow <code class="val">DAY04_문의처리</code>를 만들고 <b class="ui">Trigger manually</b>를 놓습니다.</li>
+<li>Gmail의 <b class="ui">Get many messages</b>를 붙이고 이름을 <code class="val">문의 가져오기</code>로 바꿉니다.</li>
+<li>아래 표대로 채우고 <b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<div class="set-table"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody><tr><td>Return All</td><td>끈 그대로</td></tr><tr><td>Limit</td><td><code class="val">10</code></td></tr><tr><td>Simplify</td><td>켠 그대로</td></tr><tr><td>Filters → Search</td><td><code class="val">subject:[문의] newer_than:1d</code></td></tr></tbody></table></div>
+<div class="ok-box"><p>OUTPUT에 3 items가 보이고, 메일마다 From, Subject, snippet이 있으면 됩니다. newer_than:1d는 하루 안에 온 메일만 가져오라는 뜻입니다.</p></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>AI가 종류 판단하기</h3>
+<ol class="guide-list"><li><b class="ui">Google Gemini</b>의 <b class="ui">Message a model</b>을 붙이고 이름을 <code class="val">종류 판단</code>으로 바꿉니다. Credential과 Model은 3일차와 같게 고릅니다.</li>
+<li>Prompt 칸에 4번의 종류 판단 Prompt를 붙여 넣고, 맨 아래 "메일:" 뒤에 INPUT의 <b class="ui">snippet</b>을 놓습니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<div class="ok-box"><p>세 메일의 답이 차례로 재고, 교환환불, 기타로 나오면 됩니다. 다르게 나오면 Prompt의 설명 줄을 고쳐서 다시 실행하세요.</p></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 3</span>문의기록 탭에 적기</h3>
+<ol class="guide-list"><li><b class="ui">Append row in sheet</b>를 붙여 이름을 <code class="val">기록</code>으로 바꾸고, <code class="val">문의기록</code> 탭을 고릅니다.</li>
+<li>from, subject, snippet은 INPUT에서 <b class="ui">문의 가져오기</b>를 펼쳐 가져오고, type에는 <b class="ui">종류 판단</b>의 답을 놓은 뒤 <code class="val">}}</code> 바로 앞에 <code class="val">.trim()</code>을 붙입니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<pre class="wf">[ 시작 ] → [ 문의 가져오기 ] → [ 종류 판단 ] → [ 기록 ]</pre>
+</div>
+<div class="mb-8 p-6 bg-orange-50/70 border border-orange-200 rounded-2xl"><p class="font-bold text-orange-800 mb-3">확인 지점 ①</p><p class="text-base text-slate-700 leading-relaxed">문의기록 탭에 세 줄이 생기고, type 칸이 재고, 교환환불, 기타로 채워져 있나요? 여기서 type이 비어 있으면 뒤의 갈림길도 모두 틀어지므로, 넘어가기 전에 꼭 고치세요.</p></div>
+        </section>
+
+        <section id="sec-7">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>종류마다 길 나누기</span></h2>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>Switch에 AI의 답 놓기</h3>
+<ol class="guide-list"><li><b class="ui">기록</b> 오른쪽에 <b class="ui">Switch</b>를 붙입니다.</li>
+<li>Routing Rule 1의 왼쪽 값 칸에 INPUT에서 <b class="ui">종류 판단</b>을 펼쳐 AI의 답을 놓고, <code class="val">}}</code> 바로 앞에 <code class="val">.trim()</code>을 붙입니다.</li>
+<li>비교는 String의 is equal to, 오른쪽 값은 <code class="val">재고</code>, 출구 이름도 <code class="val">재고</code>로 씁니다.</li>
+<li>Add Routing Rule로 <code class="val">교환환불</code> 규칙과 출구를 하나 더 만듭니다.</li>
+<li>Add option의 Fallback Output을 Extra Output으로 바꾸고 <b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<pre class="wf">[ 시작 ] → [ 문의 가져오기 ] → [ 종류 판단 ] → [ 기록 ] → [ Switch ] ─ 재고
+                                                          ├ 교환환불
+                                                          └ Fallback</pre>
+</div>
+<div class="mb-8 p-6 bg-orange-50/70 border border-orange-200 rounded-2xl"><p class="font-bold text-orange-800 mb-3">확인 지점 ②</p><p class="text-base text-slate-700 leading-relaxed">재고, 교환환불, Fallback 출구에 1 item씩 나가나요? 모두 Fallback으로 간다면 .trim()을 빠뜨렸거나, 4번 Prompt의 낱말과 Switch에 쓴 낱말이 한 글자라도 다른 것입니다.</p></div>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">왜 기록을 Switch보다 앞에 둘까요?</h3>
+<div class="space-y-4 mb-10"><details class="group p-5 bg-white border border-slate-200 rounded-xl"><summary class="cursor-pointer text-base font-semibold text-slate-900 leading-relaxed flex items-start justify-between gap-4"><span>먼저 생각해 보고 비교하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 group-open:hidden">눌러서 확인하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 hidden group-open:inline">접기</span></summary><p class="text-base text-slate-700 leading-relaxed mt-4 pt-4 border-t border-slate-100">갈래가 나뉜 뒤에 기록하면 갈래마다 시트 Node를 하나씩 붙여야 합니다. 갈래 안에서 오류가 나면 기록이 빠질 수도 있습니다. 나뉘기 전에 한 번 적어 두면 어느 갈래로 가든 모든 문의가 시트에 남고, 나중에 "이 문의는 왜 답장이 없지?"를 시트에서 바로 찾을 수 있습니다.</p></details></div>
+        </section>
+
+        <section id="sec-8">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>재고 문의에 답장 초안 쓰기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">재고 갈래에서는 세 가지 일을 합니다. 먼저 AI가 메일에서 어떤 상품을 묻는지 알아내고, 그 상품의 줄을 창고 표에서 찾고, 찾은 재고를 넣어 AI가 답장을 씁니다. 1일차에 에이전트가 주문 기록과 창고를 찾아보고 답했던 일을 이번에는 정해진 길로 만드는 것입니다.</p>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>AI가 상품 이름 찾기</h3>
+<ol class="guide-list"><li>Switch의 <b class="ui">재고</b> 출구에 Gemini의 Message a model을 붙이고 이름을 <code class="val">상품 찾기</code>로 바꿉니다.</li>
+<li>아래 Prompt를 붙여 넣고, "메일:" 뒤에 <b class="ui">문의 가져오기</b>의 snippet을 놓습니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="상품 찾기 Prompt — 맨 아래에 snippet 끌어다 놓기" data-fixed="그대로 복사하기"><textarea id="a4n4p1" class="prompt-editor__input">아래 손님 메일이 묻는 상품을 목록에서 하나만 골라 이름 그대로 써줘.
+하늘 운동화 흰색 / 바람 운동화 검정 / 구름 단화 남색 / 구름 단화 검정 / 들꽃 샌들 베이지
+목록에 맞는 것이 없으면 없음이라고만 써. 설명은 붙이지 마.
+
+메일:</textarea></div></div>
+<div class="ok-box"><p>답이 <code class="val">구름 단화 남색</code>으로 나오면 됩니다.</p></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>창고 표에서 그 상품의 줄 찾기</h3>
+<ol class="guide-list"><li><b class="ui">Get row(s) in sheet</b>를 붙여 이름을 <code class="val">재고 찾기</code>로 바꾸고, <code class="val">재고</code> 탭을 고릅니다.</li>
+<li><b class="ui">Add Filter</b>를 눌러 Column은 <code class="val">product</code>를 고르고, Value에는 <b class="ui">상품 찾기</b>의 답을 놓은 뒤 .trim()을 붙입니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+</ol>
+<div class="ok-box"><p>OUTPUT에 1 item이 나오고, sizes가 "235 네 켤레, 240 없음, 245 두 켤레"이면 됩니다.</p></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 3</span>찾은 재고로 답장 쓰고 임시보관함에 넣기</h3>
+<ol class="guide-list"><li>Gemini의 Message a model을 하나 더 붙이고 이름을 <code class="val">답장 쓰기</code>로 바꿉니다.</li>
+<li>아래 작성 틀을 붙여 넣고, "손님 메일:" 뒤에는 <b class="ui">문의 가져오기</b>의 snippet을, "창고 기록:" 뒤에는 바로 앞의 product, sizes, price를 놓습니다.</li>
+<li><b class="ui">Execute step</b>을 누릅니다.</li>
+<li>Gmail의 <b class="ui">Create a draft</b>를 붙이고 이름을 <code class="val">재고 답장 초안</code>으로 바꿉니다. 아래 표대로 채우고 실행합니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="답장 쓰기 Prompt — 손님 메일과 창고 기록 뒤에 값 끌어다 놓기"><textarea id="a4n4p2" class="prompt-editor__input">너는 온라인 신발 가게 '한걸음'의 직원이야. 아래 창고 기록만 보고 손님 메일에 답장을 써줘.
+
+■ 지킬 것
+- 손님이 물은 크기가 있으면 남은 수량을, 없으면 없다고 솔직하게 써줘.
+- 창고 기록에 없는 날짜나 할인은 지어내지 말고 "확인한 뒤 다시 알려 드리겠습니다"라고 써줘.
+- 없는 크기를 물었다면 [대신 권할 것]도 한 문장 덧붙여줘.
+- 네 문장 안으로, 존댓말로 써줘.
+
+손님 메일:
+창고 기록:</textarea></div></div>
+<div class="prompt-example" data-summary="다 써 본 뒤에 펼치기: 꽃집 화분 재고로 쓴 예">너는 동네 꽃집 '풀잎'의 직원이야. 아래 창고 기록만 보고 손님 메일에 답장을 써줘.
+
+■ 지킬 것
+- 손님이 물은 화분이 있으면 남은 수량을, 없으면 없다고 솔직하게 써줘.
+- 창고 기록에 없는 날짜나 할인은 지어내지 말고 "확인한 뒤 다시 알려 드리겠습니다"라고 써줘.
+- 없는 화분을 물었다면 같은 크기의 다른 식물을 한 가지 권해줘.
+- 네 문장 안으로, 존댓말로 써줘.
+
+손님 메일: (손님 메일 값)
+창고 기록: (상품, 수량, 가격 값)</div>
+<div class="set-table"><table><thead><tr><th>칸</th><th>넣을 것</th></tr></thead><tbody><tr><td>Subject</td><td>Re: {{ $('문의 가져오기').item.json.Subject }}</td></tr><tr><td>Email Type</td><td><code class="val">Text</code></td></tr><tr><td>Message</td><td>답장 쓰기에서 AI가 쓴 글</td></tr><tr><td>Add option → To Email</td><td>{{ $('문의 가져오기').item.json.From }}</td></tr></tbody></table></div>
+<div class="ok-box"><p>Gmail의 임시보관함에 "240은 지금 없다"는 내용의 답장 초안이 들어 있으면 됩니다. 다시 들어오는 날짜는 창고 기록에 없으므로, 날짜를 지어내지 않고 확인해서 알려 주겠다고 써야 맞습니다.</p></div>
+</div>
+<div class="mb-8 p-6 bg-orange-50/70 border border-orange-200 rounded-2xl"><p class="font-bold text-orange-800 mb-3">확인 지점 ③</p><p class="text-base text-slate-700 leading-relaxed">초안의 받는 사람이 내 주소이고, 답장에 창고 표와 다른 숫자가 없나요? From이 "이름 &lt;주소&gt;" 모양이라 오류가 나면 To Email에 내 주소를 직접 써도 됩니다.</p></div>
+        </section>
+
+        <section id="sec-9">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>나머지 갈래 채우고 처음부터 끝까지 실행하기</span></h2>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>교환·환불은 담당자에게 알리기</h3>
+<ol class="guide-list"><li>Switch의 <b class="ui">교환환불</b> 출구에 Gmail의 <b class="ui">Send a message</b>를 붙이고 이름을 <code class="val">담당자 알림</code>으로 바꿉니다.</li>
+<li>To에는 내 주소, Subject에는 <code class="val">[확인 필요] 교환·환불 문의</code>를 씁니다.</li>
+<li>Message에는 "보낸 사람:" 뒤에 From을, 줄을 바꿔 "내용:" 뒤에 snippet을 놓습니다. 둘 다 <b class="ui">문의 가져오기</b>에서 가져옵니다.</li>
+</ol>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>나머지 문의에는 기본 안내 초안 쓰기</h3>
+<ol class="guide-list"><li>Switch의 <b class="ui">Fallback</b> 출구에 Gmail의 <b class="ui">Create a draft</b>를 붙이고 이름을 <code class="val">기본 안내 초안</code>으로 바꿉니다.</li>
+<li>Subject와 To Email은 8번과 같게 채우고, Message에는 아래 글을 그대로 씁니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="기본 안내 글 — Message 칸에 붙여 넣기" data-fixed="그대로 복사하기"><textarea id="a4n5m1" class="prompt-editor__input">안녕하세요, 신발 가게 한걸음입니다.
+문의를 잘 받았습니다. 담당자가 확인한 뒤 하루 안에 답을 드리겠습니다.
+급한 일이면 메일 제목에 [급함]을 붙여 다시 보내 주세요.</textarea></div></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 3</span>처음부터 끝까지 실행하기</h3>
+<ol class="guide-list"><li>시트의 문의기록 탭에서 6번에 생긴 세 줄을 지웁니다. 실행할 때마다 줄이 쌓이기 때문입니다.</li>
+<li>Gmail 임시보관함의 8번 초안도 지웁니다.</li>
+<li>작업판의 <b class="ui">Execute</b>를 누릅니다.</li>
+</ol>
+<pre class="wf">[ 시작 ] → [ 문의 가져오기 ] → [ 종류 판단 ] → [ 기록 ] → [ Switch ]
+   재고     → [ 상품 찾기 ] → [ 재고 찾기 ] → [ 답장 쓰기 ] → [ 재고 답장 초안 ]
+   교환환불 → [ 담당자 알림 ]
+   Fallback → [ 기본 안내 초안 ]</pre>
+</div>
+<div class="mb-8 p-6 bg-orange-50/70 border border-orange-200 rounded-2xl"><p class="font-bold text-orange-800 mb-3">확인 지점 ④</p><ul class="space-y-3 list-disc pl-5 marker:text-orange-400 text-base text-slate-700 leading-relaxed"><li>문의기록 탭에 세 줄이 생겼나요?</li><li>임시보관함에 재고 답장과 기본 안내, 두 통의 초안이 있나요?</li><li>받은편지함에 [확인 필요] 메일이 한 통 왔나요?</li></ul></div>
+<p class="text-base text-slate-700 leading-relaxed mt-10 mb-8">Node 열한 개짜리 자동화가 완성되었습니다. AI는 세 번 일했지만, 어느 갈래로 가고 무엇을 찾아볼지는 모두 내가 정해 둔 길을 따랐습니다. 다음 수업에서는 같은 일을 AI Agent에게 맡겨서, 길을 AI가 스스로 고르게 하면 무엇이 달라지는지 비교합니다. 이 Workflow를 지우지 말고 그대로 두세요.</p>
+        </section>
+
+        <section id="sec-10">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>응용 문제 · 후기 메일 나눠서 처리하기</span></h2>
+<p class="mb-8 flex flex-wrap gap-1.5"><span class="px-2.5 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-lg">혼자 만들기</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">Node 7개</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs rounded-lg">막히면 ChatGPT에게 캡처해서 묻기</span></p>
+<div class="mb-8 p-6 sm:p-7 bg-slate-900 text-white rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">상황</p><p class="text-base leading-relaxed">신발을 받은 손님들이 제목에 [후기]를 붙여 메일을 보내 줍니다. 좋은 후기는 시트에 모아 두었다가 홈페이지에 쓰고, 아쉬운 후기에는 AI가 사과와 해결 방법을 담은 답장 초안을 써서 담당자가 읽고 보내게 하려고 합니다.</p></div>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">조건</h3>
+<ul class="space-y-3 list-disc pl-5 marker:text-orange-400 text-base text-slate-700 leading-relaxed mb-8"><li>오늘 배운 방법대로 버튼으로 시작하고, 하루 안에 온 [후기] 메일만 가져옵니다.</li><li>AI는 좋음과 아쉬움 가운데 하나만 답하게 하고, 갈림길은 If로 만듭니다.</li><li>좋은 후기는 <code class="val">좋은후기</code> 탭에 보낸 사람과 후기 내용을 적습니다.</li><li>아쉬운 후기에는 AI가 답장을 쓰고 임시보관함에 넣습니다. 환불이나 보상은 약속하지 않게 합니다.</li></ul>
+<div class="pb-4"><div class="prompt-editor" data-title="수업용 가상 자료 — 내 주소로 보낼 시험 메일 두 통" data-fixed="그대로 복사하기"><textarea id="a4n6m1" class="prompt-editor__input">① 제목: [후기] 바람 운동화 정말 가벼워요
+   본문: 출퇴근할 때 신는데 발이 하나도 안 아파요. 포장도 꼼꼼해서 기분 좋게 받았습니다.
+
+② 제목: [후기] 구름 단화 색이 사진과 달라요
+   본문: 화면에서는 남색이었는데 받아 보니 거의 검정에 가까워요. 신발은 편한데 색 때문에 아쉽습니다.</textarea></div></div>
+<div class="ok-box"><p>좋은후기 탭에 한 줄이 생기고, 임시보관함에 색 문제를 사과하는 답장 초안이 한 통 있으면 됩니다. 답장에 환불이나 할인 약속이 없어야 합니다.</p></div>
+<div class="prompt-example" data-summary="막히면 펼치기: Node 순서 보기"><ul class="space-y-3 list-disc pl-5 marker:text-orange-400 text-base text-slate-700 leading-relaxed"><li>Trigger manually</li><li>Gmail Get many messages: subject:[후기] newer_than:1d</li><li>Gemini: 좋음 또는 아쉬움 하나만</li><li>If: AI의 답.trim()이 좋음과 같은가</li><li>true: Google Sheets Append row in sheet(좋은후기 탭)</li><li>false: Gemini 답장 쓰기, 이어서 Gmail Create a draft</li></ul></div>
+        </section>
+
+        <section id="sec-11">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>막혔을 때 찾는 곳</span></h2>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[520px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">이런 일이 생기면</th><th class="px-5 py-3.5 font-bold">여기부터 보세요</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">모든 문의가 Fallback으로 갈 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Switch 값 끝에 .trim()이 있는지, AI의 답과 규칙의 낱말이 똑같은지 보세요. "재고." 처럼 마침표가 붙어도 다른 낱말입니다.</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">재고 찾기에서 0 items가 나올 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">상품 찾기의 답이 재고 탭의 product와 한 글자도 다르지 않은지 보세요. 띄어쓰기가 다르면 찾지 못합니다.</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">답장 쓰기에 손님 메일이 비어 있을 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">snippet을 바로 앞 Node 대신 문의 가져오기에서 끌어왔는지 보세요.</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">문의 가져오기에 메일이 0건일 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">시험 메일 제목이 [문의]로 시작하는지, 보낸 지 하루가 지나지 않았는지 보세요.</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">Gemini 한도 오류가 날 때</td><td class="px-5 py-4 text-slate-700 leading-relaxed">이 Workflow는 한 번 실행에 Gemini를 다섯 번 부릅니다. 잠시 기다렸다가 다시 실행하세요.</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">표로 풀리지 않으면 3일차의 "막힌 곳 물어보기" 작성 틀에 지금 상황을 채워 캡처와 함께 ChatGPT에게 보내세요. Node가 많을수록 "어디까지는 잘된다"를 꼭 적어야 AI도 엉뚱한 곳을 고치라고 하지 않습니다.</p>
+        </section>
+
+        <section id="sec-more">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>더 해 보기</span></h2>
+<h3 class="text-xl font-bold text-slate-900 mt-10 mb-6">1. 메일이 오면 저절로 처리하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">DAY04_문의처리의 맨 앞 두 Node를 Gmail Trigger 하나로 바꿔 보세요. Search에 subject:[문의]를 쓰고 Publish를 누르면 문의 메일이 올 때마다 저절로 처리됩니다. 뒤의 Node에서 '문의 가져오기'를 가리키던 값은 'Gmail Trigger'로 다시 끌어다 놓아야 합니다.</p>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">2. 급한 문의 갈래 더하기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">종류 판단 Prompt에 '급함'을 하나 더 넣고, "오늘 꼭 받아야 한다"처럼 날짜가 급한 메일을 고르게 해 보세요. Switch에 규칙을 하나 더하고, 그 갈래는 담당자에게 [급함] 메일을 보내게 하면 됩니다.</p>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>오늘의 마무리</span></h2>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘의 핵심</h3>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">1</span><span>두 갈래는 If, 세 갈래 이상은 Switch로 나누고, 어디에도 맞지 않는 것이 갈 길도 만들어 둡니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">2</span><span>갈림길에 쓸 AI에게는 고를 낱말을 정해 주고 하나만 답하게 한 다음, .trim()으로 빈칸을 지우고 비교합니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">3</span><span>Node가 많으면 몇 개씩 나눠 만들고, 나눈 곳마다 결과를 확인한 뒤 다음으로 넘어갑니다.</span></li></ol>
+<div class="p-6 sm:p-7 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-orange-600 mr-2" aria-hidden="true"></i>오늘은 여기까지 하면 됩니다</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>If와 Switch로 길을 나눠 보기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>신발 가게 문의 자동 처리를 확인 지점 ④까지 완성하기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>응용 문제로 후기 메일을 나눠 처리해 보기</span></li></ul></div>
+<div class="mb-8 p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">이어지는 수업</p><p class="text-base text-slate-700 leading-relaxed">오늘 만든 문의 처리 자동화를 AI Agent로 다시 만들어 보고, 정해진 길과 AI가 스스로 고르는 길이 어떻게 다른지 비교합니다. 그다음에는 ChatGPT와 함께 내 일에 쓸 자동화를 기획합니다. 내가 일주일 동안 되풀이하는 일을 미리 떠올려 오세요.</p></div>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

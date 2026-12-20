@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY 08. 메일 · 파일 · 사진을 에이전트에게 맡기기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="DAY 08. 메일 · 파일 · 사진을 에이전트에게 맡기기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+  <style>
+    .guide-list { gap: 18px; margin-bottom: 28px; }
+    .guide-list > li, .ok-box, .set-table table { font-size: 1rem; }
+    .guide-list > li { padding-left: 2.4rem; }
+    .guide-step { margin-top: 44px; }
+    .guide-step + .guide-step { padding-top: 40px; }
+    .guide-step + p, .guide-step + h3 { margin-top: 48px; }
+    .guide-step__title { font-size: 1.125rem; margin-bottom: 22px; }
+    .guide-step .doc-figure { margin-bottom: 8px; }
+    .set-table, .wf, .ok-box { margin-bottom: 28px; }
+    .set-table td { line-height: 1.8; overflow-wrap: anywhere; }
+    .ok-box { line-height: 1.75; padding: 18px 22px; }
+    .ok-box pre, .wf { font-size: 0.875rem; }
+  </style>
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 에이전트" data-day="8">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 에이전트</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 에이전트</span><span class="day-select__day">DAY 08</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 에이전트 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>14개 세션</span>
+    </div>
+    <nav class="toc"><p class="toc-group">PART A&nbsp;· 연습 자료와 맡기는 요령</p><a class="toc-link" href="#sec-overview">오늘의 수업</a><a class="toc-link" href="#sec-1">1. 연습 자료 준비하기</a><a class="toc-link" href="#sec-2">2. 많은 양을 맡길 때의 요령</a><p class="toc-group">PART B&nbsp;· 파일과 사진 맡기기</p><a class="toc-link" href="#sec-3">3. 뒤섞인 폴더 정리시키기</a><a class="toc-link" href="#sec-4">4. 사진 정리 규칙 바꿔서 다시 맡기기</a><a class="toc-link" href="#sec-5">5. 영수증 사진을 표로 만들고 검산하기</a><p class="toc-group">PART C&nbsp;· 쌓인 메일 맡기기</p><a class="toc-link" href="#sec-6">6. 메일 100통을 종류별로 나누게 하기</a><a class="toc-link" href="#sec-7">7. 답장이 필요한 메일만 골라 초안 쓰게 하기</a><a class="toc-link" href="#sec-8">8. 구독 정리 후보 뽑게 하기</a><p class="toc-group">PART D&nbsp;· 정리하기</p><a class="toc-link" href="#sec-9">9. n8n과 에이전트 앱 비교하기</a><a class="toc-link" href="#sec-10">10. 연결과 권한 정리하기</a><a class="toc-link" href="#sec-11">11. 8일 동안 만든 것 정리하기</a><a class="toc-link" href="#sec-more">12. 더 해 보기</a><a class="toc-link" href="#sec-end">13. 오늘의 마무리</a></nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1" style="--step-accent:#ea580c; --step-soft:#ffedd5">
+
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>DAY 08</span><span>AI 에이전트</span></p>
+          <h1>메일 · 파일 · 사진을 에이전트에게 맡기기</h1>
+          <p class="doc-lead">한 건씩 하면 한나절이 걸리는 정리를 에이전트에게 맡깁니다. 이름이 뒤섞인 폴더, 영수증 사진 묶음, 쌓인 메일 100통을 정리시키고, 많은 양을 맡길 때 무엇을 먼저 보고 무엇으로 검산하는지 익힙니다.</p>
+        </section>
+
+        <section id="sec-overview">
+          <h2 class="doc-h2"><span>오늘의 수업</span></h2>
+<div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-7 mb-8"><span class="text-sm font-semibold text-orange-700 block mb-3">핵심 목표</span><p class="text-orange-950 font-bold text-lg leading-relaxed">많은 양의 파일과 메일을 에이전트에게 맡길 때, 계획을 먼저 받아 보고, 복사본에서 하게 하고, 결과를 검산할 수 있습니다.</p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8"><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-orange-700 mb-3">오늘 쓰는 것</p><p class="text-base text-slate-700 leading-relaxed">컴퓨터용 Gemini 앱, ChatGPT, 휴대폰의 피클과 Gemini, 연습용 구글 계정, n8n. 아래 연습 파일 두 개.</p></div><div class="p-6 bg-white border border-slate-200 rounded-xl"><p class="text-sm font-bold text-amber-700 mb-3">오늘 조심할 것</p><p class="text-base text-slate-700 leading-relaxed">지우기는 오늘 한 번도 맡기지 않습니다. 옮기기와 이름 바꾸기만 맡기고, 폴더는 늘 복사본에서 합니다. 내 진짜 사진 폴더와 평소 메일함은 수업이 끝난 뒤 집에서 해 보세요.</p></div></div>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘 하는 일</h3>
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5 mb-10"><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">1</span><span>연습 메일 100통과 연습 폴더 준비하기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">2</span><span>뒤섞인 폴더와 사진 정리시키기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">3</span><span>영수증 사진을 표로 만들고 지출 기록과 맞추기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">4</span><span>메일 100통 분류하고 답장 초안 맡기기</span></li><li class="p-5 rounded-xl border flex items-start gap-3 text-base font-semibold leading-relaxed bg-white border-slate-200 text-slate-800"><span class="w-7 h-7 shrink-0 rounded-full text-sm font-bold flex items-center justify-center bg-orange-100 text-orange-700">5</span><span>n8n과 에이전트 앱 비교하고 권한 정리하기</span></li></ol>
+        </section>
+
+        <section id="sec-1">
+          <h2 class="doc-h2"><span class="doc-h2__num">1.</span><span>연습 자료 준비하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">메일 100통은 n8n이 대신 보내 줍니다. 6일 동안 배운 n8n으로 오늘 실습의 재료를 만드는 셈입니다. 보내는 데 몇 분이 걸리므로 먼저 시작해 두고, 그동안 폴더를 준비합니다.</p>
+<ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-orange-400"><li><a href="files/practice-mail-100.json" download="연습메일_100통.json" class="font-semibold text-orange-700 underline underline-offset-4 decoration-orange-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>연습메일_100통.json</a> n8n에 가져올 Workflow. 광고, 뉴스레터, 알림, 모임, 문의, 영수증 메일 100통을 섞어 만듭니다.</li><li><a href="files/practice-folder.zip" download="연습폴더.zip" class="font-semibold text-orange-700 underline underline-offset-4 decoration-orange-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>연습폴더.zip</a> 영수증, 문서, 화면 캡처, 사진, 메모가 이름만 보고는 알 수 없게 섞인 폴더</li></ul>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>연습 메일 100통 보내기</h3>
+<ol class="guide-list"><li>n8n에서 새 Workflow를 만들고 오른쪽 위 <b class="ui">…</b> 메뉴의 <b class="ui">Import from File</b>로 <code class="val">연습메일_100통.json</code>을 엽니다.</li>
+<li><b class="ui">연습 계정으로 보내기</b> Node를 열어 Credential에 내 Gmail 연결을 고르고, <b class="ui">To</b> 칸을 연습용 구글 계정의 주소로 바꿉니다.</li>
+<li><b class="ui">메일 100통 만들기</b> Node에서 <b class="ui">Execute step</b>을 눌러 OUTPUT에 100 items가 나오는지 봅니다.</li>
+<li>작업판의 <b class="ui">Execute workflow</b>를 누르고, 다 보내질 때까지 기다리는 동안 STEP 2를 합니다.</li>
+</ol>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>연습 폴더 풀고 복사본 만들기</h3>
+<ol class="guide-list"><li><code class="val">연습폴더.zip</code>을 바탕화면에 풉니다. 폴더 이름은 <code class="val">연습폴더_원본</code>으로 바꿉니다.</li>
+<li>이 폴더를 복사해 붙여 넣고, 복사본의 이름을 <code class="val">연습폴더</code>로 바꿉니다. 오늘은 복사본만 맡기고 원본은 비교할 때만 엽니다.</li>
+</ol>
+</div>
+<div class="ok-box"><p>연습용 계정의 받은편지함에 메일이 100통 들어오고, 바탕화면에 같은 파일 17개가 든 폴더가 두 개 있으면 됩니다. 메일이 몇 통 덜 왔다면 Gmail이 잠시 막은 것이니 몇 분 뒤 다시 확인하세요.</p></div>
+        </section>
+
+        <section id="sec-2">
+          <h2 class="doc-h2"><span class="doc-h2__num">2.</span><span>많은 양을 맡길 때의 요령</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">7일차에는 한 건씩 맡기고 결과를 바로 확인했습니다. 수십, 수백 건을 맡기면 결과를 다 열어 볼 수 없습니다. 그래서 일을 시키기 전과 후에 하는 일이 늘어납니다.</p>
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5 mb-10"><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">① 계획 먼저 받기</p><p class="text-base text-slate-700 leading-relaxed">어떤 폴더를 만들고 무엇을 어디로 옮길지 목록을 먼저 받아 봅니다.</p></li><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">② 일부만 먼저</p><p class="text-base text-slate-700 leading-relaxed">처음에는 다섯 개만 해 보게 하고, 맞으면 나머지를 맡깁니다.</p></li><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">③ 지우지 않기</p><p class="text-base text-slate-700 leading-relaxed">지울 것은 "지울 후보" 폴더나 라벨에 모으게 하고, 지우기는 내가 합니다.</p></li><li class="p-5 bg-white border border-slate-200 rounded-xl"><p class="font-bold text-slate-900 text-base mb-2">④ 개수로 검산</p><p class="text-base text-slate-700 leading-relaxed">정리 전과 후의 개수, 합계가 맞는지로 빠진 것이 없는지 봅니다.</p></li></ol>
+        </section>
+
+        <section id="sec-3">
+          <h2 class="doc-h2"><span class="doc-h2__num">3.</span><span>뒤섞인 폴더 정리시키기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">컴퓨터용 Gemini 앱은 내가 고른 폴더 안의 파일을 직접 열어 보고, 옮기고, 이름을 바꿀 수 있습니다. 2026년 12월 기준 Windows용 앱의 작업 모드에서 무료로 쓸 수 있으며, 메뉴 이름은 바뀔 수 있습니다.</p>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>계획만 먼저 받기</h3>
+<ol class="guide-list"><li>컴퓨터용 Gemini 앱을 열고 작업 모드로 바꿉니다.</li>
+<li>폴더를 고르라고 하면 바탕화면의 <code class="val">연습폴더</code>만 고릅니다. 바탕화면 전체나 문서 폴더는 고르지 않습니다.</li>
+<li>아래 문장을 보냅니다.</li>
+</ol>
+<div class="pb-4"><div class="prompt-editor" data-title="폴더 정리 계획 — Gemini 작업 모드, 연습폴더만 허락"><textarea id="a8n1p1" class="prompt-editor__input">이 폴더의 파일을 모두 열어 보고 무엇인지 알아내 줘. 이름만 보고 짐작하지 말고 내용을 봐.
+1. 파일마다 무엇인지 한 줄로 적은 목록을 만들어 줘.
+2. 종류별로 나눌 하위 폴더 이름을 제안해 줘.
+3. 파일마다 어느 폴더로 옮길지, 이름을 무엇으로 바꿀지 표로 보여 줘. 이름은 "날짜_내용" 꼴로.
+아직 아무것도 옮기거나 바꾸지 말고 표만 보여 줘. 지우는 일은 하지 마.</textarea></div></div>
+</div>
+<div class="guide-step"><h3 class="guide-step__title"><span>STEP 2</span>표를 고치고 맡기기</h3>
+<ol class="guide-list"><li>표에서 마음에 들지 않는 곳을 고쳐 달라고 합니다. 예: "빈 텍스트 문서는 지울 후보 폴더로", "보고서 두 개는 버전을 알 수 있게 이름을 바꿔 줘".</li>
+<li>표가 마음에 들면 "이 표대로 옮기고 이름을 바꿔 줘"라고 보냅니다.</li>
+<li>끝나면 탐색기로 연습폴더를 열어 하위 폴더 안의 파일 수를 셉니다. 모두 더해 17개여야 합니다.</li>
+</ol>
+</div>
+<details class="group p-5 bg-white border border-slate-200 rounded-xl mb-8"><summary class="cursor-pointer text-base font-semibold text-slate-900 leading-relaxed flex items-start justify-between gap-4"><span>폴더 안에 든 것</span><span class="shrink-0 text-sm font-semibold text-orange-700 group-open:hidden">눌러서 확인하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 hidden group-open:inline">접기</span></summary><div class="mt-4 pt-4 border-t border-slate-100 text-base text-slate-700 leading-relaxed"><p>영수증 사진 4장, 회의 메모와 견적서 사진 2장, 택배 조회와 예약 완료 화면 캡처 2장, 소풍과 김장 사진 3장, 텍스트 메모 4개(빈 파일 1개, 이름만 다른 보고서 2개 포함), 표 파일 2개입니다. 소풍 사진 두 장은 거의 같은 사진입니다.</p></div></details>
+<p class="text-base text-slate-700 leading-relaxed mb-8">컴퓨터용 Gemini 앱을 쓸 수 없다면 컴퓨터용 ChatGPT 앱의 Work에서 같은 순서로 해 보세요. 어느 쪽도 안 되면 파일들을 ChatGPT에 올려 3번의 표까지만 받고, 옮기기는 직접 합니다.</p>
+        </section>
+
+        <section id="sec-4">
+          <h2 class="doc-h2"><span class="doc-h2__num">4.</span><span>사진 정리 규칙 바꿔서 다시 맡기기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">몇 년 치 사진을 정리할 때는 한 번 정한 규칙을 끝까지 지키는지를 봐야 합니다. 같은 폴더를 다른 규칙으로 한 번 더 정리시키면서, 규칙을 말로 정확히 주는 연습을 합니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="사진 규칙 바꾸기 — 같은 대화에서 이어서"><textarea id="a8n2p1" class="prompt-editor__input">이번에는 사진 폴더 안의 사진만 다시 정리해 줘.
+규칙:
+- 파일 이름에 있는 찍은 날짜로 "2026-10 소풍"처럼 달과 행사 이름이 붙은 폴더를 만들어.
+- 같은 날 5분 안에 찍은 비슷한 사진은 "고를 사진" 폴더에 함께 넣어.
+- 사진이 아닌 것이 섞여 있으면 옮기지 말고 목록으로 알려 줘.
+옮기기 전에 표를 먼저 보여 줘.</textarea></div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">진짜 사진 폴더에서 할 때는 사진 수가 수천 장이므로, 한 달 치만 복사해 와서 규칙을 시험해 본 뒤 나머지를 맡기세요. 2번의 "일부만 먼저"를 사진 정리에 쓰는 방법입니다.</p>
+        </section>
+
+        <section id="sec-5">
+          <h2 class="doc-h2"><span class="doc-h2__num">5.</span><span>영수증 사진을 표로 만들고 검산하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">영수증 사진에서 날짜, 가게, 금액을 뽑아 표로 만들고, 지출 기록 파일과 맞춰 빠진 것과 다른 것을 찾게 합니다. 에이전트가 숫자를 잘못 읽을 수 있으므로 합계로 검산합니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="영수증 맞추기 — ChatGPT 또는 Gemini, 영수증 사진 4장과 지출_11월.csv 함께"><textarea id="a8n3p1" class="prompt-editor__input">영수증 사진 네 장과 지출 기록 파일을 올렸어.
+1. 영수증마다 날짜, 가게, 품목, 합계를 표로 만들어 줘.
+2. 지출 기록 파일과 맞춰서 아래 세 가지를 찾아 줘.
+   - 영수증은 있는데 지출 기록에 없는 것
+   - 지출 기록에는 있는데 영수증이 없는 것
+   - 둘 다 있는데 날짜나 금액이 다른 것
+3. 영수증 네 장의 합계를 더한 값도 알려 줘.
+사진에서 읽기 어려운 숫자는 지어내지 말고 "확인 필요"라고 써.</textarea></div></div>
+<details class="group p-5 bg-white border border-slate-200 rounded-xl mb-8"><summary class="cursor-pointer text-base font-semibold text-slate-900 leading-relaxed flex items-start justify-between gap-4"><span>검산할 값</span><span class="shrink-0 text-sm font-semibold text-orange-700 group-open:hidden">눌러서 확인하기</span><span class="shrink-0 text-sm font-semibold text-orange-700 hidden group-open:inline">접기</span></summary><div class="mt-4 pt-4 border-t border-slate-100 text-base text-slate-700 leading-relaxed"><p class="mb-3">영수증 네 장의 합계는 105,900원입니다(14,000 + 35,100 + 44,000 + 12,800).</p><p>지출 기록에 없는 영수증은 카페 온기, 한솥밥상, 빠른택시 세 장입니다. 영수증이 없는 지출은 11월 2일 택배비 4,000원입니다. 복사용지는 지출 기록에 11월 15일 24,000원으로 적혀 있지만, 영수증은 11월 7일 바른문구 35,100원이고 그 안의 복사지가 24,000원입니다.</p></div></details>
+        </section>
+
+        <section id="sec-6">
+          <h2 class="doc-h2"><span class="doc-h2__num">6.</span><span>메일 100통을 종류별로 나누게 하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">연습용 계정에 들어온 100통을 Gemini 에이전트에게 나누게 합니다. 지우지 않고 라벨만 붙이게 해서, 잘못 나눠도 되돌릴 수 있게 합니다. Gmail을 연결한 Muse로 해 봐도 됩니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="메일 분류 — Gemini 에이전트, 연습용 계정"><textarea id="a8n4p1" class="prompt-editor__input">받은편지함의 메일을 종류별로 나눠 줘.
+1. 먼저 메일 열 통만 읽고, 어떤 종류로 나눌지 라벨 이름 목록과 기준을 보여 줘.
+2. 내가 좋다고 하면 모든 메일에 라벨을 붙여 줘. 지우거나 보관처리하지는 마.
+3. 끝나면 라벨마다 몇 통인지, 어느 라벨에도 넣지 못한 메일이 몇 통인지 알려 줘.</textarea></div></div>
+<div class="ok-box"><p>라벨별 개수를 모두 더해 100이 되면 됩니다. 광고 30통, 뉴스레터 15통, 자동 알림 15통, 모임 10통, 문의 15통, 영수증 15통으로 만들어 보냈습니다. 개수가 다르면 그 라벨을 열어 엉뚱하게 들어간 메일 하나를 찾아 까닭을 물어보세요.</p></div>
+        </section>
+
+        <section id="sec-7">
+          <h2 class="doc-h2"><span class="doc-h2__num">7.</span><span>답장이 필요한 메일만 골라 초안 쓰게 하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">분류보다 어려운 일은 무엇에 답해야 하는지 고르는 일입니다. 피클에게 연습용 계정을 연결하고 답장이 필요한 메일만 골라 초안을 쓰게 합니다. 4일차에 n8n으로 11개 Node를 이어 만든 일을 말 한마디로 맡기는 셈입니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="답장 초안 — 피클, 연습용 계정 Gmail 연결"><textarea id="a8n5p1" class="prompt-editor__input">연습용 Gmail에서 내가 답장해야 하는 메일만 골라 줘. 광고, 뉴스레터, 자동 알림, 영수증은 빼.
+1. 고른 메일을 보낸 사람, 요청한 것, 기한과 함께 표로 보여 줘. 기한이 빠른 것부터.
+2. 표를 내가 확인한 다음, 메일마다 답장 초안을 써서 임시보관함에 저장해 줘.
+3. 모르는 내용(가격, 날짜, 파일)은 지어내지 말고 [확인 필요]라고 비워 둬.
+절대 보내지는 마.</textarea></div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">초안 두세 개를 열어 [확인 필요]로 비워 둔 곳이 있는지 봅니다. 견적 금액이나 회의 시간을 지어내서 채웠다면, 이런 메일은 초안까지만 맡기고 꼭 직접 읽고 보내야 하는 이유가 됩니다.</p>
+        </section>
+
+        <section id="sec-8">
+          <h2 class="doc-h2"><span class="doc-h2__num">8.</span><span>구독 정리 후보 뽑게 하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">메일함이 넘치는 가장 큰 까닭은 읽지 않는 광고와 뉴스레터입니다. 어디서 오는 메일이 많은지 세어 보고, 구독을 끊을 후보를 고르게 합니다. 연습 메일은 모두 내 주소에서 보냈으므로, 제목의 [ ] 안 이름을 보낸 곳으로 봅니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="구독 정리 — 6번과 같은 대화에서 이어서"><textarea id="a8n6p1" class="prompt-editor__input">광고와 뉴스레터 라벨의 메일을 제목의 [ ] 안 이름별로 세어 줘.
+많은 순서로 표를 만들고, 내가 한 번도 열지 않은 곳에는 표시해 줘.
+구독 해지는 하지 말고, 해지할 때 누를 곳이 메일의 어디에 있는지만 알려 줘.</textarea></div></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">진짜 메일함에서 할 때도 해지 링크를 에이전트가 대신 누르게 하지 마세요. 가짜 해지 링크를 넣은 사기 메일이 있어서, 누르기 전에 보낸 곳이 맞는지 내가 확인해야 합니다.</p>
+        </section>
+
+        <section id="sec-9">
+          <h2 class="doc-h2"><span class="doc-h2__num">9.</span><span>n8n과 에이전트 앱 비교하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">같은 메일 일을 6일 동안은 n8n으로, 이틀 동안은 에이전트 앱으로 해 보았습니다. 어느 한쪽이 낫다기보다 맡길 일에 따라 고르면 됩니다.</p>
+<div class="overflow-x-auto mb-8 border border-slate-200 rounded-xl"><table class="w-full min-w-[640px] text-base text-left"><thead class="bg-slate-100 text-slate-900"><tr><th class="px-5 py-3.5 font-bold">비교할 것</th><th class="px-5 py-3.5 font-bold">n8n</th><th class="px-5 py-3.5 font-bold">에이전트 앱</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">시작하기까지</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Node를 이어 만들어야 해서 오래 걸립니다</td><td class="px-5 py-4 text-slate-700 leading-relaxed">말 한마디로 바로 시작합니다</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">매번 같은 결과</td><td class="px-5 py-4 text-slate-700 leading-relaxed">정해진 순서대로 매번 똑같이 합니다</td><td class="px-5 py-4 text-slate-700 leading-relaxed">같은 부탁에도 결과가 조금씩 다릅니다</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">처음 보는 일</td><td class="px-5 py-4 text-slate-700 leading-relaxed">만들 때 생각하지 못한 경우에서 멈춥니다</td><td class="px-5 py-4 text-slate-700 leading-relaxed">상황을 보고 알아서 방법을 찾습니다</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">무엇을 했는지 확인</td><td class="px-5 py-4 text-slate-700 leading-relaxed">Node마다 INPUT과 OUTPUT이 남습니다</td><td class="px-5 py-4 text-slate-700 leading-relaxed">앱이 보여 주는 만큼만 알 수 있습니다</td></tr><tr class="align-top hover:bg-slate-50"><td class="px-5 py-4 font-bold text-slate-900 bg-slate-50/50">어울리는 일</td><td class="px-5 py-4 text-slate-700 leading-relaxed">매일, 매주 똑같이 되풀이하는 일</td><td class="px-5 py-4 text-slate-700 leading-relaxed">한 번 크게 정리하는 일, 그때그때 다른 일</td></tr></tbody></table></div>
+<p class="text-base text-slate-700 leading-relaxed mb-8">오늘 한 일 가운데 매주 되풀이할 만한 것이 있었다면, 처음 한 번은 에이전트에게 맡겨 규칙을 찾고, 그 규칙을 n8n으로 만들어 켜 두는 방법도 있습니다.</p>
+        </section>
+
+        <section id="sec-10">
+          <h2 class="doc-h2"><span class="doc-h2__num">10.</span><span>연결과 권한 정리하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">8일 동안 여러 서비스에 구글 계정을 연결했습니다. 수업이 끝나면 쓰지 않을 연결은 끊어 둡니다. 연결이 남아 있으면 그 서비스가 계속 메일과 파일을 볼 수 있습니다.</p>
+<div class="p-6 sm:p-7 mb-8 bg-white border border-slate-200 rounded-2xl"><p class="font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-orange-600 mr-2" aria-hidden="true"></i>정리할 것</p><ul class="space-y-4"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>구글 계정 관리의 보안 메뉴에서 "연결된 서드 파티 앱과 서비스"를 열고, 계속 쓰지 않을 n8n, 피클, Muse 연결 삭제하기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>n8n에서 켜 둔 Workflow가 있다면 계속 쓸 것만 남기고 끄기. 계속 쓸 것은 Download로 파일을 받아 두기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>Google AI Studio에서 만든 API 키 가운데 쓰지 않을 것 지우기</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><i class="fa-regular fa-square text-orange-600 mt-1.5" aria-hidden="true"></i><span>컴퓨터용 Gemini 앱이 볼 수 있게 허락한 폴더 목록 확인하기</span></li></ul></div>
+        </section>
+
+        <section id="sec-11">
+          <h2 class="doc-h2"><span class="doc-h2__num">11.</span><span>8일 동안 만든 것 정리하기</span></h2>
+<p class="text-base text-slate-700 leading-relaxed mb-8">수업이 끝난 뒤에도 꺼내 쓸 수 있게, 만든 것과 앞으로 맡길 일을 한 장에 적어 둡니다.</p>
+<div class="pb-4"><div class="prompt-editor" data-title="내 자동화 정리 — 기획서 파일 맨 아래에 적기"><textarea id="a8n7m1" class="prompt-editor__input">■ 8일 동안 만든 것
+- n8n으로 만든 것: [Workflow 이름과 하는 일, 파일 이름]
+- 켜 두고 계속 쓸 것:
+- 에이전트 앱에게 맡겨 볼 일: [앱 이름과 맡길 일]
+- 내 에이전트 규칙: [7일차에 정한 세 줄]
+- 다음 달에 해 볼 것: [진짜 메일함, 진짜 사진 폴더 등]</textarea></div></div>
+        </section>
+
+        <section id="sec-more">
+          <h2 class="doc-h2"><span class="doc-h2__num">12.</span><span>더 해 보기</span></h2>
+<h3 class="text-xl font-bold text-slate-900 mt-10 mb-6">1. 견적서와 회의 메모를 일정으로</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">연습 폴더의 견적서와 회의 메모 사진을 Gemini에 주고, 유효기간과 다음 회의를 연습용 달력에 넣을 일정으로 뽑게 해 보세요. 7일차 4번과 같은 순서로, 넣기 전에 목록을 먼저 받습니다.</p>
+<h3 class="text-xl font-bold text-slate-900 mt-16 pt-10 mb-6 border-t border-dashed border-slate-300">2. 분류 규칙을 n8n으로 옮기기</h3>
+<p class="text-base text-slate-700 leading-relaxed mb-8">6번에서 정한 라벨 기준을 4일차의 Switch 방법으로 n8n에 만들어, 새로 들어오는 메일에 라벨이 저절로 붙게 해 보세요. Gmail Node의 <b class="ui">Add label to message</b>를 씁니다.</p>
+        </section>
+
+        <section id="sec-end">
+          <h2 class="doc-h2"><span class="doc-h2__num">13.</span><span>오늘의 마무리</span></h2>
+<h3 class="text-lg font-bold text-slate-900 mt-12 mb-5">오늘의 핵심</h3>
+<ol class="space-y-4 mb-8"><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">1</span><span>많은 양을 맡길 때는 계획을 먼저 받고, 일부만 먼저 해 보게 하고, 복사본에서 하게 합니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">2</span><span>지우기는 맡기지 않고, 지울 후보로 모으게 한 뒤 내가 지웁니다.</span></li><li class="flex items-start gap-3 text-base text-slate-700 leading-relaxed"><span class="w-7 h-7 shrink-0 rounded-full bg-orange-100 text-orange-700 text-sm font-bold flex items-center justify-center">3</span><span>개수와 합계로 검산하면 결과를 다 열어 보지 않고도 빠진 것을 찾을 수 있습니다.</span></li></ol>
+<div class="mb-8 p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-2xl"><p class="text-sm font-bold text-orange-700 mb-3">수업을 마치며</p><p class="text-base text-slate-700 leading-relaxed">첫날에는 ChatGPT에게 지시문을 쓰는 것부터 시작했습니다. 지금은 일하는 순서를 n8n으로 직접 짜서 켜 둘 수 있고, 순서를 짜기 어려운 일은 에이전트 앱에게 말로 맡기면서 멈출 곳과 검산할 것을 정할 수 있습니다. 정리한 파일을 열어 두고, 다음 달에 해 볼 것 하나부터 시작해 보세요.</p></div>
+        </section>
+
+        <nav id="dayPager" class="day-pager" aria-label="이전·다음 강의"></nav>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

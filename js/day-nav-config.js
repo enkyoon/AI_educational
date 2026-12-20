@@ -39,12 +39,12 @@ window.DAY_NAV = {
   "AI 에이전트": [
     { day: 1, title: "에이전트에게 손님 문의 맡기기", href: "../day01v2/index.html" },
     { day: 2, title: "n8n으로 손님 문의 접수 자동화 만들기", href: "../day02v3/index.html" },
-    { day: 3, title: "Google Sheets와 이메일 연결하기", href: "../day03/index.html" },
-    { day: 4, title: "트리거와 실무 Node로 만드는 자동화", href: "../day04/index.html" },
-    { day: 5, title: "조건 분기와 AI를 섞은 자동화", href: "../day05/index.html" },
-    { day: 6, title: "AI Agent와 Tool 사용하기", href: "../day06/index.html" },
-    { day: 7, title: "나만의 자동화 기획하고 만들기 시작", href: "../day07v2/index.html" },
-    { day: 8, title: "나만의 AI 자동화 완성하고 마무리하기", href: "../day08/index.html" }
+    { day: 3, title: "정해진 때 혼자 도는 자동화에 AI 넣기", href: "../day03v2/index.html" },
+    { day: 4, title: "AI가 판단해서 길을 나누는 자동화", href: "../day04v2/index.html" },
+    { day: 5, title: "AI Agent로 바꿔 보고 내 자동화 기획하기", href: "../day05v2/index.html" },
+    { day: 6, title: "내 자동화 직접 만들기", href: "../day06v2/index.html" },
+    { day: 7, title: "요즘 에이전트 앱에게 일 맡기기", href: "../day07v3/index.html" },
+    { day: 8, title: "메일 · 파일 · 사진을 에이전트에게 맡기기", href: "../day08v2/index.html" }
   ],
   // AI 에이전트 v2(제작 중): 공개 전 페이지만 data-nav="AI 에이전트 v2"로 쓴다. 홈에 연결한 페이지(day01v2)는 위의 "AI 에이전트" 목록을 쓴다
   "AI 에이전트 v2": [
