@@ -1969,3 +1969,27 @@ button.sort-item.is-again::after { content: "다시"; margin-left: .5rem; font-s
 #mainContent .sort-board__why li + li { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid #f1f5f9; }
 #mainContent .sort-board__why b { display: block; margin-bottom: .25rem; color: #0f172a; }
 #mainContent .sort-board__why li { font-size: 1rem; line-height: 1.85; color: #334155; }
+
+/* 상황 상자(.brief) — 내 상황 / 시킨 일 / 지킬 조건을 나눠 보여 준다 (MD/skill.md 6절) */
+#mainContent .brief { margin-bottom: 2.5rem; border: 1px solid var(--border-strong); border-top: 4px solid var(--brand); border-radius: 1rem; background: #fff; overflow: hidden; }
+#mainContent .brief__part { padding: 1.5rem 1.25rem; }
+#mainContent .brief__part + .brief__part { border-top: 1px solid var(--border); }
+#mainContent .brief__label { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; line-height: 1.6; color: var(--brand-strong); }
+#mainContent .brief__text { margin: 0; font-size: 1.125rem; line-height: 1.8; color: var(--text); word-break: keep-all; }
+#mainContent .brief__text + .brief__text { margin-top: .5rem; }
+#mainContent .brief__tasks, #mainContent .brief__rules { margin: 0; padding: 0; list-style: none; }
+#mainContent .brief__tasks { counter-reset: brief; }
+#mainContent .brief__tasks li { position: relative; padding-left: 2.75rem; font-size: 1.125rem; font-weight: 600; line-height: 1.75rem; color: var(--text); word-break: keep-all; counter-increment: brief; }
+#mainContent .brief__tasks li + li { margin-top: 1rem; }
+#mainContent .brief__tasks li::before { content: counter(brief); position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: var(--brand); color: #fff; font-size: .9375rem; font-weight: 700; text-align: center; }
+#mainContent .brief__tasks li:only-child { padding-left: 0; }
+#mainContent .brief__tasks li:only-child::before { display: none; }
+#mainContent .brief__rules li { position: relative; padding-left: 1.25rem; font-size: 1.0625rem; line-height: 1.8; color: var(--text-2); word-break: keep-all; }
+#mainContent .brief__rules li + li { margin-top: .5rem; }
+#mainContent .brief__rules li::before { content: ""; position: absolute; left: .125rem; top: .8em; width: .375rem; height: .375rem; border-radius: 999px; background: var(--faint); }
+#mainContent .brief__rules b { font-weight: 700; color: var(--text); }
+@media (min-width: 768px) {
+  #mainContent .brief__part { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1.5rem; padding: 1.75rem 2rem; }
+  #mainContent .brief__label { grid-column: 1; grid-row: 1 / span 9; margin: 0; line-height: 1.75rem; word-break: keep-all; }
+  #mainContent .brief__part > :not(.brief__label) { grid-column: 2; }
+}
