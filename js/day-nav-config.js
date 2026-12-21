@@ -61,7 +61,7 @@ window.DAY_NAV = {
   "AI 실무활용": [
     { day: 1, title: "AI와 함께 일하기", href: "../day01v4/index.html" },
     { day: 2, title: "미수금 정리부터 상품 발주까지 AI로 처리하기", href: "../day02v5/index.html" },
-    { day: 3, title: "30쪽 보고서를 깊게 읽고 한 쪽 제안서 쓰기", href: "../day03v5/index.html" },
+    { day: 3, title: "Gemini Notebook으로 보고서 검토하고 제안서 쓰기", href: "../day03v5/index.html" },
     { day: 4, title: "함수로 주문 기록 시트 키우기", href: "../day04v5/index.html" },
     { day: 5, title: "조사해서 발표 자료 만들기", href: "../day05v5/index.html" },
     { day: 6, title: "흩어진 시트와 영수증으로 대시보드 만들기", href: "../day06v5/index.html" },
