@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>집에서 해 보기 · 내 컴퓨터에 n8n 설치하기</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WORKPRO AI" />
+  <meta property="og:title" content="집에서 해 보기 · 내 컴퓨터에 n8n 설치하기" />
+  <meta property="og:image" content="https://workproai.kr/img/common/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" href="../../../img/common/favicon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + 커스텀 설정 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../js/tailwind-config.js"></script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 공통 테마 -->
+  <link rel="stylesheet" href="../../../css/theme.css">
+</head>
+
+<body>
+  <div id="authGate" data-subject="AI 에이전트" data-day="1" data-extra="true">
+    <div class="gate-card">
+      <button type="button" id="gateCloseBtn" class="gate-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+      <p class="gate-subject">AI 에이전트</p>
+      <h2>수강생 확인이 필요합니다</h2>
+      <p class="gate-desc">등록하신 이름을 입력하면 강의자료를 볼 수 있어요.</p>
+      <form id="gateForm">
+        <div class="gate-mask-wrap">
+          <input id="gateNameInput" type="text" placeholder="이름 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+          <span id="gateNameMask" class="gate-mask-overlay" aria-hidden="true"></span>
+        </div>
+        <button type="submit">확인</button>
+      </form>
+      <p id="gateError" class="gate-error" hidden></p>
+      <p class="gate-hint">* 등록일로부터 34일 동안만 접속할 수 있습니다.</p>
+    </div>
+  </div>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" id="sidebarToggleBtn" class="icon-btn" onclick="toggleSidebar()" aria-controls="sidebar" aria-expanded="true" aria-label="목차 열기/접기" title="목차">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="../../../index.html" class="brand-logo" title="메인으로" aria-label="메인으로"><img src="../../../img/common/logo-mark.png" alt="WORKPRO AI" width="32" height="32"></a>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="dropdown">
+          <button type="button" class="day-select" data-menu="dayMenu" aria-haspopup="true" aria-expanded="false">
+            <span class="day-select__subject">AI 에이전트</span><span class="day-select__day">별도 실습</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="dayMenu" class="menu" hidden>
+            <p class="menu__label">AI 에이전트 강의 목록</p>
+            <div id="dayMenuList"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="site-header__spacer"></div>
+      <div class="font-inline" role="group" aria-label="본문 글자 크기">
+        <span class="font-inline__label">글자 크기</span>
+        <div class="seg">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="dropdown font-compact">
+        <button type="button" class="icon-btn" data-menu="fontMenu" aria-haspopup="true" aria-expanded="false" aria-label="글자 크기" title="글자 크기">
+          <i class="fa-solid fa-text-height"></i>
+        </button>
+        <div id="fontMenu" class="menu menu--right" hidden>
+          <p class="menu__label">본문 글자 크기</p>
+          <div class="seg" role="group" aria-label="본문 글자 크기">
+            <button type="button" data-font-size="sm" onclick="setFontSize('sm')" aria-pressed="false">작게</button>
+            <button type="button" data-font-size="md" onclick="setFontSize('md')" aria-pressed="true">보통</button>
+            <button type="button" data-font-size="lg" onclick="setFontSize('lg')" aria-pressed="false">크게</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
+  </header>
+
+  <!-- 학습 목차 -->
+  <aside id="sidebar" class="doc-sidebar" aria-label="학습 목차">
+    <div class="doc-sidebar__head">
+      <span>학습 목차</span>
+      <span>13개 항목</span>
+    </div>
+    <nav class="toc">
+      <a href="#sec-i1" class="toc-link">Cloud와 설치형, 무엇이 다를까?</a>
+      <a href="#sec-i2" class="toc-link">시작 전에 확인할 것</a>
+      <a href="#sec-i3" class="toc-link">STEP 01. Docker Desktop 설치하기</a>
+      <a href="#sec-i4" class="toc-link">STEP 02. Docker 설치 확인하기</a>
+      <a href="#sec-i5" class="toc-link">STEP 03. n8n 폴더 만들기</a>
+      <a href="#sec-i6" class="toc-link">STEP 04. compose.yaml 설정 파일 만들기</a>
+      <a href="#sec-i7" class="toc-link">STEP 05. n8n 실행하기</a>
+      <a href="#sec-i8" class="toc-link">STEP 06. 웹브라우저로 n8n 접속하기</a>
+      <a href="#sec-i9" class="toc-link">STEP 07. 끄고 다시 켜기</a>
+      <a href="#sec-i10" class="toc-link">데이터 보관과 주의할 점</a>
+      <a href="#sec-i11" class="toc-link">자주 생기는 문제</a>
+      <a href="#sec-i12" class="toc-link">마무리 체크리스트</a>
+      <a href="#sec-i13" class="toc-link">(선택 학습) Pin Data: 테스트 데이터 고정하기</a>
+    </nav>
+  </aside>
+  <div id="tocBackdrop" class="toc-backdrop"></div>
+
+  <!-- Main Content Area -->
+  <div id="mainWrapper" class="doc-main">
+      <main id="mainContent" class="doc-content" tabindex="-1" style="--step-accent:#ea580c; --step-soft:#ffedd5">
+        <section class="doc-hero">
+          <p class="doc-eyebrow"><span>집에서 해 보기</span><span>AI 에이전트 · 2일차</span></p>
+          <h1>내 컴퓨터에 n8n 설치하기</h1>
+          <p class="doc-lead">Docker라는 무료 프로그램으로 내 컴퓨터에 n8n을 설치하고 실행합니다.</p>
+        </section>
+
+        <section id="sec-self">
+          <p class="text-sm text-slate-700 leading-relaxed mb-5">이 과정의 실습은 모두 <strong>n8n Cloud</strong>로 진행합니다. 이 페이지는 <strong>선택 학습</strong>입니다. 집에 있는 Windows 10/11 개인 PC에서, 원할 때 순서대로 따라 해 보세요.</p>
+
+          <h3 id="sec-i1" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">Cloud와 설치형, 무엇이 다를까?</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+            <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+              <span class="font-bold text-slate-900 block mb-2">n8n Cloud (수업에서 쓰는 것)</span>
+              <p class="text-slate-600 leading-relaxed">웹브라우저로 n8n 회사의 서버에 접속해 바로 씁니다. 설치가 필요 없고, 내 컴퓨터를 꺼도 자동화는 계속 돌아갑니다.</p>
+            </div>
+            <div class="p-5 bg-orange-50/40 border border-orange-200 rounded-xl text-sm">
+              <span class="font-bold text-orange-900 block mb-2">설치형 (집에서 해 볼 것)</span>
+              <p class="text-slate-700 leading-relaxed">내 PC에서 <strong>Docker</strong>로 n8n을 실행합니다. 내 컴퓨터가 곧 n8n이 돌아가는 곳입니다.</p>
+            </div>
+          </div>
+          <div class="bg-orange-50/80 border-l-4 border-orange-600 p-5 rounded-r-xl mb-5">
+            <h4 class="text-sm font-bold text-orange-900 mb-1">Docker</h4>
+            <p class="text-slate-800 text-sm leading-relaxed">프로그램과 그 프로그램이 돌아가는 데 필요한 환경을 <strong>하나의 상자(컨테이너)</strong>로 묶어 실행해 주는 도구입니다. 이삿짐을 상자째 옮기면 어느 집에서든 그대로 풀어 쓸 수 있는 것과 비슷합니다.</p>
+          </div>
+          <div class="flex items-start gap-3 p-4 mb-10 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950">
+            <i class="fa-solid fa-circle-info text-amber-600 mt-1"></i>
+            <p class="leading-relaxed"><strong>PC를 끄거나 Docker를 끄면 내 PC의 n8n도, 그 안의 자동화도 멈춥니다.</strong> 이 방법은 내 컴퓨터에서 연습하는 용도입니다. 다른 사람이 접속하게 하거나 24시간 돌리는 서버를 만드는 것과는 다릅니다.</p>
+          </div>
+
+          <h3 id="sec-i2" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">시작 전에 확인할 것</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-sm">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1"><i class="fa-brands fa-windows text-orange-500 mr-1" aria-hidden="true"></i> Windows 10 / 11 (64비트) 최신 업데이트</strong><span class="text-slate-600">Windows 10은 22H2, Windows 11은 23H2 이상이 필요합니다. 설정 → 시스템 → 정보에서 확인합니다.</span></div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1"><i class="fa-solid fa-memory text-orange-500 mr-1" aria-hidden="true"></i> 메모리(RAM) 8GB 이상</strong><span class="text-slate-600">Docker 공식 문서의 필수 조건입니다. 작업 관리자 → 성능 → 메모리에서 확인합니다.</span></div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1"><i class="fa-solid fa-user-shield text-orange-500 mr-1" aria-hidden="true"></i> 관리자 권한(처음 한 번) · 인터넷</strong><span class="text-slate-600">기본 설치(나만 쓰기)는 관리자 권한 없이 되지만, <strong>WSL 2를 처음 켤 때 한 번</strong>은 관리자 권한이 필요합니다. 첫 실행 때 큰 파일을 내려받습니다.</span></div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1"><i class="fa-solid fa-microchip text-orange-500 mr-1" aria-hidden="true"></i> WSL 2 · CPU 가상화</strong><span class="text-slate-600">작업 관리자 → 성능 → CPU에서 "가상화: 사용"인지 확인합니다.</span></div>
+          </div>
+          <div class="p-5 mb-5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed">
+            <strong class="text-slate-900">WSL 2가 뭔가요?</strong>: Windows 안에서 작은 리눅스 컴퓨터를 돌려 주는 Windows 기능입니다. Docker는 이 위에서 상자(컨테이너)를 실행합니다. 직접 다룰 일은 거의 없고, Docker Desktop을 설치할 때 함께 준비됩니다.
+          </div>
+          <p class="text-sm text-slate-700 mb-3">설치 파일은 공식 사이트에서만 내려받습니다: <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener" class="text-orange-700 font-semibold underline underline-offset-2 break-all">https://www.docker.com/products/docker-desktop/</a></p>
+          <p class="text-sm text-slate-600 mb-10">컴퓨터 사양이나 회사 · 학교 PC 설정에 따라 <strong>설치가 안 될 수도 있습니다.</strong> 그래도 괜찮습니다. 수업은 Cloud로 진행하므로 진도에는 영향이 없습니다.</p>
+
+          <h3 id="sec-i3" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 01. Docker Desktop 설치하기</h3>
+          <ol class="space-y-3 text-sm text-slate-700 mb-4">
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">1</span><span>위 공식 사이트에 접속해 <strong>Windows용 설치 파일</strong>을 내려받습니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">2</span><span>내려받은 설치 프로그램을 실행합니다. 설정 화면에서 <strong>WSL 2를 사용하는 항목</strong>(Use WSL 2 …)이 체크되어 있는지 확인하고 그대로 진행합니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">3</span><span>재부팅하라고 하면 재부팅합니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">4</span><span><strong>Docker Desktop</strong>을 실행합니다. 처음에 로그인이나 설문 화면이 나오면 건너뛰어도 됩니다.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-6 h-6 shrink-0 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">5</span><span>화면 아래쪽(또는 왼쪽 아래)에 <strong>엔진이 실행 중</strong>(Engine running)이라고 초록색으로 표시되면 준비 완료입니다.</span></li>
+          </ol>
+          <p class="text-sm text-slate-600 mb-3">설치 중 오류가 나면 공식 Windows 설치 문서를 확인하세요: <a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener" class="text-orange-700 font-semibold underline underline-offset-2 break-all">https://docs.docker.com/desktop/setup/install/windows-install/</a></p>
+          <p class="text-xs text-slate-500 mb-10">* 화면 구성과 버튼 이름은 업데이트에 따라 조금씩 다를 수 있습니다. 개인 학습용은 무료로 쓸 수 있고, 큰 회사의 업무용은 별도 요금 조건이 있습니다.</p>
+
+          <h3 id="sec-i4" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 02. Docker 설치 확인하기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">시작 메뉴에서 <strong>Windows PowerShell</strong>을 열고 아래 명령어를 <strong>한 줄씩</strong> 입력한 뒤 Enter를 누릅니다.</p>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-sm font-mono overflow-x-auto mb-3"><code><span class="text-emerald-400">docker --version</span>
+<span class="text-emerald-400">docker compose version</span></code></pre>
+          <p class="text-sm text-slate-700 mb-3">두 줄 모두 <strong>버전 번호</strong>가 나오면 성공입니다. 오류가 나면 먼저 Docker Desktop이 실행 중인지 확인하고 다시 입력합니다.</p>
+          <div class="flex items-start gap-3 p-4 mb-10 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700">
+            <i class="fa-solid fa-circle-info text-orange-500 mt-1"></i>
+            <div class="leading-relaxed min-w-0">
+              <p class="mb-2">WSL 관련 오류가 보이면 PowerShell을 <strong>관리자 권한으로 실행</strong>(시작 메뉴에서 오른쪽 클릭 → 관리자 권한으로 실행)하고 상태를 확인합니다.</p>
+              <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-sm font-mono overflow-x-auto mb-2"><code><span class="text-emerald-400">wsl --status</span></code></pre>
+              <p>문제가 있으면 Microsoft의 공식 WSL 설치 안내와 위 Docker 설치 문서를 따릅니다.</p>
+            </div>
+          </div>
+
+          <h3 id="sec-i5" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 03. n8n 폴더 만들기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">PowerShell에서 차례로 입력합니다.</p>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-sm font-mono overflow-x-auto mb-3"><code><span class="text-emerald-400">mkdir "$HOME\n8n-local"</span>
+<span class="text-emerald-400">cd "$HOME\n8n-local"</span></code></pre>
+          <ul class="text-sm text-slate-700 leading-relaxed space-y-1 mb-10">
+            <li>· 첫 줄은 내 사용자 폴더 안에 <strong>n8n-local</strong> 폴더를 만들고, 둘째 줄은 그 폴더 안으로 들어갑니다.</li>
+            <li>· 다음 STEP에서 만들 설정 파일이 이 폴더에 들어갑니다. Docker는 <strong>명령어를 입력한 폴더</strong>에서 설정 파일을 찾기 때문에, 앞으로 n8n 명령어는 <strong>항상 이 폴더에서</strong> 입력합니다.</li>
+            <li>· 이미 폴더가 있다는 메시지가 나오면 둘째 줄만 입력하면 됩니다.</li>
+          </ul>
+
+          <h3 id="sec-i6" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 04. compose.yaml 설정 파일 만들기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3"><strong>n8n-local</strong> 폴더에 <strong>compose.yaml</strong>이라는 파일을 만들고 아래 내용을 붙여 넣어 저장합니다. 가장 쉬운 방법은 PowerShell에서 아래처럼 입력하는 것입니다. 새 파일을 만들지 물으면 <strong>예</strong>를 누르고, 메모장이 열리면 붙여 넣은 뒤 저장(<kbd>Ctrl</kbd> + <kbd>S</kbd>)합니다. VS Code로 만들어도 됩니다.</p>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-sm font-mono overflow-x-auto mb-5"><code><span class="text-emerald-400">notepad compose.yaml</span></code></pre>
+
+          <div class="prompt-editor" data-title="compose.yaml — 들여쓰기(띄어쓰기)까지 그대로"><textarea id="selfYaml" class="prompt-editor__input prompt-editor__input--code" wrap="off" spellcheck="false">
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Seoul
+      - TZ=Asia/Seoul
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:</textarea></div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 mb-6">
+            <h4 class="font-bold text-amber-900 text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> 이 두 가지만 조심하세요</h4>
+            <ul class="text-sm text-amber-950 leading-relaxed space-y-1">
+              <li>• 파일 이름이 <strong>compose.yaml.txt</strong>가 되면 안 됩니다. 메모장에서 "다른 이름으로 저장"을 쓸 때는 파일 형식을 <strong>모든 파일</strong>로 바꾸고 저장합니다. PowerShell에서 <code class="font-mono px-1 bg-white border border-amber-200 rounded">dir</code>을 입력하면 실제 파일 이름을 확인할 수 있습니다.</li>
+              <li>• YAML은 <strong>줄 앞의 띄어쓰기</strong>로 구조를 구분합니다. 탭 키 대신 띄어쓰기를 쓰고, 복사한 그대로 둡니다.</li>
+            </ul>
+          </div>
+
+          <div class="overflow-x-auto mb-10">
+            <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden min-w-[520px]">
+              <thead class="bg-slate-100 font-bold text-slate-800">
+                <tr><th class="p-3 text-left w-32">항목</th><th class="p-3 text-left">뜻</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50 font-mono">image</td><td class="p-3">실행할 n8n 프로그램 상자(이미지). 공식 n8n 이미지의 최신판을 씁니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50 font-mono">restart</td><td class="p-3">Docker가 다시 켜질 때 n8n도 다시 실행하는 규칙. 내가 직접 멈춘 경우만 빼고 다시 켭니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50 font-mono">ports</td><td class="p-3">브라우저로 들어갈 문 번호. <span class="font-mono">127.0.0.1</span>을 붙여 <strong>내 PC에서만</strong> 접속되게 했습니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50 font-mono">environment</td><td class="p-3">설정값. 시간대를 한국 시간(Asia/Seoul)으로 맞추고, 설정 파일 보안 옵션을 켭니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50 font-mono">volumes</td><td class="p-3">Workflow · 계정 설정 같은 데이터를 보관하는 저장 공간(<span class="font-mono">n8n_data</span>). 껐다 켜도 데이터가 남는 이유입니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="sec-i7" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 05. n8n 실행하기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3"><strong>n8n-local 폴더에서</strong> 아래 명령어를 차례로 입력합니다.</p>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-sm font-mono overflow-x-auto mb-4"><code><span class="text-emerald-400">docker compose config</span>
+<span class="text-emerald-400">docker compose up -d</span>
+<span class="text-emerald-400">docker compose ps</span></code></pre>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-sm">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><code class="font-mono text-orange-700 font-semibold block mb-1">docker compose config</code><span class="text-slate-600">설정 파일을 제대로 썼는지 검사합니다. 내용이 정리되어 출력되면 통과, 오류가 나면 들여쓰기나 파일 이름을 확인합니다.</span></div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><code class="font-mono text-orange-700 font-semibold block mb-1">docker compose up -d</code><span class="text-slate-600">설정대로 n8n을 실행합니다. <span class="font-mono">-d</span>는 창을 닫아도 뒤에서 계속 돌아가게 하는 옵션입니다.</span></div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><code class="font-mono text-orange-700 font-semibold block mb-1">docker compose ps</code><span class="text-slate-600">지금 실행 중인지 확인합니다. 상태(STATUS)가 <strong>Up</strong>이면 실행 중입니다.</span></div>
+          </div>
+          <p class="text-sm text-slate-600 mb-10"><strong>첫 실행</strong>에는 n8n 이미지를 내려받느라 몇 분 걸릴 수 있습니다. 진행 표시가 끝날 때까지 기다립니다.</p>
+
+          <h3 id="sec-i8" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 06. 웹브라우저로 n8n 접속하기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">웹브라우저 주소창에 아래 주소를 입력합니다.</p>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-sm font-mono overflow-x-auto mb-4"><code><span class="text-emerald-400">http://localhost:5678</span></code></pre>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">localhost</strong><span class="text-slate-600">인터넷 너머의 다른 서버가 아니라 지금 쓰고 있는 내 컴퓨터</span></div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl"><strong class="block text-slate-900 mb-1">5678</strong><span class="text-slate-600">n8n에 들어가는 문 번호(Port). 한 컴퓨터 안에서 여러 프로그램을 구분하는 번호</span></div>
+          </div>
+          <ul class="text-sm text-slate-700 leading-relaxed space-y-1 mb-10">
+            <li>· 처음 접속하면 <strong>내 PC용 관리자 계정</strong>(이메일 · 비밀번호)을 만듭니다.</li>
+            <li>· 이 계정은 수업에서 쓰는 <strong>n8n Cloud 계정과 별개</strong>입니다. Cloud의 Workflow도 자동으로 보이지 않습니다.</li>
+            <li>· 접속되면 2일차 수업처럼 Manual Trigger와 Edit Fields로 간단한 Workflow를 만들어 보세요.</li>
+          </ul>
+
+          <h3 id="sec-i9" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">STEP 07. 끄고 다시 켜기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">모든 명령어는 <strong>compose.yaml이 있는 n8n-local 폴더에서</strong> 입력합니다. PowerShell을 새로 열었다면 먼저 <code class="font-mono px-1 bg-slate-100 rounded">cd "$HOME\n8n-local"</code>로 폴더에 들어갑니다.</p>
+          <div class="overflow-x-auto mb-4">
+            <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden min-w-[520px]">
+              <thead class="bg-slate-100 font-bold text-slate-800">
+                <tr><th class="p-3 text-left w-36">하고 싶은 일</th><th class="p-3 text-left">명령어</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">끄기</td><td class="p-3"><code class="font-mono text-orange-700">docker compose stop</code></td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">다시 켜기</td><td class="p-3"><code class="font-mono text-orange-700">docker compose start</code></td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">상태 확인</td><td class="p-3"><code class="font-mono text-orange-700">docker compose ps</code></td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">실행 · 설정 바꾼 것 반영</td><td class="p-3"><code class="font-mono text-orange-700">docker compose up -d</code> <span class="text-slate-500">— compose.yaml을 고친 뒤에도 이 명령으로 반영합니다</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-slate-600 mb-10">컴퓨터를 다시 켰다면 먼저 <strong>Docker Desktop을 실행</strong>하고, <code class="font-mono px-1 bg-slate-100 rounded">docker compose ps</code>로 상태를 확인합니다. 실행 중이 아니면 <code class="font-mono px-1 bg-slate-100 rounded">docker compose start</code>(또는 <code class="font-mono px-1 bg-slate-100 rounded">docker compose up -d</code>)로 켭니다.</p>
+
+          <h3 id="sec-i10" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">데이터 보관과 주의할 점</h3>
+          <ul class="text-sm text-slate-700 leading-relaxed space-y-1 mb-4">
+            <li>· 만든 Workflow와 계정 설정은 <strong>n8n_data</strong> 저장 공간(볼륨)에 보관되어, 껐다 켜도 남아 있습니다.</li>
+            <li>· <strong>n8n을 끄는 것</strong>(stop)과 <strong>저장 공간을 지우는 것</strong>은 다른 일입니다. 끄기만 해서는 데이터가 지워지지 않습니다.</li>
+          </ul>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 mb-4">
+            <h4 class="font-bold text-rose-900 text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-ban text-rose-600"></i> 이 명령어는 입력하지 마세요</h4>
+            <p class="text-sm text-rose-950 leading-relaxed"><code class="font-mono px-1 bg-white border border-rose-200 rounded">docker compose down -v</code> — 끝에 붙은 <code class="font-mono">-v</code> 때문에 n8n_data 저장 공간까지 지워져, <strong>만든 Workflow와 계정이 모두 사라질 수 있습니다.</strong> 끌 때는 위 표의 <code class="font-mono">stop</code>을 씁니다.</p>
+          </div>
+          <ul class="text-sm text-slate-700 leading-relaxed space-y-1 mb-10">
+            <li>· 중요한 Workflow는 n8n 화면에서 <strong>파일로 내려받아</strong> 따로 보관해 두고, 백업 없이 업데이트하거나 데이터를 지우지 않습니다.</li>
+            <li>· 이 설정은 <strong>개인 컴퓨터의 학습용</strong>입니다. 외부에서 들어오는 Webhook, 공개 서버 운영, HTTPS(자물쇠 주소) 연결은 별도 설정이 필요합니다.</li>
+          </ul>
+
+          <h3 id="sec-i11" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">자주 생기는 문제</h3>
+          <div class="overflow-x-auto mb-4">
+            <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden min-w-[640px]">
+              <thead class="bg-slate-100 font-bold text-slate-800">
+                <tr><th class="p-3 text-left w-44">이런 문제가 보이면</th><th class="p-3 text-left w-44">원인</th><th class="p-3 text-left">해결 방법</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700 align-top">
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">docker 명령어를 찾을 수 없다고 나온다</td><td class="p-3">설치가 끝나지 않았거나, 설치 전에 열어 둔 PowerShell 창</td><td class="p-3">설치를 마치고 재부팅한 뒤 PowerShell을 <strong>새로 열어</strong> 다시 입력합니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">Docker Engine · daemon에 연결할 수 없다고 나온다</td><td class="p-3">Docker Desktop이 꺼져 있거나 아직 켜지는 중</td><td class="p-3">Docker Desktop을 실행하고 "Engine running"이 보일 때까지 기다린 뒤 다시 입력합니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">WSL 2 · 가상화 관련 오류가 나온다</td><td class="p-3">WSL 2가 준비되지 않았거나 CPU 가상화가 꺼져 있음</td><td class="p-3">관리자 PowerShell에서 <code class="font-mono">wsl --status</code>로 확인하고, 공식 WSL · Docker 설치 문서를 따릅니다. 가상화는 작업 관리자 → 성능 → CPU에서 확인합니다. 바꿀 수 없는 PC라면 Cloud로 충분합니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">5678 포트가 이미 사용 중이라고 나온다</td><td class="p-3">다른 프로그램이 5678번 문을 쓰고 있음</td><td class="p-3">그 프로그램을 억지로 끄지 말고, n8n이 다른 문 번호를 쓰게 바꿉니다 (아래 예시).</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">localhost 페이지에 접속할 수 없다</td><td class="p-3">n8n이 아직 켜지는 중이거나, 실행되지 않았거나, 주소를 잘못 입력</td><td class="p-3"><code class="font-mono">docker compose ps</code>로 Up인지 확인하고 30초쯤 뒤 새로고침합니다. 주소가 <strong>http</strong>://localhost:5678인지 확인합니다. 그래도 안 되면 <code class="font-mono">docker compose logs n8n</code>으로 메시지를 보고 2일차 12번의 방법대로 ChatGPT에게 물어봅니다.</td></tr>
+                <tr class="hover:bg-slate-50"><td class="p-3 font-bold bg-slate-50/50">컴퓨터를 다시 켰더니 n8n이 안 열린다</td><td class="p-3">Docker Desktop이 아직 실행되지 않았거나, 전에 stop으로 꺼 두었음</td><td class="p-3">Docker Desktop을 실행 → n8n-local 폴더에서 <code class="font-mono">docker compose ps</code> → 꺼져 있으면 <code class="font-mono">docker compose start</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-slate-700 mb-3"><strong>포트 바꾸기 예시</strong>: compose.yaml의 ports 줄에서 <strong>앞쪽 번호만</strong> 5679로 바꿉니다.</p>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-sm font-mono overflow-x-auto mb-3"><code>    ports:
+      - <span class="text-emerald-400">"127.0.0.1:5679:5678"</span></code></pre>
+          <p class="text-sm text-slate-600 mb-10">저장한 뒤 <code class="font-mono px-1 bg-slate-100 rounded">docker compose up -d</code>로 반영하고, 브라우저에서 <strong>http://localhost:5679</strong>로 접속합니다.</p>
+
+          <h3 id="sec-i12" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">마무리 체크리스트</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm">
+            <div class="p-4 bg-white border border-slate-200 rounded-xl">□ Docker Desktop을 설치했는가?</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl">□ Docker 엔진이 실행 중인가?</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl">□ compose.yaml 파일을 만들었는가?</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl">□ docker compose up -d로 실행했는가?</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl">□ localhost 주소로 접속했는가?</div>
+            <div class="p-4 bg-white border border-slate-200 rounded-xl">□ 끄고 다시 켜는 방법을 알고 있는가?</div>
+          </div>
+
+          <div class="p-5 mb-10 bg-orange-50/40 border border-orange-200 rounded-xl text-sm text-slate-700 leading-relaxed">
+            <strong class="text-orange-900">설치가 잘 안 되더라도 수업에는 지장이 없습니다.</strong> 설치하다 막히면 오류 화면을 캡처해 2일차 12번의 방법대로 ChatGPT에게 물어보세요.
+          </div>
+
+          <h3 id="sec-i13" class="text-xl font-bold text-slate-900 mt-10 mb-5 scroll-mt-24">(선택 학습) Pin Data — 테스트 데이터 고정하기</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">Workflow를 만들다 보면 매번 처음부터 데이터를 가져오는 것이 번거롭습니다. Node의 OUTPUT 화면에서 <strong>핀(Pin) 아이콘</strong>을 누르면 그 결과를 고정해 두고, 뒤쪽 Node만 반복해서 테스트할 수 있습니다. 예를 들어 "고객 데이터 가져오기 → AI 분석 → 이메일 작성"에서 고객 데이터를 고정해 두고 AI 분석만 여러 번 고쳐 볼 수 있습니다. Workflow가 길어질수록 유용합니다.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 박재윤. All rights reserved.</p>
+        <p>본 강의자료의 무단 복제 및 배포를 금합니다.</p>
+        <p class="site-footer__biz">워크프로 에이아이(WORKPRO AI) · 대표 박재윤 · 사업자등록번호 348-48-01112 · <span class="site-footer__ask">강연 · 과외 · 교육 문의 <strong>enkyoon@gmail.com</strong></span></p>
+      </footer>
+    </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="toastNotification" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span>
+  </div>
+
+  <!-- 공통 스크립트 -->
+  <script src="../../../js/day-nav-config.js"></script>
+  <script src="../../../js/theme.js"></script>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

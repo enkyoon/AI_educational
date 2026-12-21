@@ -17,8 +17,6 @@
 | `html/ai-content/` | AI 스마트스튜디오 | `MD/skills/ai-content.md` |
 | `html/math-academy/` | 수학학원 AI 활용 특강 | `MD/skills/math-academy.md` |
 | `html/ent-media/` | 엔터테인먼트 AI 활용 특강 | `MD/skills/ent-media.md` |
-| `html/prompt-eng-1/` | AI 프롬프트 엔지니어링 1 (숨김) | `MD/skills/prompt-eng-1.md` |
-| `html/prompt-eng-2/` | AI 프롬프트 엔지니어링 2 (숨김) | `MD/skills/prompt-eng-2.md` |
 | `html/intro/` · `html/mindset/` · `index.html` · `css/` · `js/` | 공통 | 과목 파일 없음 (`MD/skill.md` 3절) |
 
 ## 꼭 지킬 것 (자세한 내용은 `MD/skill.md`)
@@ -29,7 +27,8 @@
 - 복사용 프롬프트는 모두 **작성 틀(`.prompt-editor`)**. 작성 틀 안에는 수업 용어를 넣지 않고, 접힌 예시는 다른 대상으로 쓴다.
 - **분량은 넉넉하게, 연습 시간은 지킨다.** 줄이지 말고 "기본 / 더 해 보기"로 나눈다. 단, **시간을 채우려고 늘려 잡는 것은 절대 금지**다. 실제로 걸리는 시간만 적고, 비는 시간은 그대로 알린다.
 - 구조를 크게 바꾸는 일은 먼저 의견을 말하고 사용자가 정한 뒤 고친다. 디자인 손질은 최소 수정.
-- DAY를 갈아엎을 때는 기존 폴더를 지우지 않고 `dayNNv2`를 만들어 홈 카드와 `js/day-nav-config.js`만 새 폴더로 연결한다.
+- DAY를 갈아엎을 때는 새 폴더 `dayNNv2`(다음은 v3)를 만들어 홈 카드와 `js/day-nav-config.js`를 연결한 뒤, **쓰지 않게 된 옛 폴더와 그 그림은 같은 작업에서 지운다.** 되살릴 일이 있으면 git 기록에서 꺼낸다. 지우기 전에 다른 페이지가 링크하는지, git에 기록이 있는지 확인한다.
+- **최상위 폴더에는 `CLAUDE.md` · `.gitignore` · `index.html`만 둔다.** 참고 파일은 `참고자료/<과목> 자료/`에, 과목이 없으면 `참고자료/공통/`에 넣는다.
 - 기능 · 요금 · 수치는 공식 자료로 확인한 뒤 쓴다. 지어내지 않는다.
 - `family-invitation/` 등 `.gitignore`에 있는 것은 절대 커밋하지 않는다.
 

@@ -16,26 +16,6 @@ window.DAY_NAV = {
     { day: 7, title: "최종 프로젝트 ② 기능 · 공개 · 휴대폰 화면", href: "../day07v2/index.html" },
     { day: 8, title: "최종 완성 · 공개 · 주소 · 제출", href: "../day08v3/index.html" }
   ],
-  "AI 프롬프트 엔지니어링 1": [
-    { day: 1, title: "생성형 AI 이해와 ChatGPT 시작하기", href: "../day01/index.html" },
-    { day: 2, title: "프롬프트의 원리와 구조", href: "../day02/index.html" },
-    { day: 3, title: "AI 이미지 생성과 참고 이미지 활용", href: "../day03/index.html" },
-    { day: 4, title: "4컷 콘텐츠와 AI 광고 비주얼", href: "../day04/index.html" },
-    { day: 5, title: "AI로 Excel 데이터 만들기·분석", href: "../day05/index.html" },
-    { day: 6, title: "나만의 플러그인 · 심층 리서치 · ChatGPT Work", href: "../day06/index.html" },
-    { day: 7, title: "AI로 아이디어 기획하기", href: "../day07/index.html" },
-    { day: 8, title: "기획안 고도화와 웹페이지 체험", href: "../day08/index.html" }
-  ],
-  "AI 프롬프트 엔지니어링 2": [
-    { day: 1, title: "Gemini와 Google AI로 업무 시작하기", href: "../day01v2/index.html" },
-    { day: 2, title: "나만의 Gem과 이미지 활용", href: "../day02/index.html" },
-    { day: 3, title: "NotebookLM으로 자료 분석", href: "../day03/index.html" },
-    { day: 4, title: "Deep Research·Canvas", href: "../day04/index.html" },
-    { day: 5, title: "AI 이미지로 영상소스 만들기", href: "../day05/index.html" },
-    { day: 6, title: "AI로 짧은 애니메이션 만들기", href: "../day06/index.html" },
-    { day: 7, title: "CapCut 편집과 AI 음악 만들기", href: "../day07/index.html" },
-    { day: 8, title: "나만의 영상 — 기획부터 완성까지", href: "../day08/index.html" }
-  ],
   "AI 에이전트": [
     { day: 1, title: "에이전트에게 손님 문의 맡기기", href: "../day01v2/index.html" },
     { day: 2, title: "n8n으로 손님 문의 접수 자동화 만들기", href: "../day02v3/index.html" },
@@ -45,17 +25,6 @@ window.DAY_NAV = {
     { day: 6, title: "내 자동화 직접 만들기", href: "../day06v2/index.html" },
     { day: 7, title: "요즘 에이전트 앱에게 일 맡기기", href: "../day07v3/index.html" },
     { day: 8, title: "메일 · 파일 · 사진을 에이전트에게 맡기기", href: "../day08v2/index.html" }
-  ],
-  // AI 에이전트 v2(제작 중): 공개 전 페이지만 data-nav="AI 에이전트 v2"로 쓴다. 홈에 연결한 페이지(day01v2)는 위의 "AI 에이전트" 목록을 쓴다
-  "AI 에이전트 v2": [
-    { day: 1, title: "에이전트에게 손님 문의 맡기기", href: "../day01v2/index.html" },
-    { day: 2, title: "메일과 달력으로 여러 사람 일정 맞추기", href: "../day02v2/index.html" },
-    { day: 3, title: "매주 확인하는 일 예약해 두기" },
-    { day: 4, title: "제각각 온 답장으로 명단 만들기" },
-    { day: 5, title: "아침마다 뉴스를 모아 주는 자동화 만들기" },
-    { day: 6, title: "새 예약이 들어오면 안내 메일까지 준비하기" },
-    { day: 7, title: "AI가 글을 읽고 급한 일부터 골라내기" },
-    { day: 8, title: "찾아보고 답하는 에이전트 만들기" }
   ],
   // 내부 이름(data-subject). 화면 이름은 "AI 오피스실무"
   "AI 실무활용": [
