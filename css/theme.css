@@ -1711,6 +1711,13 @@ html.lightbox-open { overflow: hidden; }
   justify-content: center;
 }
 .guide-list .sub { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--muted); }
+/* 번호마다 누를 곳의 자리를 앞에 적는 목록: <li><span class="guide-where">자리</span><div>할 일</div></li> */
+.guide-list--where > li { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); column-gap: 16px; }
+.guide-list--where .guide-where { color: var(--step-accent, var(--brand)); font-size: 0.875rem; font-weight: 700; line-height: 2; word-break: keep-all; }
+@media (max-width: 640px) {
+  .guide-list--where > li { grid-template-columns: minmax(0, 1fr); }
+  .guide-list--where .guide-where { line-height: 1.75; }
+}
 #mainContent .ui {
   display: inline-block;
   padding: 0 6px;
