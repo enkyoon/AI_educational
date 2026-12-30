@@ -21,7 +21,7 @@ window.DAY_NAV = {
     { day: 2, title: "n8n으로 손님 문의 접수 자동화 만들기", href: "../day02v3/index.html" },
     { day: 3, title: "정해진 때 혼자 도는 자동화에 AI 넣기", href: "../day03v2/index.html" },
     { day: 4, title: "AI가 판단해서 길을 나누는 자동화", href: "../day04v2/index.html" },
-    { day: 5, title: "영업 장부를 저절로 처리하는 자동화 만들기", href: "../day05v3/index.html" },
+    { day: 5, title: "장부와 서류를 저절로 처리하는 자동화 만들기", href: "../day05v3/index.html" },
     { day: 6, title: "내 자동화를 기획하고 직접 만들기", href: "../day06v2/index.html" },
     { day: 7, title: "요즘 에이전트 앱에게 일 맡기기", href: "../day07v3/index.html" },
     { day: 8, title: "메일 · 파일 · 사진을 에이전트에게 맡기기", href: "../day08v2/index.html" }
