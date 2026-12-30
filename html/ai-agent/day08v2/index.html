@@ -141,7 +141,7 @@
 <p class="text-base text-slate-700 leading-relaxed mb-8">메일 100통은 n8n이 대신 보내 줍니다. 6일 동안 배운 n8n으로 오늘 실습의 재료를 만드는 셈입니다. 보내는 데 몇 분이 걸리므로 먼저 시작해 두고, 그동안 폴더를 준비합니다.</p>
 <ul class="space-y-3 list-disc pl-5 mb-8 text-base text-slate-700 leading-relaxed marker:text-orange-400"><li><a href="files/practice-mail-100.json" download="연습메일_100통.json" class="font-semibold text-orange-700 underline underline-offset-4 decoration-orange-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>연습메일_100통.json</a> n8n에 가져올 Workflow. 광고, 뉴스레터, 알림, 모임, 문의, 영수증 메일 100통을 섞어 만듭니다.</li><li><a href="files/practice-folder.zip" download="연습폴더.zip" class="font-semibold text-orange-700 underline underline-offset-4 decoration-orange-300"><i class="fa-solid fa-download text-sm mr-1" aria-hidden="true"></i>연습폴더.zip</a> 영수증, 문서, 화면 캡처, 사진, 메모가 이름만 보고는 알 수 없게 섞인 폴더</li></ul>
 <div class="guide-step"><h3 class="guide-step__title"><span>STEP 1</span>연습 메일 100통 보내기</h3>
-<ol class="guide-list"><li>n8n에서 새 Workflow를 만들고 오른쪽 위 <b class="ui">…</b> 메뉴의 <b class="ui">Import from File</b>로 <code class="val">연습메일_100통.json</code>을 엽니다.</li>
+<ol class="guide-list"><li>n8n에서 새 Workflow를 만들고 오른쪽 위 <b class="ui">…</b> 메뉴의 <b class="ui">Import</b>에서 <b class="ui">From file</b>을 눌러 <code class="val">연습메일_100통.json</code>을 엽니다.</li>
 <li><b class="ui">연습 계정으로 보내기</b> Node를 열어 Credential에 내 Gmail 연결을 고르고, <b class="ui">To</b> 칸을 연습용 구글 계정의 주소로 바꿉니다.</li>
 <li><b class="ui">메일 100통 만들기</b> Node에서 <b class="ui">Execute step</b>을 눌러 OUTPUT에 100 items가 나오는지 봅니다.</li>
 <li>작업판의 <b class="ui">Execute workflow</b>를 누르고, 다 보내질 때까지 기다리는 동안 STEP 2를 합니다.</li>
